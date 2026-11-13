@@ -1,0 +1,1245 @@
+{
+  "version": 2,
+  "particiones_sha256": "6070ae571f71463d2bcb0db45e02a456f9fc3c16f03ced82e397f6cd586a87ec",
+  "dias": 14,
+  "regla": "Inicio = primera lectura de temperatura si sus 24 h siguientes tienen ≥ 48 intervalos con dato; si no, primer intervalo que cumpla esa condición. Solo disponibilidad, nunca valores.",
+  "viviendas_cambiadas": [
+    82,
+    89,
+    90,
+    102,
+    115,
+    164,
+    170,
+    226,
+    236,
+    331
+  ],
+  "ventanas": {
+    "47": {
+      "inicio_utc": 1470819982,
+      "fin_utc": 1472029582,
+      "fin_original_utc": 1472029582
+    },
+    "59": {
+      "inicio_utc": 1475747635,
+      "fin_utc": 1476957235,
+      "fin_original_utc": 1476957235
+    },
+    "61": {
+      "inicio_utc": 1475760750,
+      "fin_utc": 1476970350,
+      "fin_original_utc": 1476970350
+    },
+    "62": {
+      "inicio_utc": 1472204924,
+      "fin_utc": 1473414524,
+      "fin_original_utc": 1473414524
+    },
+    "63": {
+      "inicio_utc": 1477659693,
+      "fin_utc": 1478869293,
+      "fin_original_utc": 1478869293
+    },
+    "64": {
+      "inicio_utc": 1476953244,
+      "fin_utc": 1478162844,
+      "fin_original_utc": 1478162844
+    },
+    "65": {
+      "inicio_utc": 1478701777,
+      "fin_utc": 1479911377,
+      "fin_original_utc": 1479911377
+    },
+    "66": {
+      "inicio_utc": 1479896176,
+      "fin_utc": 1481105776,
+      "fin_original_utc": 1481105776
+    },
+    "67": {
+      "inicio_utc": 1480935484,
+      "fin_utc": 1482145084,
+      "fin_original_utc": 1482145084
+    },
+    "68": {
+      "inicio_utc": 1479979819,
+      "fin_utc": 1481189419,
+      "fin_original_utc": 1481189419
+    },
+    "69": {
+      "inicio_utc": 1483522746,
+      "fin_utc": 1484732346,
+      "fin_original_utc": 1484732346
+    },
+    "70": {
+      "inicio_utc": 1481122115,
+      "fin_utc": 1482331715,
+      "fin_original_utc": 1482331715
+    },
+    "71": {
+      "inicio_utc": 1484127294,
+      "fin_utc": 1485336894,
+      "fin_original_utc": 1485336894
+    },
+    "72": {
+      "inicio_utc": 1483538631,
+      "fin_utc": 1484748231,
+      "fin_original_utc": 1484748231
+    },
+    "73": {
+      "inicio_utc": 1481813783,
+      "fin_utc": 1483023383,
+      "fin_original_utc": 1483023383
+    },
+    "74": {
+      "inicio_utc": 1483624284,
+      "fin_utc": 1484833884,
+      "fin_original_utc": 1484833884
+    },
+    "75": {
+      "inicio_utc": 1484042362,
+      "fin_utc": 1485251962,
+      "fin_original_utc": 1485251962
+    },
+    "76": {
+      "inicio_utc": 1484732265,
+      "fin_utc": 1485941865,
+      "fin_original_utc": 1485941865
+    },
+    "77": {
+      "inicio_utc": 1484645757,
+      "fin_utc": 1485855357,
+      "fin_original_utc": 1485855357
+    },
+    "78": {
+      "inicio_utc": 1484820915,
+      "fin_utc": 1486030515,
+      "fin_original_utc": 1486030515
+    },
+    "79": {
+      "inicio_utc": 1484659728,
+      "fin_utc": 1485869328,
+      "fin_original_utc": 1485869328
+    },
+    "80": {
+      "inicio_utc": 1485253577,
+      "fin_utc": 1486463177,
+      "fin_original_utc": 1486463177
+    },
+    "81": {
+      "inicio_utc": 1485439669,
+      "fin_utc": 1486649269,
+      "fin_original_utc": 1486649269
+    },
+    "82": {
+      "inicio_utc": 1485783900,
+      "fin_utc": 1486993500,
+      "fin_original_utc": 1478615974
+    },
+    "83": {
+      "inicio_utc": 1485853218,
+      "fin_utc": 1487062818,
+      "fin_original_utc": 1487062818
+    },
+    "85": {
+      "inicio_utc": 1486026009,
+      "fin_utc": 1487235609,
+      "fin_original_utc": 1487235609
+    },
+    "86": {
+      "inicio_utc": 1486033595,
+      "fin_utc": 1487243195,
+      "fin_original_utc": 1487243195
+    },
+    "88": {
+      "inicio_utc": 1486045158,
+      "fin_utc": 1487254758,
+      "fin_original_utc": 1487254758
+    },
+    "89": {
+      "inicio_utc": 1486631700,
+      "fin_utc": 1487841300,
+      "fin_original_utc": 1479300291
+    },
+    "90": {
+      "inicio_utc": 1486735200,
+      "fin_utc": 1487944800,
+      "fin_original_utc": 1487850478
+    },
+    "92": {
+      "inicio_utc": 1487071188,
+      "fin_utc": 1488280788,
+      "fin_original_utc": 1488280788
+    },
+    "94": {
+      "inicio_utc": 1487667933,
+      "fin_utc": 1488877533,
+      "fin_original_utc": 1488877533
+    },
+    "96": {
+      "inicio_utc": 1488277984,
+      "fin_utc": 1489487584,
+      "fin_original_utc": 1489487584
+    },
+    "97": {
+      "inicio_utc": 1488444846,
+      "fin_utc": 1489654446,
+      "fin_original_utc": 1489654446
+    },
+    "98": {
+      "inicio_utc": 1488455678,
+      "fin_utc": 1489665278,
+      "fin_original_utc": 1489665278
+    },
+    "99": {
+      "inicio_utc": 1488875954,
+      "fin_utc": 1490085554,
+      "fin_original_utc": 1490085554
+    },
+    "100": {
+      "inicio_utc": 1488896305,
+      "fin_utc": 1490105905,
+      "fin_original_utc": 1490105905
+    },
+    "101": {
+      "inicio_utc": 1489049649,
+      "fin_utc": 1490259249,
+      "fin_original_utc": 1490259249
+    },
+    "102": {
+      "inicio_utc": 1489055400,
+      "fin_utc": 1490265000,
+      "fin_original_utc": 1478615952
+    },
+    "105": {
+      "inicio_utc": 1493127063,
+      "fin_utc": 1494336663,
+      "fin_original_utc": 1494336663
+    },
+    "106": {
+      "inicio_utc": 1492078315,
+      "fin_utc": 1493287915,
+      "fin_original_utc": 1493287915
+    },
+    "107": {
+      "inicio_utc": 1491311376,
+      "fin_utc": 1492520976,
+      "fin_original_utc": 1492520976
+    },
+    "109": {
+      "inicio_utc": 1492691946,
+      "fin_utc": 1493901546,
+      "fin_original_utc": 1493901546
+    },
+    "110": {
+      "inicio_utc": 1492504291,
+      "fin_utc": 1493713891,
+      "fin_original_utc": 1493713891
+    },
+    "113": {
+      "inicio_utc": 1497954396,
+      "fin_utc": 1499163996,
+      "fin_original_utc": 1499163996
+    },
+    "114": {
+      "inicio_utc": 1497342133,
+      "fin_utc": 1498551733,
+      "fin_original_utc": 1498551733
+    },
+    "115": {
+      "inicio_utc": 1497349800,
+      "fin_utc": 1498559400,
+      "fin_original_utc": 1496149191
+    },
+    "116": {
+      "inicio_utc": 1497368952,
+      "fin_utc": 1498578552,
+      "fin_original_utc": 1498578552
+    },
+    "117": {
+      "inicio_utc": 1497946012,
+      "fin_utc": 1499155612,
+      "fin_original_utc": 1499155612
+    },
+    "118": {
+      "inicio_utc": 1497426437,
+      "fin_utc": 1498636037,
+      "fin_original_utc": 1498636037
+    },
+    "119": {
+      "inicio_utc": 1497964938,
+      "fin_utc": 1499174538,
+      "fin_original_utc": 1499174538
+    },
+    "120": {
+      "inicio_utc": 1497434119,
+      "fin_utc": 1498643719,
+      "fin_original_utc": 1498643719
+    },
+    "121": {
+      "inicio_utc": 1497443542,
+      "fin_utc": 1498653142,
+      "fin_original_utc": 1498653142
+    },
+    "122": {
+      "inicio_utc": 1498031461,
+      "fin_utc": 1499241061,
+      "fin_original_utc": 1499241061
+    },
+    "123": {
+      "inicio_utc": 1498038612,
+      "fin_utc": 1499248212,
+      "fin_original_utc": 1499248212
+    },
+    "124": {
+      "inicio_utc": 1498050471,
+      "fin_utc": 1499260071,
+      "fin_original_utc": 1499260071
+    },
+    "125": {
+      "inicio_utc": 1498117060,
+      "fin_utc": 1499326660,
+      "fin_original_utc": 1499326660
+    },
+    "126": {
+      "inicio_utc": 1497512673,
+      "fin_utc": 1498722273,
+      "fin_original_utc": 1498722273
+    },
+    "128": {
+      "inicio_utc": 1498124229,
+      "fin_utc": 1499333829,
+      "fin_original_utc": 1499333829
+    },
+    "129": {
+      "inicio_utc": 1497531507,
+      "fin_utc": 1498741107,
+      "fin_original_utc": 1498741107
+    },
+    "133": {
+      "inicio_utc": 1498567242,
+      "fin_utc": 1499776842,
+      "fin_original_utc": 1499776842
+    },
+    "134": {
+      "inicio_utc": 1498635911,
+      "fin_utc": 1499845511,
+      "fin_original_utc": 1499845511
+    },
+    "135": {
+      "inicio_utc": 1498647329,
+      "fin_utc": 1499856929,
+      "fin_original_utc": 1499856929
+    },
+    "136": {
+      "inicio_utc": 1498652190,
+      "fin_utc": 1499861790,
+      "fin_original_utc": 1499861790
+    },
+    "137": {
+      "inicio_utc": 1499068422,
+      "fin_utc": 1500278022,
+      "fin_original_utc": 1500278022
+    },
+    "138": {
+      "inicio_utc": 1499153502,
+      "fin_utc": 1500363102,
+      "fin_original_utc": 1500363102
+    },
+    "139": {
+      "inicio_utc": 1499163931,
+      "fin_utc": 1500373531,
+      "fin_original_utc": 1500373531
+    },
+    "140": {
+      "inicio_utc": 1499173750,
+      "fin_utc": 1500383350,
+      "fin_original_utc": 1500383350
+    },
+    "141": {
+      "inicio_utc": 1499240578,
+      "fin_utc": 1500450178,
+      "fin_original_utc": 1500450178
+    },
+    "143": {
+      "inicio_utc": 1499332292,
+      "fin_utc": 1500541892,
+      "fin_original_utc": 1500541892
+    },
+    "144": {
+      "inicio_utc": 1499430039,
+      "fin_utc": 1500639639,
+      "fin_original_utc": 1500639639
+    },
+    "145": {
+      "inicio_utc": 1499671669,
+      "fin_utc": 1500881269,
+      "fin_original_utc": 1500881269
+    },
+    "146": {
+      "inicio_utc": 1499759219,
+      "fin_utc": 1500968819,
+      "fin_original_utc": 1500968819
+    },
+    "147": {
+      "inicio_utc": 1499778279,
+      "fin_utc": 1500987879,
+      "fin_original_utc": 1500987879
+    },
+    "148": {
+      "inicio_utc": 1499862476,
+      "fin_utc": 1501072076,
+      "fin_original_utc": 1501072076
+    },
+    "149": {
+      "inicio_utc": 1499951927,
+      "fin_utc": 1501161527,
+      "fin_original_utc": 1501161527
+    },
+    "150": {
+      "inicio_utc": 1500019017,
+      "fin_utc": 1501228617,
+      "fin_original_utc": 1501228617
+    },
+    "151": {
+      "inicio_utc": 1500035453,
+      "fin_utc": 1501245053,
+      "fin_original_utc": 1501245053
+    },
+    "152": {
+      "inicio_utc": 1500368751,
+      "fin_utc": 1501578351,
+      "fin_original_utc": 1501578351
+    },
+    "153": {
+      "inicio_utc": 1500450385,
+      "fin_utc": 1501659985,
+      "fin_original_utc": 1501659985
+    },
+    "154": {
+      "inicio_utc": 1500464382,
+      "fin_utc": 1501673982,
+      "fin_original_utc": 1501673982
+    },
+    "155": {
+      "inicio_utc": 1500546173,
+      "fin_utc": 1501755773,
+      "fin_original_utc": 1501755773
+    },
+    "156": {
+      "inicio_utc": 1500637523,
+      "fin_utc": 1501847123,
+      "fin_original_utc": 1501847123
+    },
+    "157": {
+      "inicio_utc": 1502453463,
+      "fin_utc": 1503663063,
+      "fin_original_utc": 1503663063
+    },
+    "158": {
+      "inicio_utc": 1500978253,
+      "fin_utc": 1502187853,
+      "fin_original_utc": 1502187853
+    },
+    "159": {
+      "inicio_utc": 1500993419,
+      "fin_utc": 1502203019,
+      "fin_original_utc": 1502203019
+    },
+    "160": {
+      "inicio_utc": 1501057977,
+      "fin_utc": 1502267577,
+      "fin_original_utc": 1502267577
+    },
+    "161": {
+      "inicio_utc": 1501072858,
+      "fin_utc": 1502282458,
+      "fin_original_utc": 1502282458
+    },
+    "162": {
+      "inicio_utc": 1502698360,
+      "fin_utc": 1503907960,
+      "fin_original_utc": 1503907960
+    },
+    "163": {
+      "inicio_utc": 1502794784,
+      "fin_utc": 1504004384,
+      "fin_original_utc": 1504004384
+    },
+    "164": {
+      "inicio_utc": 1501142400,
+      "fin_utc": 1502352000,
+      "fin_original_utc": 1496413107
+    },
+    "165": {
+      "inicio_utc": 1501153318,
+      "fin_utc": 1502362918,
+      "fin_original_utc": 1502362918
+    },
+    "166": {
+      "inicio_utc": 1501161125,
+      "fin_utc": 1502370725,
+      "fin_original_utc": 1502370725
+    },
+    "168": {
+      "inicio_utc": 1501660909,
+      "fin_utc": 1502870509,
+      "fin_original_utc": 1502870509
+    },
+    "169": {
+      "inicio_utc": 1501674503,
+      "fin_utc": 1502884103,
+      "fin_original_utc": 1502884103
+    },
+    "170": {
+      "inicio_utc": 1501747200,
+      "fin_utc": 1502956800,
+      "fin_original_utc": 1499850800
+    },
+    "173": {
+      "inicio_utc": 1502194622,
+      "fin_utc": 1503404222,
+      "fin_original_utc": 1503404222
+    },
+    "174": {
+      "inicio_utc": 1502264446,
+      "fin_utc": 1503474046,
+      "fin_original_utc": 1503474046
+    },
+    "175": {
+      "inicio_utc": 1503301621,
+      "fin_utc": 1504511221,
+      "fin_original_utc": 1504511221
+    },
+    "176": {
+      "inicio_utc": 1503315588,
+      "fin_utc": 1504525188,
+      "fin_original_utc": 1504525188
+    },
+    "177": {
+      "inicio_utc": 1503570601,
+      "fin_utc": 1504780201,
+      "fin_original_utc": 1504780201
+    },
+    "178": {
+      "inicio_utc": 1503585230,
+      "fin_utc": 1504794830,
+      "fin_original_utc": 1504794830
+    },
+    "179": {
+      "inicio_utc": 1503474492,
+      "fin_utc": 1504684092,
+      "fin_original_utc": 1504684092
+    },
+    "181": {
+      "inicio_utc": 1503648069,
+      "fin_utc": 1504857669,
+      "fin_original_utc": 1504857669
+    },
+    "182": {
+      "inicio_utc": 1503995012,
+      "fin_utc": 1505204612,
+      "fin_original_utc": 1505204612
+    },
+    "183": {
+      "inicio_utc": 1504012448,
+      "fin_utc": 1505222048,
+      "fin_original_utc": 1505222048
+    },
+    "184": {
+      "inicio_utc": 1504176722,
+      "fin_utc": 1505386322,
+      "fin_original_utc": 1505386322
+    },
+    "185": {
+      "inicio_utc": 1504253002,
+      "fin_utc": 1505462602,
+      "fin_original_utc": 1505462602
+    },
+    "186": {
+      "inicio_utc": 1504856573,
+      "fin_utc": 1506066173,
+      "fin_original_utc": 1506066173
+    },
+    "187": {
+      "inicio_utc": 1504523417,
+      "fin_utc": 1505733017,
+      "fin_original_utc": 1505733017
+    },
+    "188": {
+      "inicio_utc": 1504596856,
+      "fin_utc": 1505806456,
+      "fin_original_utc": 1505806456
+    },
+    "189": {
+      "inicio_utc": 1504684080,
+      "fin_utc": 1505893680,
+      "fin_original_utc": 1505893680
+    },
+    "190": {
+      "inicio_utc": 1504703807,
+      "fin_utc": 1505913407,
+      "fin_original_utc": 1505913407
+    },
+    "191": {
+      "inicio_utc": 1505290430,
+      "fin_utc": 1506500030,
+      "fin_original_utc": 1506500030
+    },
+    "192": {
+      "inicio_utc": 1505303958,
+      "fin_utc": 1506513558,
+      "fin_original_utc": 1506513558
+    },
+    "193": {
+      "inicio_utc": 1505816846,
+      "fin_utc": 1507026446,
+      "fin_original_utc": 1507026446
+    },
+    "194": {
+      "inicio_utc": 1505829336,
+      "fin_utc": 1507038936,
+      "fin_original_utc": 1507038936
+    },
+    "195": {
+      "inicio_utc": 1505893792,
+      "fin_utc": 1507103392,
+      "fin_original_utc": 1507103392
+    },
+    "197": {
+      "inicio_utc": 1506420191,
+      "fin_utc": 1507629791,
+      "fin_original_utc": 1507629791
+    },
+    "199": {
+      "inicio_utc": 1506585108,
+      "fin_utc": 1507794708,
+      "fin_original_utc": 1507794708
+    },
+    "200": {
+      "inicio_utc": 1506603547,
+      "fin_utc": 1507813147,
+      "fin_original_utc": 1507813147
+    },
+    "201": {
+      "inicio_utc": 1506672131,
+      "fin_utc": 1507881731,
+      "fin_original_utc": 1507881731
+    },
+    "202": {
+      "inicio_utc": 1506687690,
+      "fin_utc": 1507897290,
+      "fin_original_utc": 1507897290
+    },
+    "203": {
+      "inicio_utc": 1506939685,
+      "fin_utc": 1508149285,
+      "fin_original_utc": 1508149285
+    },
+    "205": {
+      "inicio_utc": 1507190320,
+      "fin_utc": 1508399920,
+      "fin_original_utc": 1508399920
+    },
+    "206": {
+      "inicio_utc": 1507102599,
+      "fin_utc": 1508312199,
+      "fin_original_utc": 1508312199
+    },
+    "207": {
+      "inicio_utc": 1507211976,
+      "fin_utc": 1508421576,
+      "fin_original_utc": 1508421576
+    },
+    "208": {
+      "inicio_utc": 1507292165,
+      "fin_utc": 1508501765,
+      "fin_original_utc": 1508501765
+    },
+    "209": {
+      "inicio_utc": 1508498188,
+      "fin_utc": 1509707788,
+      "fin_original_utc": 1509707788
+    },
+    "210": {
+      "inicio_utc": 1507534875,
+      "fin_utc": 1508744475,
+      "fin_original_utc": 1508744475
+    },
+    "211": {
+      "inicio_utc": 1507621304,
+      "fin_utc": 1508830904,
+      "fin_original_utc": 1508830904
+    },
+    "212": {
+      "inicio_utc": 1507718060,
+      "fin_utc": 1508927660,
+      "fin_original_utc": 1508927660
+    },
+    "213": {
+      "inicio_utc": 1507794108,
+      "fin_utc": 1509003708,
+      "fin_original_utc": 1509003708
+    },
+    "214": {
+      "inicio_utc": 1507804937,
+      "fin_utc": 1509014537,
+      "fin_original_utc": 1509014537
+    },
+    "215": {
+      "inicio_utc": 1507815044,
+      "fin_utc": 1509024644,
+      "fin_original_utc": 1509024644
+    },
+    "216": {
+      "inicio_utc": 1507880930,
+      "fin_utc": 1509090530,
+      "fin_original_utc": 1509090530
+    },
+    "218": {
+      "inicio_utc": 1507900744,
+      "fin_utc": 1509110344,
+      "fin_original_utc": 1509110344
+    },
+    "219": {
+      "inicio_utc": 1508159696,
+      "fin_utc": 1509369296,
+      "fin_original_utc": 1509369296
+    },
+    "221": {
+      "inicio_utc": 1508249753,
+      "fin_utc": 1509459353,
+      "fin_original_utc": 1509459353
+    },
+    "222": {
+      "inicio_utc": 1508312273,
+      "fin_utc": 1509521873,
+      "fin_original_utc": 1509521873
+    },
+    "223": {
+      "inicio_utc": 1508334651,
+      "fin_utc": 1509544251,
+      "fin_original_utc": 1509544251
+    },
+    "224": {
+      "inicio_utc": 1508829842,
+      "fin_utc": 1510039442,
+      "fin_original_utc": 1510039442
+    },
+    "225": {
+      "inicio_utc": 1508840608,
+      "fin_utc": 1510050208,
+      "fin_original_utc": 1510050208
+    },
+    "226": {
+      "inicio_utc": 1508918400,
+      "fin_utc": 1510128000,
+      "fin_original_utc": 1509457467
+    },
+    "227": {
+      "inicio_utc": 1509003172,
+      "fin_utc": 1510212772,
+      "fin_original_utc": 1510212772
+    },
+    "228": {
+      "inicio_utc": 1509093382,
+      "fin_utc": 1510302982,
+      "fin_original_utc": 1510302982
+    },
+    "229": {
+      "inicio_utc": 1509355162,
+      "fin_utc": 1510564762,
+      "fin_original_utc": 1510564762
+    },
+    "230": {
+      "inicio_utc": 1509364082,
+      "fin_utc": 1510573682,
+      "fin_original_utc": 1510573682
+    },
+    "231": {
+      "inicio_utc": 1509374801,
+      "fin_utc": 1510584401,
+      "fin_original_utc": 1510584401
+    },
+    "232": {
+      "inicio_utc": 1509374910,
+      "fin_utc": 1510584510,
+      "fin_original_utc": 1510584510
+    },
+    "233": {
+      "inicio_utc": 1509460392,
+      "fin_utc": 1510669992,
+      "fin_original_utc": 1510669992
+    },
+    "234": {
+      "inicio_utc": 1509529400,
+      "fin_utc": 1510739000,
+      "fin_original_utc": 1510739000
+    },
+    "235": {
+      "inicio_utc": 1509698714,
+      "fin_utc": 1510908314,
+      "fin_original_utc": 1510908314
+    },
+    "236": {
+      "inicio_utc": 1509537600,
+      "fin_utc": 1510747200,
+      "fin_original_utc": 1500568439
+    },
+    "237": {
+      "inicio_utc": 1509612708,
+      "fin_utc": 1510822308,
+      "fin_original_utc": 1510822308
+    },
+    "238": {
+      "inicio_utc": 1509627136,
+      "fin_utc": 1510836736,
+      "fin_original_utc": 1510836736
+    },
+    "239": {
+      "inicio_utc": 1509714099,
+      "fin_utc": 1510923699,
+      "fin_original_utc": 1510923699
+    },
+    "240": {
+      "inicio_utc": 1509961319,
+      "fin_utc": 1511170919,
+      "fin_original_utc": 1511170919
+    },
+    "241": {
+      "inicio_utc": 1510045762,
+      "fin_utc": 1511255362,
+      "fin_original_utc": 1511255362
+    },
+    "242": {
+      "inicio_utc": 1510059805,
+      "fin_utc": 1511269405,
+      "fin_original_utc": 1511269405
+    },
+    "243": {
+      "inicio_utc": 1510061813,
+      "fin_utc": 1511271413,
+      "fin_original_utc": 1511271413
+    },
+    "244": {
+      "inicio_utc": 1510146407,
+      "fin_utc": 1511356007,
+      "fin_original_utc": 1511356007
+    },
+    "245": {
+      "inicio_utc": 1510218314,
+      "fin_utc": 1511427914,
+      "fin_original_utc": 1511427914
+    },
+    "246": {
+      "inicio_utc": 1510217907,
+      "fin_utc": 1511427507,
+      "fin_original_utc": 1511427507
+    },
+    "247": {
+      "inicio_utc": 1510564239,
+      "fin_utc": 1511773839,
+      "fin_original_utc": 1511773839
+    },
+    "248": {
+      "inicio_utc": 1510566432,
+      "fin_utc": 1511776032,
+      "fin_original_utc": 1511776032
+    },
+    "249": {
+      "inicio_utc": 1510580330,
+      "fin_utc": 1511789930,
+      "fin_original_utc": 1511789930
+    },
+    "250": {
+      "inicio_utc": 1510908162,
+      "fin_utc": 1512117762,
+      "fin_original_utc": 1512117762
+    },
+    "251": {
+      "inicio_utc": 1510928787,
+      "fin_utc": 1512138387,
+      "fin_original_utc": 1512138387
+    },
+    "252": {
+      "inicio_utc": 1511255561,
+      "fin_utc": 1512465161,
+      "fin_original_utc": 1512465161
+    },
+    "253": {
+      "inicio_utc": 1511256029,
+      "fin_utc": 1512465629,
+      "fin_original_utc": 1512465629
+    },
+    "254": {
+      "inicio_utc": 1511270625,
+      "fin_utc": 1512480225,
+      "fin_original_utc": 1512480225
+    },
+    "255": {
+      "inicio_utc": 1511449231,
+      "fin_utc": 1512658831,
+      "fin_original_utc": 1512658831
+    },
+    "256": {
+      "inicio_utc": 1511787895,
+      "fin_utc": 1512997495,
+      "fin_original_utc": 1512997495
+    },
+    "257": {
+      "inicio_utc": 1511944587,
+      "fin_utc": 1513154187,
+      "fin_original_utc": 1513154187
+    },
+    "258": {
+      "inicio_utc": 1511961147,
+      "fin_utc": 1513170747,
+      "fin_original_utc": 1513170747
+    },
+    "259": {
+      "inicio_utc": 1512987926,
+      "fin_utc": 1514197526,
+      "fin_original_utc": 1514197526
+    },
+    "260": {
+      "inicio_utc": 1512032293,
+      "fin_utc": 1513241893,
+      "fin_original_utc": 1513241893
+    },
+    "261": {
+      "inicio_utc": 1512377966,
+      "fin_utc": 1513587566,
+      "fin_original_utc": 1513587566
+    },
+    "262": {
+      "inicio_utc": 1512377831,
+      "fin_utc": 1513587431,
+      "fin_original_utc": 1513587431
+    },
+    "263": {
+      "inicio_utc": 1512550499,
+      "fin_utc": 1513760099,
+      "fin_original_utc": 1513760099
+    },
+    "264": {
+      "inicio_utc": 1512569268,
+      "fin_utc": 1513778868,
+      "fin_original_utc": 1513778868
+    },
+    "265": {
+      "inicio_utc": 1512998419,
+      "fin_utc": 1514208019,
+      "fin_original_utc": 1514208019
+    },
+    "266": {
+      "inicio_utc": 1512647928,
+      "fin_utc": 1513857528,
+      "fin_original_utc": 1513857528
+    },
+    "268": {
+      "inicio_utc": 1512722180,
+      "fin_utc": 1513931780,
+      "fin_original_utc": 1513931780
+    },
+    "269": {
+      "inicio_utc": 1512738431,
+      "fin_utc": 1513948031,
+      "fin_original_utc": 1513948031
+    },
+    "270": {
+      "inicio_utc": 1513087272,
+      "fin_utc": 1514296872,
+      "fin_original_utc": 1514296872
+    },
+    "271": {
+      "inicio_utc": 1513249914,
+      "fin_utc": 1514459514,
+      "fin_original_utc": 1514459514
+    },
+    "272": {
+      "inicio_utc": 1513243170,
+      "fin_utc": 1514452770,
+      "fin_original_utc": 1514452770
+    },
+    "273": {
+      "inicio_utc": 1513255319,
+      "fin_utc": 1514464919,
+      "fin_original_utc": 1514464919
+    },
+    "274": {
+      "inicio_utc": 1513601599,
+      "fin_utc": 1514811199,
+      "fin_original_utc": 1514811199
+    },
+    "275": {
+      "inicio_utc": 1513603445,
+      "fin_utc": 1514813045,
+      "fin_original_utc": 1514813045
+    },
+    "276": {
+      "inicio_utc": 1513680033,
+      "fin_utc": 1514889633,
+      "fin_original_utc": 1514889633
+    },
+    "277": {
+      "inicio_utc": 1513689622,
+      "fin_utc": 1514899222,
+      "fin_original_utc": 1514899222
+    },
+    "278": {
+      "inicio_utc": 1513694467,
+      "fin_utc": 1514904067,
+      "fin_original_utc": 1514904067
+    },
+    "279": {
+      "inicio_utc": 1513773468,
+      "fin_utc": 1514983068,
+      "fin_original_utc": 1514983068
+    },
+    "280": {
+      "inicio_utc": 1513949317,
+      "fin_utc": 1515158917,
+      "fin_original_utc": 1515158917
+    },
+    "281": {
+      "inicio_utc": 1515406765,
+      "fin_utc": 1516616365,
+      "fin_original_utc": 1516616365
+    },
+    "282": {
+      "inicio_utc": 1515663388,
+      "fin_utc": 1516872988,
+      "fin_original_utc": 1516872988
+    },
+    "283": {
+      "inicio_utc": 1515763998,
+      "fin_utc": 1516973598,
+      "fin_original_utc": 1516973598
+    },
+    "284": {
+      "inicio_utc": 1516264838,
+      "fin_utc": 1517474438,
+      "fin_original_utc": 1517474438
+    },
+    "285": {
+      "inicio_utc": 1516282350,
+      "fin_utc": 1517491950,
+      "fin_original_utc": 1517491950
+    },
+    "286": {
+      "inicio_utc": 1516625674,
+      "fin_utc": 1517835274,
+      "fin_original_utc": 1517835274
+    },
+    "287": {
+      "inicio_utc": 1517389201,
+      "fin_utc": 1518598801,
+      "fin_original_utc": 1518598801
+    },
+    "289": {
+      "inicio_utc": 1517835016,
+      "fin_utc": 1519044616,
+      "fin_original_utc": 1519044616
+    },
+    "290": {
+      "inicio_utc": 1517835315,
+      "fin_utc": 1519044915,
+      "fin_original_utc": 1519044915
+    },
+    "291": {
+      "inicio_utc": 1516873967,
+      "fin_utc": 1518083567,
+      "fin_original_utc": 1518083567
+    },
+    "292": {
+      "inicio_utc": 1516885961,
+      "fin_utc": 1518095561,
+      "fin_original_utc": 1518095561
+    },
+    "293": {
+      "inicio_utc": 1518597580,
+      "fin_utc": 1519807180,
+      "fin_original_utc": 1519807180
+    },
+    "294": {
+      "inicio_utc": 1518441163,
+      "fin_utc": 1519650763,
+      "fin_original_utc": 1519650763
+    },
+    "295": {
+      "inicio_utc": 1518770920,
+      "fin_utc": 1519980520,
+      "fin_original_utc": 1519980520
+    },
+    "296": {
+      "inicio_utc": 1518793767,
+      "fin_utc": 1520003367,
+      "fin_original_utc": 1520003367
+    },
+    "298": {
+      "inicio_utc": 1519133403,
+      "fin_utc": 1520343003,
+      "fin_original_utc": 1520343003
+    },
+    "299": {
+      "inicio_utc": 1519133607,
+      "fin_utc": 1520343207,
+      "fin_original_utc": 1520343207
+    },
+    "300": {
+      "inicio_utc": 1519219744,
+      "fin_utc": 1520429344,
+      "fin_original_utc": 1520429344
+    },
+    "301": {
+      "inicio_utc": 1519395786,
+      "fin_utc": 1520605386,
+      "fin_original_utc": 1520605386
+    },
+    "302": {
+      "inicio_utc": 1519394434,
+      "fin_utc": 1520604034,
+      "fin_original_utc": 1520604034
+    },
+    "303": {
+      "inicio_utc": 1519655770,
+      "fin_utc": 1520865370,
+      "fin_original_utc": 1520865370
+    },
+    "304": {
+      "inicio_utc": 1519738287,
+      "fin_utc": 1520947887,
+      "fin_original_utc": 1520947887
+    },
+    "305": {
+      "inicio_utc": 1520244903,
+      "fin_utc": 1521454503,
+      "fin_original_utc": 1521454503
+    },
+    "306": {
+      "inicio_utc": 1520257500,
+      "fin_utc": 1521467100,
+      "fin_original_utc": 1521467100
+    },
+    "307": {
+      "inicio_utc": 1520332546,
+      "fin_utc": 1521542146,
+      "fin_original_utc": 1521542146
+    },
+    "309": {
+      "inicio_utc": 1520497990,
+      "fin_utc": 1521707590,
+      "fin_original_utc": 1521707590
+    },
+    "310": {
+      "inicio_utc": 1520513906,
+      "fin_utc": 1521723506,
+      "fin_original_utc": 1521723506
+    },
+    "311": {
+      "inicio_utc": 1520864516,
+      "fin_utc": 1522074116,
+      "fin_original_utc": 1522074116
+    },
+    "313": {
+      "inicio_utc": 1520933054,
+      "fin_utc": 1522142654,
+      "fin_original_utc": 1522142654
+    },
+    "315": {
+      "inicio_utc": 1521105230,
+      "fin_utc": 1522314830,
+      "fin_original_utc": 1522314830
+    },
+    "316": {
+      "inicio_utc": 1521190730,
+      "fin_utc": 1522400330,
+      "fin_original_utc": 1522400330
+    },
+    "317": {
+      "inicio_utc": 1521449426,
+      "fin_utc": 1522659026,
+      "fin_original_utc": 1522659026
+    },
+    "318": {
+      "inicio_utc": 1521539121,
+      "fin_utc": 1522748721,
+      "fin_original_utc": 1522748721
+    },
+    "319": {
+      "inicio_utc": 1521537930,
+      "fin_utc": 1522747530,
+      "fin_original_utc": 1522747530
+    },
+    "320": {
+      "inicio_utc": 1521640360,
+      "fin_utc": 1522849960,
+      "fin_original_utc": 1522849960
+    },
+    "321": {
+      "inicio_utc": 1521823444,
+      "fin_utc": 1523033044,
+      "fin_original_utc": 1523033044
+    },
+    "322": {
+      "inicio_utc": 1522065480,
+      "fin_utc": 1523275080,
+      "fin_original_utc": 1523275080
+    },
+    "323": {
+      "inicio_utc": 1521823443,
+      "fin_utc": 1523033043,
+      "fin_original_utc": 1523033043
+    },
+    "325": {
+      "inicio_utc": 1522224557,
+      "fin_utc": 1523434157,
+      "fin_original_utc": 1523434157
+    },
+    "326": {
+      "inicio_utc": 1522238783,
+      "fin_utc": 1523448383,
+      "fin_original_utc": 1523448383
+    },
+    "328": {
+      "inicio_utc": 1522758222,
+      "fin_utc": 1523967822,
+      "fin_original_utc": 1523967822
+    },
+    "329": {
+      "inicio_utc": 1523014457,
+      "fin_utc": 1524224057,
+      "fin_original_utc": 1524224057
+    },
+    "330": {
+      "inicio_utc": 1523346220,
+      "fin_utc": 1524555820,
+      "fin_original_utc": 1524555820
+    },
+    "331": {
+      "inicio_utc": 1523638800,
+      "fin_utc": 1524848400,
+      "fin_original_utc": 1524744920
+    },
+    "332": {
+      "inicio_utc": 1525086809,
+      "fin_utc": 1526296409,
+      "fin_original_utc": 1526296409
+    },
+    "333": {
+      "inicio_utc": 1525075083,
+      "fin_utc": 1526284683,
+      "fin_original_utc": 1526284683
+    },
+    "334": {
+      "inicio_utc": 1525072926,
+      "fin_utc": 1526282526,
+      "fin_original_utc": 1526282526
+    },
+    "335": {
+      "inicio_utc": 1525096472,
+      "fin_utc": 1526306072,
+      "fin_original_utc": 1526306072
+    }
+  }
+}

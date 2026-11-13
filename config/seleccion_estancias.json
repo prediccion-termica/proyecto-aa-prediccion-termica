@@ -1,0 +1,9 @@
+{
+  "_comentario": "Pasada 1: room_and_appliance_sensors.zip. Temperatura y humedad de todas las estancias (todas las viviendas); sondas de radiador y aparatos de las viviendas ampliadas. Se excluyen la luz (sin calibrar) y las sondas de grifos, horno y estufas (uso de agua caliente y cocina: no hacen falta para las preguntas del proyecto).",
+  "rules": [
+    {"homeids": "*", "boxtypes": ["room"], "sensortypes": ["temperature"], "kind": "instant", "scale": 0.1},
+    {"homeids": "*", "boxtypes": ["room"], "sensortypes": ["humidity"], "kind": "instant", "scale": 0.1},
+    {"homeids": "*", "boxtypes": ["tempprobe"], "sensortypes": ["radiator-input", "radiator-output"], "kind": "instant", "scale": 0.1},
+    {"homeids": "*", "boxtypes": ["electric-appliance"], "sensortypes": "*", "kind": "power", "scale": 1.0, "max_hold_s": 3720}
+  ]
+}

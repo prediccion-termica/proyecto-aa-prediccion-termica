@@ -1,0 +1,79 @@
+% Entrega 3 (30 de noviembre): artículo final. Plantilla de la guía de la asignatura (apartado 4).
+% ESQUELETO: ningún resultado de aprendizaje automático está escrito porque aún no existe.
+% Cada \PENDIENTE marca lo que se rellena al terminar los experimentos. Las cifras salen de
+% machine_learning/results/ (generadas por los scripts) y nunca se copian a mano sin comprobarlas.
+% Extensión orientativa: 8--12 páginas sin anexos. Figuras y tablas numeradas y con título.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\graphicspath{{../../docs/figuras/}}
+\newcommand{\PENDIENTE}[1]{\textbf{[PENDIENTE: #1]}}
+
+\title{Proyecto Final de Aprendizaje Automatico: \\
+Corrección aprendida de un modelo térmico físico para predecir la temperatura de las estancias}
+\author{\PENDIENTE{nombre(s) del autor(es)} \\
+Grado en Ingenieria Matematica \\
+Universidad Francisco de Vitoria}
+\date{Curso 2025--2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\PENDIENTE{150--250 palabras al final: problema, datos (IDEAL, 255 viviendas del Reino Unido),
+método (corrector del residuo de un modelo físico), resultado principal en prueba con su intervalo
+de confianza y conclusión.}
+\end{abstract}
+
+\section{Introduccion}
+% Motivación: la app planifica la calefacción con un modelo de Newton de una estancia; su error
+% condiciona la decisión. Pregunta: ¿un corrector aprendido sobre el residuo de la física generaliza
+% a viviendas no vistas mejor que la física calibrada y que un modelo directo?
+% Aprendizaje automático informado por la física \cite{karniadakis2021piml}.
+\PENDIENTE{redactar a partir de docs/metodologia\_propuesta.md y de la propuesta.}
+
+\section{Descripcion del problema y de los datos}
+\subsection{Datos}
+% IDEAL \cite{pullinger2021ideal,goddard2021idealdata}: fuente, licencia CC BY 4.0, sensores,
+% unidades y frecuencias (docs/auditoria_ideal.md); extracción en flujo sin descomprimir los 32 GB.
+\subsection{Preparación}
+% Agregación a 15 min (docs/dataset_maestro.md), reglas de calidad y de valores ausentes,
+% elegibilidad y particiones por vivienda (docs/particiones.md).
+% Tabla: viviendas por conjunto y estrato (splits/particiones.json).
+\subsection{Análisis exploratorio}
+% Figuras de docs/figuras/ generadas por scripts/eda.py (solo entrenamiento y validación):
+% cobertura_temperatura, temp_interior, caldera_ida, gas_vs_exterior, correlaciones_termicas.
+\PENDIENTE{texto y figuras.}
+
+\section{Metodologia}
+\subsection{Modelo físico de referencia}
+% Newton de una estancia con paso exacto (ZOH): C dT/dt = -U (T - T_ext) + Q;
+% valores por defecto de la app (ISO 13790 \cite{iso13790}) y calibración de tau con enfriamientos
+% en los 14 primeros días de cada vivienda.
+\subsection{Modelos de aprendizaje automático}
+\PENDIENTE{solo lo que se implemente de verdad, con su justificación teórica
+(docs/metodologia\_propuesta.md) y las bibliotecas \cite{pedregosa2011sklearn,chollet2021deep}.}
+\subsection{Diseño experimental}
+% Referencias: persistencia, física sin calibrar y calibrada. Métricas: MAE, RMSE, sesgo, p90.
+% Intervalos de confianza por remuestreo de viviendas. La prueba se usa una sola vez.
+
+\section{Experimentos y resultados}
+% Tabla 1: error de las referencias físicas en validación (results/fisica_errores.csv).
+% Tabla 2: \PENDIENTE{modelos de aprendizaje automático en validación}.
+% Tabla 3: \PENDIENTE{evaluación final en prueba, una sola vez}.
+% Análisis crítico: por horizonte, con y sin calefacción, por tipo de vivienda.
+\PENDIENTE{resultados.}
+
+\section{Conclusiones y lineas futuras}
+\PENDIENTE{conclusiones, limitaciones (Reino Unido 2016--2018, caldera de gas, calefacción
+deducida de la temperatura de ida) y líneas futuras.}
+
+\bibliographystyle{plain}
+\bibliography{referencias}
+\end{document}

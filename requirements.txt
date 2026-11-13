@@ -1,0 +1,7 @@
+# Probado con Python 3.13
+numpy==2.5.4
+pandas==3.0.6
+pyarrow==26.0.0
+matplotlib==3.11.2
+scikit-learn==1.9.1
+joblib==1.6.0

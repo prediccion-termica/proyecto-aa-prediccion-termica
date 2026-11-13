@@ -1,0 +1,19 @@
+{
+  "_comentario": "Parámetros de la preparación. Se fijan ANTES de mirar el conjunto de prueba; los que dependen del EDA (umbral de calefacción) se decidieron solo con viviendas de entrenamiento y validación (docs/calidad.md).",
+  "seed": 20261021,
+  "fractions": [0.6, 0.2, 0.2],
+  "strata": ["install_type", "hometype"],
+  "calibration_days": 14,
+  "eligibility": {
+    "min_room_days": 30,
+    "min_room_coverage": 0.5,
+    "min_boiler_days": 30
+  },
+  "valid_ranges": {
+    "_comentario": "Solo valores físicamente imposibles para el interior de una vivienda o para el exterior en Escocia: se marcan como sin dato y se cuentan. No se recortan extremos plausibles.",
+    "room_temp_c": [0.0, 40.0],
+    "outdoor_temp_c": [-25.0, 40.0]
+  },
+  "heating": {"flow_on_c": 40.0},
+  "ref_every_bins": 4
+}

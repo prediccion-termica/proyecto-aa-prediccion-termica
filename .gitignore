@@ -1,0 +1,30 @@
+# Datos (se regeneran; el original ocupa 32 GB)
+data/
+results/
+*.parquet
+*.joblib
+
+# Resultados que se regeneran (se conservan solo los CSV de resumen)
+modelo_mlp/resultados/*
+!modelo_mlp/resultados/resumen_h4.csv
+!modelo_mlp/resultados/metricas_por_vivienda_h4.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

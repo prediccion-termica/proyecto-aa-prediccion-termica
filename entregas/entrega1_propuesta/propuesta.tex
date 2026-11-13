@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+
+\title{Propuesta de Proyecto Final de Aprendizaje Autom\'atico:\\[2pt]
+\large Corregir con aprendizaje autom\'atico el modelo t\'ermico de una aplicaci\'on de planificaci\'on energ\'etica dom\'estica, validado con mediciones reales (IDEAL)}
+\author{Ignacio Ramos Nicol\'as \\ Grado en Ingenier\'ia Matem\'atica \\ Universidad Francisco de Vitoria}
+\date{Curso 2025--2026 --- Entrega 1 (23 de octubre)}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{1. T\'itulo provisional}
+\emph{Correcci\'on con aprendizaje autom\'atico del modelo f\'isico de temperatura de una aplicaci\'on de planificaci\'on energ\'etica, evaluada en viviendas reales no vistas.}
+
+\section*{2. Objetivo: problema, pregunta e hip\'otesis}
+En el Proyecto Integrador del curso pasado dise\~namos un sistema que decide la hora de encendido de la climatizaci\'on resolviendo la ley de enfriamiento de Newton, $C\,\dot T = P - H\,(T - T_{\mathrm{ext}})$, y optimizando el coste. Desde entonces lo he convertido en una aplicaci\'on completa (viviendas por estancias, planos, tarifas y fotovoltaica). Su l\'imite es el modelo: un nodo por estancia, sin ganancias solares ni internas y con par\'ametros orientativos. Nunca se ha contrastado con mediciones reales.
+
+\textbf{Pregunta principal.} ¿Puede un modelo de aprendizaje autom\'atico mejorar la predicci\'on de la temperatura de una estancia a 15, 30 y 60 minutos que hace el modelo f\'isico, evaluado con mediciones de \emph{viviendas que no se han usado para entrenar}?
+
+\textbf{Pregunta secundaria} (separada de la anterior). ¿Esa mejora cambia la decisi\'on del planificador? Se medir\'a con el error al predecir cu\'anto tarda una estancia en calentarse en los episodios reales de encendido: es la magnitud que fija la hora de encendido.
+
+\textbf{Hip\'otesis.} H1: un corrector aprendido del residuo (medici\'on $-$ f\'isica) reduce el error absoluto medio (MAE) de la f\'isica calibrada, con un intervalo de confianza que no incluye el cero. H2: la mejora se concentra en lo que un modelo de un nodo no representa (arranque de la calefacci\'on, ganancias no medidas, calor de las estancias vecinas). H3: el corrector reduce el error del tiempo de calentamiento.
+
+\textbf{Utilidad.} Saber cu\'anto y d\'onde se equivoca el modelo f\'isico de una aplicaci\'on real, y si un corrector aprendido se puede integrar en ella con una mejora medida, no supuesta.
+
+\section*{3. Tipo de aprendizaje autom\'atico}
+\textbf{Aprendizaje supervisado de regresi\'on con una red neuronal (perceptr\'on multicapa) como corrector del residuo de un modelo f\'isico:}
+\[
+\hat T(t+h) = T_{\text{f\'isica}}(t+h) + f_\theta(\mathbf x_t), \qquad f_\theta \text{ entrenada con el objetivo } T(t+h) - T_{\text{f\'isica}}(t+h).
+\]
+Se elige porque aprovecha la f\'isica (que aporta la din\'amica correcta) y deja a la red solo lo que falta. Si $f_\theta\equiv 0$ se recupera exactamente la aplicaci\'on, as\'i que la mejora es atribuible. Se comparar\'a sobre las mismas filas con referencias que cualquier modelo debe batir: persistencia, f\'isica con supuestos, f\'isica calibrada, un corrector \emph{lineal} (para comprobar si la no linealidad aporta) y un perceptr\'on \emph{directo} sin f\'isica (para medir el valor de la f\'isica). El agrupamiento no supervisado se plantea solo como an\'alisis de \emph{d\'onde} mejora (H2). La computaci\'on evolutiva se descarta: la calibraci\'on f\'isica tiene soluci\'on cerrada y una selecci\'on gen\'etica de variables sobreajustar\'ia la validaci\'on.
+
+\section*{4. Fuente de datos fiable}
+\textbf{IDEAL Household Energy Dataset} (Universidad de Edimburgo; \url{https://doi.org/10.7488/ds/2836}; art\'iculo descriptor en \emph{Scientific Data}, 2021).
+\begin{itemize}
+\item \textbf{Tama\~no:} 32{,}3\,GB comprimidos; 255 viviendas escocesas con sensores entre 2016 y 2018 (de 55 a 673 d\'ias, 286 de media); 1958 sensores de temperatura y humedad de estancias, uno por estancia.
+\item \textbf{Variables principales:} temperatura y humedad de cada estancia cada 12\,s, electricidad cada segundo, gas por pulsos, temperaturas de ida y retorno de la caldera, meteorolog\'ia de la zona cada 15\,min; metadatos de superficie, altura, muros y ventanas exteriores y radiadores de cada estancia, y tipo y \'epoca de la vivienda.
+\item \textbf{Fiabilidad:} proyecto de investigaci\'on con instalaci\'on por t\'ecnicos, documentaci\'on detallada (unidades, frecuencias, incidencias conocidas) y publicaci\'on revisada por pares.
+\item \textbf{Licencia y riesgos:} Creative Commons BY 4.0 (verificada en el archivo de licencia): uso y redistribuci\'on con atribuci\'on. Datos anonimizados por los autores. No usar\'e los datos personales (edad, empleo, ingresos), que no son necesarios. Riesgo de generalizaci\'on: viviendas escocesas con caldera de gas, que no representan a viviendas espa\~nolas ni a bombas de calor; se declarar\'a como limitaci\'on.
+\end{itemize}
+El volumen obliga a una preparaci\'on cuidadosa:
+\begin{itemize}
+\item lectura en flujo del ZIP sin extraerlo;
+\item agregaci\'on a 15 minutos, integrando la potencia a energ\'ia;
+\item un dataset maestro independiente del algoritmo;
+\item particiones por vivienda completa (entrenamiento, validaci\'on y prueba) fijadas antes de modelar.
+\end{itemize}
+
+\section*{5. Lenguaje y herramientas}
+\textbf{Python 3.13} con pandas y pyarrow (tablas en Parquet), NumPy y matplotlib; scikit-learn para las referencias y las m\'etricas; \textbf{PyTorch} o Keras para el perceptr\'on, a decidir por la facilidad de defender el c\'odigo (scikit-learn \texttt{MLPRegressor} es una alternativa si basta). El modelo f\'isico se reimplementa en Python a partir de la aplicaci\'on (TypeScript) y se comprueba con pruebas de soluci\'on exacta. Todo se versiona con Git y se acompa\~na de instrucciones para regenerar los datos sin versionar los 32\,GB.
+
+\section*{6. Planificaci\'on preliminar}
+\begin{tabular}{@{}p{3.0cm}p{12.3cm}@{}}
+\toprule
+\textbf{Fechas} & \textbf{Tareas} \\
+\midrule
+hasta 23 oct & Propuesta; auditor\'ia de IDEAL; lectura en flujo y agregaci\'on a 15 min. \\
+24 oct -- 13 nov & An\'alisis exploratorio; limpieza; dataset maestro; particiones; error del modelo f\'isico; referencias (persistencia, f\'isica, lineal); primeros experimentos. \textbf{Entrega 2.} \\
+14 -- 30 nov & Perceptr\'on corrector y directo; ajuste con validaci\'on; evaluaci\'on \'unica en prueba con intervalos de confianza por vivienda; an\'alisis por subgrupos; tiempo de calentamiento; art\'iculo en LaTeX. \textbf{Entrega 3.} \\
+1 -- 11 dic & Diapositivas, demostraci\'on del c\'odigo y defensa. \\
+\bottomrule
+\end{tabular}
+
+\noindent\textbf{Reparto:} trabajo individual (si finalmente se hace en pareja, se repartir\'a por bloques y ambos podremos explicar todo el c\'odigo).
+
+\end{document}

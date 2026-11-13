@@ -1,0 +1,9 @@
+{
+  "_comentario": "Pasada 2: household_sensors.zip. Electricidad general (1 s), circuitos (5 s), gas (pulsos en Wh) y las cuatro sondas de la caldera combi (ida y retorno de calefacción, agua caliente y fría) de todas las viviendas. La meteorología (weatherreading.csv.gz, tres columnas) se procesa aparte.",
+  "rules": [
+    {"homeids": "*", "boxtypes": ["electric-mains"], "sensortypes": ["electric-combined"], "kind": "power", "scale": 1.0, "max_hold_s": 10},
+    {"homeids": "*", "boxtypes": ["electric-subcircuit"], "sensortypes": "*", "kind": "power", "scale": 1.0, "max_hold_s": 30},
+    {"homeids": "*", "boxtypes": ["gas-pulse"], "sensortypes": ["gas"], "kind": "pulse", "scale": 1.0},
+    {"homeids": "*", "boxtypes": ["tempprobe"], "sensortypes": ["central-heating-flow", "central-heating-return", "hot-water-hot-pipe", "hot-water-cold-pipe"], "kind": "instant", "scale": 0.1}
+  ]
+}

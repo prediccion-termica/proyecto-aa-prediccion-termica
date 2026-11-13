@@ -1,0 +1,1 @@
+"""Lectura, limpieza y agregación del dataset IDEAL, sin modelos predictivos."""
