@@ -7,11 +7,11 @@ en streaming sin extraerlos. Las cifras de series (cobertura, huecos, valores) e
 
 ## Contenido de los ZIP (listado completo)
 
-| ZIP interno | Entradas | Tamaño .csv.gz | Lo que se usa |
-|---|---|---|---|
-| `household_sensors.zip` | 1595 | 20,3 GB | Electricidad general a 1 s (254), circuitos a 5 s (79, ampliadas), gas por pulsos (255), sondas de caldera a 12 s (≈ 250 × 4) y un archivo de meteorología |
-| `room_and_appliance_sensors.zip` | 4825 | 18,1 GB | Temperatura y humedad de estancia a 12 s (1958 cada una); radiadores (259 × 2), aparatos (≈ 220) y otras sondas en las ampliadas |
-| `auxiliarydata.zip` | 26097 | 9,3 GB | Luz sin calibrar (8,6 GB, no se usa), batería, propagación horaria (útil para distinguir huecos de gas), lecturas anómalas y resúmenes horarios |
+|            ZIP interno           | Entradas | Tamaño .csv.gz | Lo que se usa |
+|----------------------------------|----------|----------------|---------------|
+| `household_sensors.zip`          | 1595     | 20,3 GB        | Electricidad general a 1 s (254), circuitos a 5 s (79, ampliadas), gas por pulsos (255), sondas de caldera a 12 s (≈ 250 × 4) y un archivo de meteorología |
+| `room_and_appliance_sensors.zip` | 4825     | 18,1 GB        | Temperatura y humedad de estancia a 12 s (1958 cada una); radiadores (259 × 2), aparatos (≈ 220) y otras sondas en las ampliadas |
+| `auxiliarydata.zip`              | 26097    | 9,3 GB         | Luz sin calibrar (8,6 GB, no se usa), batería, propagación horaria (útil para distinguir huecos de gas), lecturas anómalas y resúmenes horarios |
 
 ## Disponibilidad por variable
 
@@ -20,7 +20,7 @@ Naturaleza: **medido** (sensor), **declarado** (encuesta o técnico), **derivado
 algunas viviendas) y **no disponible** (IDEAL no lo tiene).
 
 | Variable pedida | En IDEAL | Naturaleza | Dónde | Comentario |
-|---|---|---|---|---|
+|-----------------|----------|------------|-------|------------|
 | Tipo de vivienda | Sí | declarado | home.hometype | Piso o casa |
 | Superficie | Por estancia | declarado | room.floorarea (0,1 m²) | 106 estancias con 0 (sin dato); la vivienda completa solo en 155 de 255 |
 | Volumen / dimensiones | Altura por estancia | declarado + derivado | room.height (cm) | Volumen = superficie × altura (derivado). **No hay largo ni ancho, ni posición** |

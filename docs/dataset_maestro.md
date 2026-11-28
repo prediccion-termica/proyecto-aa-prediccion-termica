@@ -19,16 +19,16 @@ lecturas leídas, descartadas y conservadas, primera y última marca de tiempo y
 ## Rejilla temporal
 
 - Intervalo *k* = [k·900, (k+1)·900) segundos UTC; columna `bin_start` = k·900.
-- Una fila solo existe si hubo lecturas en ese intervalo. **No se rellena ni se interpola nada.**
+- Una fila solo existe si hubo lecturas en ese intervalo. No se rellena ni se interpola nada.
 - Las horas locales (Reino Unido, con cambio de horario) se calculan solo en las tablas por tarea
   (`hour_local`, `dow`, `month`).
 
 ### Cómo se agrega cada tipo de señal (aggregate.py)
 
 | Tipo | Señales | Cálculo en el intervalo |
-|---|---|---|
+|------|---------|-------------------------|
 | Instantánea | temperatura y humedad de estancia, sondas de caldera y radiador | `n`, `mean`, `min`, `max`, `last`, `last_offset_s` (segundos desde el inicio del intervalo hasta la última lectura) |
-| Potencia | red (1 s), subcircuitos (5 s), aparatos | Energía `energy_wh` = ∫P dt por retención de orden cero, **limitada** a `max_hold_s` (10 s red, 30 s subcircuitos, 3720 s aparatos, que solo informan al cambiar). `covered_s` = segundos cubiertos. `max_w` = potencia máxima. **Las potencias nunca se suman como si fueran energías.** |
+| Potencia | red (1 s), subcircuitos (5 s), aparatos | Energía `energy_wh` = ∫P dt por retención de orden cero, limitada a `max_hold_s` (10 s red, 30 s subcircuitos, 3720 s aparatos, que solo informan al cambiar). `covered_s` = segundos cubiertos. `max_w` = potencia máxima. Las potencias nunca se suman como si fueran energías. |
 | Pulsos | gas | Suma de los Wh de los pulsos (`gas_wh`) |
 
 Las escalas de IDEAL se aplican al leer (temperatura en décimas de °C → °C). Las lecturas con hora
@@ -50,7 +50,7 @@ que genera `catalog.py`. Decisiones:
 ### Series (una carpeta por familia y un archivo por vivienda)
 
 | Familia | Columnas principales | Clave |
-|---|---|---|
+|---------|----------------------|-------|
 | `room_climate` | `temp_{n,mean,min,max,last,last_offset_s}`, `hum_*` (si hay sensor), `temp_sensorid` | `homeid`, `roomid`, `bin_start` |
 | `boiler` | `ch_flow_*`, `ch_return_*`, `hw_hot_*`, `hw_cold_*` con `mean`, `last` y `n` (ida y retorno de calefacción, agua caliente y fría) | `homeid`, `bin_start` |
 | `radiators` | estadísticas instantáneas + `probe` (entrada o salida del radiador) | `homeid`, `roomid`, `sensorid`, `bin_start` |
@@ -89,16 +89,16 @@ que genera `catalog.py`. Decisiones:
 Una fila por estancia, instante de referencia (cada hora en punto: `ref_every_bins = 4`) y horizonte
 `horizon_steps` ∈ {1, 2, 4} (15, 30 y 60 min).
 
-| Grupo | Columnas |
-|---|---|
-| Estado | `temp_t0`, `temp_mean_t0`, `temp_lag1/2/4`, `hum_t0` |
-| Exterior | `text_t0`, `text_lag4` |
-| Calefacción (pasado) | `heat_t0`, `heat_last_1h`, `heat_last_6h` (fracción en marcha según la regla de la caldera) |
-| Calendario | `hour_local`, `dow`, `month` |
-| Escenario (futuro conocido) | `ctrl_text_mean`, `ctrl_heat_mean` |
-| Referencias | `persistence`, `phys_prior` (física con los valores por defecto de la app), `phys_cal` (física con τ calibrada) |
-| Objetivo | `target_temp` |
-| Control | `homeid`, `roomid`, `ref_utc`, `in_calibration_window`, `tau_cal_h`, `n_cooldowns` |
+|            Grupo            |                                                  Columnas                                                       |
+|-----------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Estado                      | `temp_t0`, `temp_mean_t0`, `temp_lag1/2/4`, `hum_t0`                                                            |
+| Exterior                    | `text_t0`, `text_lag4`                                                                                          |
+| Calefacción (pasado)        | `heat_t0`, `heat_last_1h`, `heat_last_6h` (fracción en marcha según la regla de la caldera)                     |
+| Calendario                  | `hour_local`, `dow`, `month`                                                                                    |
+| Escenario (futuro conocido) | `ctrl_text_mean`, `ctrl_heat_mean`                                                                              |
+| Referencias                 | `persistence`, `phys_prior` (física con los valores por defecto de la app), `phys_cal` (física con τ calibrada) |
+| Objetivo                    | `target_temp`                                                                                                   |
+| Control                     | `homeid`, `roomid`, `ref_utc`, `in_calibration_window`, `tau_cal_h`, `n_cooldowns`                              |
 
 Reglas:
 
@@ -112,11 +112,11 @@ Reglas:
 
 Una fila por vivienda y hora en punto.
 
-| Grupo | Columnas (prefijo `elec_` o `gas_`) |
-|---|---|
+|     Grupo      |                             Columnas (prefijo `elec_` o `gas_`)                                 |
+|----------------|-------------------------------------------------------------------------------------------------|
 | Consumo pasado | `*_t0_wh`, `*_last_1h_wh`, `*_last_24h_wh`, `*_same_15m_yesterday_wh`, `*_same_1h_yesterday_wh` |
-| Contexto | `text_t0`, `heat_last_1h`, `hour_local`, `dow`, `month` |
-| Objetivos | `target_*_next_15m_wh`, `target_*_next_1h_wh` |
+| Contexto       | `text_t0`, `heat_last_1h`, `hour_local`, `dow`, `month`                                         |
+| Objetivos      | `target_*_next_15m_wh`, `target_*_next_1h_wh`                                                   |
 
 Reglas:
 
