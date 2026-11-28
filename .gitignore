@@ -28,3 +28,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Experimentos: lo que se regenera o es demasiado grande
+experimentos/resultados/madrid_filas_resumen.csv

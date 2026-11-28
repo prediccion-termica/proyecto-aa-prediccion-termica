@@ -51,35 +51,43 @@ def _bajar(url: str, destino: Path) -> None:
 
 
 def descargar_zenodo(carpeta: Path | None = None) -> list[Path]:
-    """Descarga los dos ZIP del registro de Zenodo (si faltan) y comprueba su MD5 con el publicado."""
+    """ZIP de Madrid que haya en `carpeta`. Si no hay ninguno, intenta descargarlos del registro de Zenodo.
+
+    Si la descarga automática falla, basta con descargar a mano los archivos del registro
+    (https://zenodo.org/records/20367908) y dejarlos en `data/external/madrid/` con el nombre que tengan.
+    """
     carpeta = carpeta or C.DATOS_MADRID
     carpeta.mkdir(parents=True, exist_ok=True)
-    faltan = [n for n in C.MADRID_ARCHIVOS if not (carpeta / n).exists()]
-    if faltan:
-        api = f"https://zenodo.org/api/records/{C.ZENODO_REGISTRO}"
+    zips = sorted(carpeta.glob("*.zip"))
+    if zips:
+        print(f"  ZIP de Madrid encontrados: {', '.join(z.name for z in zips)}", flush=True)
+        return zips
+    api = f"https://zenodo.org/api/records/{C.ZENODO_REGISTRO}"
+    try:
         with urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": "proyecto-aa-ufv"}), timeout=60) as r:
             ficha = json.load(r)
-        for f in ficha.get("files", []):
-            nombre = f.get("key") or f.get("filename")
-            if nombre not in faltan:
-                continue
-            links = f.get("links", {})
-            url = links.get("content") or links.get("self") or links.get("download")
-            print(f"  descargando {nombre} de Zenodo…", flush=True)
-            _bajar(url, carpeta / nombre)
-            md5 = (f.get("checksum") or "").removeprefix("md5:")
-            if md5 and hashlib.md5((carpeta / nombre).read_bytes()).hexdigest() != md5:
-                (carpeta / nombre).unlink()
-                raise RuntimeError(f"{nombre}: el MD5 no coincide con el de Zenodo")
-        for nombre in faltan:  # si la ficha no listaba el archivo, enlace directo de descarga
-            if not (carpeta / nombre).exists():
-                print(f"  descargando {nombre} (enlace directo)…", flush=True)
-                _bajar(f"https://zenodo.org/records/{C.ZENODO_REGISTRO}/files/{nombre}?download=1", carpeta / nombre)
-    rutas = [carpeta / n for n in C.MADRID_ARCHIVOS]
-    if not all(r.exists() for r in rutas):
-        raise FileNotFoundError(f"Faltan {C.MADRID_ARCHIVOS} en {carpeta}. Descárgalos de "
-                                f"https://zenodo.org/records/{C.ZENODO_REGISTRO} y vuelve a ejecutar.")
-    return rutas
+    except Exception as e:  # noqa: BLE001
+        raise SystemExit(f"No se pudo consultar Zenodo ({e}). Descarga a mano los ZIP de "
+                         f"https://zenodo.org/records/{C.ZENODO_REGISTRO} y déjalos en {carpeta}") from e
+    archivos = ficha.get("files", [])
+    archivos = archivos.get("entries", {}).values() if isinstance(archivos, dict) else archivos
+    for f in archivos:
+        nombre = f.get("key") or f.get("filename") or ""
+        if not nombre.lower().endswith(".zip"):
+            continue
+        links = f.get("links", {})
+        url = links.get("content") or links.get("self") or links.get("download")
+        print(f"  descargando {nombre} de Zenodo…", flush=True)
+        _bajar(url, carpeta / nombre)
+        md5 = (f.get("checksum") or "").removeprefix("md5:")
+        if md5 and hashlib.md5((carpeta / nombre).read_bytes()).hexdigest() != md5:
+            (carpeta / nombre).unlink()
+            raise RuntimeError(f"{nombre}: el MD5 no coincide con el de Zenodo")
+    zips = sorted(carpeta.glob("*.zip"))
+    if not zips:
+        raise SystemExit(f"Zenodo no ha devuelto ningún ZIP. Descárgalos a mano de "
+                         f"https://zenodo.org/records/{C.ZENODO_REGISTRO} y déjalos en {carpeta}")
+    return zips
 
 
 def exterior_openmeteo(carpeta: Path | None = None, archivo: Path | None = None) -> pd.Series:
@@ -106,10 +114,10 @@ def variable_de(nombre: str) -> str | None:
 
 
 def vivienda_de(ruta: str) -> str:
-    m = re.search(r"(?<![A-Z0-9])(D\d\d)(?!\d)", ruta.upper())
+    m = re.search(r"(?<![A-Z0-9])D(?:WELLING)?[_ -]?(\d{1,2})(?!\d)", ruta.upper())
     if not m:
-        raise ValueError(f"No se reconoce la vivienda en {ruta}")
-    return m.group(1)
+        raise SystemExit(f"No se reconoce la vivienda en la ruta «{ruta}». Mándame esta línea.")
+    return f"D{int(m.group(1)):02d}"
 
 
 def leer_csv(raw: bytes) -> pd.DataFrame:
@@ -123,17 +131,26 @@ def leer_csv(raw: bytes) -> pd.DataFrame:
     return pd.DataFrame({"local": local, "valor": valor}).dropna()
 
 
+def zona_de(texto: str) -> str | None:
+    t = texto.upper()
+    return "UHI" if "UHI" in t else "UP" if re.search(r"(?<![A-Z])UP(?![A-Z])", t) else None
+
+
 def leer_zip(ruta: Path) -> pd.DataFrame:
     """Lecturas de temperatura y humedad de todas las viviendas del ZIP (hora local, sin limpiar)."""
-    zona = "UHI" if "UHI" in ruta.name.upper() else "UP"
-    partes = []
+    partes, vistos = [], []
     with zipfile.ZipFile(ruta) as z:
         for info in z.infolist():
+            vistos.append(info.filename)
             var = variable_de(info.filename)
             if not info.filename.lower().endswith(".csv") or var is None:
                 continue
+            zona = zona_de(info.filename) or zona_de(ruta.name) or ruta.stem
             d = leer_csv(z.read(info))
             partes.append(d.assign(vivienda=vivienda_de(info.filename), zona=zona, variable=var))
+    if not partes:
+        raise SystemExit(f"{ruta.name}: no hay CSV de temperatura ni de humedad. Primeros archivos:\n  "
+                         + "\n  ".join(vistos[:15]))
     return pd.concat(partes, ignore_index=True)
 
 
@@ -198,7 +215,8 @@ def construir_filas(exterior: Path | None = None) -> pd.DataFrame:
                            serie_utc(hh.local, hh.valor, C.RANGO_HUMEDAD), ext)
         if len(d):
             n_id[(zona, viv)] = 1000 + len(n_id)  # identificador numérico propio (no coincide con IDEAL)
-            partes.append(d.assign(id_home=n_id[(zona, viv)], vivienda=viv, zona=zona))
+            partes.append(d.assign(id_home=n_id[(zona, viv)], vivienda=f"{zona}-{viv}", zona=zona))
+    print(f"  {len(partes)} viviendas con filas válidas", flush=True)
     filas = pd.concat(partes, ignore_index=True)
     filas["subconjunto"] = subconjunto(filas)
     filas.to_csv(C.RESULTADOS / "madrid_filas_resumen.csv", index=False,

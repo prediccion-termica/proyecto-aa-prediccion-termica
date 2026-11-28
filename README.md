@@ -6,48 +6,56 @@ Proyecto final de **Aprendizaje Automático** (Grado en Ingeniería Matemática,
 
 ## De qué trata
 
-Una aplicación de planificación energética desarrollada en Proyecto Integrador II predice la temperatura de cada estancia con la ley de enfriamiento de Newton, pero ese modelo nunca se ha comparado con mediciones reales. En este proyecto usamos los datos del proyecto IDEAL (255 viviendas de Escocia) para medir cuánto se equivoca y estudiar si un perceptrón multicapa puede corregirlo. Después evaluaremos si esa corrección sirve también en 20 viviendas de Madrid.
+La aplicación Energía Inteligente, desarrollada en el Proyecto Integrador, predice la temperatura de cada estancia con la ley de enfriamiento de Newton, pero los parámetros de ese modelo son orientativos y no se habían contrastado de forma sistemática con mediciones reales. Con los datos del proyecto IDEAL (255 viviendas escocesas, de las que usamos las 245 con datos suficientes) medimos cuánto se equivoca y estudiamos si un perceptrón multicapa que aprende su error (modelo híbrido) mejora la predicción a una hora en viviendas no vistas, y si esa mejora se conserva en 20 viviendas de Madrid.
 
 ## Estado
 
-| Entrega | Contenido | Estado |
-|---|---|---|
-| 1 · Propuesta (23/10) | Pregunta, datos y diseño experimental | Entregada |
-| 2 · Primer avance (13/11) | Limpieza de IDEAL y primer MLP frente a persistencia y ridge | Entregada |
-| 3 · Entrega final (30/11) | Modelo híbrido, transferencia a Madrid y evaluación en prueba | En curso |
+|          Entrega          |                           Contenido                           |  Estado   |
+|---------------------------|---------------------------------------------------------------|-----------|
+| 1 · Propuesta (23/10)     | Pregunta, datos y diseño experimental                         | Entregada |
+| 2 · Primer avance (13/11) | Limpieza de IDEAL y primer MLP frente a persistencia y ridge  | Entregada |
+| 3 · Entrega final (30/11) | Modelo híbrido, evaluación en prueba y transferencia a Madrid | Entregada |
 
-Primeros resultados (horizonte de 1 h, 50 viviendas de validación que el modelo no ha visto):
+El artículo final está en `entregas/entrega3_final/articulo.pdf`.
 
-| Modelo | MAE medio por vivienda (°C) | IC 95 % |
-|---|---|---|
-| Persistencia | 0,302 | [0,269; 0,337] |
-| Ridge | 0,257 | [0,235; 0,280] |
-| MLP 12-32-16-1 | 0,248 | [0,227; 0,270] |
+## Resultados principales
 
-Las 48 viviendas de prueba no se han usado todavía.
+Evaluación única en las 48 viviendas de prueba (47 con física calculable), horizonte de 1 h. MAE medio por vivienda en °C, con IC del 95 % por bootstrap de viviendas:
+
+|                   Modelo                    | Sin información futura (F) | Con la calefacción planificada (P) |
+|---------------------------------------------|----------------------------|------------------------------------|
+| Persistencia                                | 0,286 [0,254; 0,317]       | 0,286 [0,254; 0,317]               |
+| Física con los parámetros de la aplicación  | —                          | 1,469 [1,352; 1,590]               |
+| Física calibrada                            | 0,276 [0,250; 0,303]       | 0,267 [0,242; 0,291]               |
+| MLP híbrido (aprende el error de la física) | 0,251 [0,232; 0,271]       | 0,201 [0,187; 0,217]               |
+| MLP directo (mismas entradas, sin física)   | 0,234 [0,215; 0,254]       | **0,188** [0,174; 0,203]           |
+
+- El híbrido mejora a la física calibrada en los dos escenarios, así que la hipótesis no se rechaza. Pero el MLP directo es mejor que el híbrido en casi todas las viviendas: tal como está calibrada, la física no aporta a la red.
+- En Madrid, sin reajustar nada, el ridge mejora a la persistencia un 12 %; el MLP empeora fuera de la temporada de calefacción, en condiciones que no aparecen en los datos de Escocia.
 
 ## Estructura
 
-| Carpeta | Contenido |
-|---|---|
-| `ideal/` | Lectura del ZIP de IDEAL sin descomprimirlo, agregación a 15 min, metadatos, meteorología, modelo físico, particiones y métricas |
-| `scripts/` | Preparación del dataset, análisis exploratorio y estudio del umbral de calefacción |
-| `modelo_mlp/` | Primer experimento: ridge y MLP con parada temprana por viviendas |
-| `tests/` | Pruebas con datos sintéticos (no necesitan IDEAL) |
-| `config/` | Qué sensores se extraen |
-| `splits/` | Particiones congeladas por vivienda (entrenamiento, validación y prueba) |
-| `docs/` | Fuente y licencia de los datos, dataset maestro, particiones, auditoría y figuras |
-| `entregas/` | Documentos de cada entrega |
+|     Carpeta     |                                                      Contenido                                                                   |
+|-----------------|----------------------------------------------------------------------------------------------------------------------------------|
+| `ideal/`        | Lectura del ZIP de IDEAL sin descomprimirlo, agregación a 15 min, metadatos, meteorología, modelo físico, particiones y métricas |
+| `scripts/`      | Preparación del dataset, análisis exploratorio y estudio del umbral de calefacción                                               |
+| `modelo_mlp/`   | Primer experimento (Entrega 2): ridge y MLP con parada temprana por viviendas                                                    |
+| `experimentos/` | Experimentos finales (Entrega 3): convergencia, modelo híbrido, prueba, Madrid, figuras y tablas del artículo                    |
+| `tests/`        | Pruebas con datos sintéticos (no necesitan IDEAL)                                                                                |
+| `config/`       | Qué sensores se extraen                                                                                                          |
+| `splits/`       | Particiones congeladas por vivienda (entrenamiento, validación y prueba)                                                         |
+| `docs/`         | Fuente y licencia de los datos, dataset maestro, particiones, auditoría y figuras del análisis exploratorio                      |
+| `entregas/`     | Documentos de cada entrega                                                                                                       |
 
 Los datos no están en el repositorio: el ZIP original ocupa 32,3 GB y todo lo derivado se regenera con los pasos de abajo en la carpeta `data/`.
 
 ## Cómo reproducirlo
 
-Requisitos: Python 3.13 y las dependencias de `requirements.txt`.
+Requisitos: Python 3.13 o 3.14 y las dependencias de `requirements.txt`.
 
 ```bash
 python -m venv .venv
-.venv/Scripts/activate          # en Linux o macOS: source .venv/bin/activate
+.venv/Scripts/activate # en Linux o macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python -I -m unittest discover -s tests -t tests
 ```
@@ -66,7 +74,7 @@ python -I scripts/entrega2.py --pasos dataset
 
 La extracción es reanudable (`--resume`) y procesa el ZIP en flujo, así que funciona con menos de 1 GB de memoria libre. Tarda varias horas.
 
-El experimento del MLP se ejecuta en tres pasos:
+El primer experimento (Entrega 2) se reproduce con:
 
 ```bash
 python -I modelo_mlp/datos.py       # muestra de ajuste y de parada
@@ -74,18 +82,30 @@ python -I modelo_mlp/entrenar.py    # ridge y MLP
 python -I modelo_mlp/evaluar.py     # métricas en validación y figuras
 ```
 
+Los experimentos finales (Entrega 3), en este orden:
+
+```bash
+python -I experimentos/ejecutar.py entrenar           # muestras, ridge y MLP (5 semillas), unos 15 min
+python -I experimentos/ejecutar.py validacion         # las 50 viviendas de validación
+python -I experimentos/ejecutar.py madrid             # transferencia a Madrid
+python -I experimentos/ejecutar.py prueba --confirmo  # evaluación final, una sola vez
+python -I experimentos/ejecutar.py informe            # figuras, tablas y cifras del artículo
+```
+
+Para `madrid`, los dos ZIP del registro de Zenodo (`MADRID UHI.zip` y `MADRID UP.zip`) van en `data/external/madrid/`; la temperatura exterior se descarga sola de Open-Meteo.
+
 ## Decisiones principales
 
 - **No se imputa nada.** Un dato que falta sigue faltando y la fila que lo necesita no se usa.
 - **Solo se eliminan las lecturas imposibles** (más de 40 °C dentro de una vivienda, humedad fuera de 0–100 %). Los valores extremos reales se conservan.
 - **Las particiones son por vivienda completa**, porque las filas de una misma estancia están muy correlacionadas y lo que queremos medir es el error en viviendas nuevas.
 - **Cada entrada usa solo información disponible en el instante de la predicción.** Las columnas con información del futuro llevan el prefijo `ctrl_` y solo se usan en el escenario de planificación.
-- **El conjunto de prueba no se usa** para ninguna decisión y se evaluará una única vez al final.
+- **El conjunto de prueba no se usa** para ninguna decisión. Se evaluó una única vez al final: el código comprueba que los modelos son los mismos que se validaron y no permite repetir la evaluación.
 
-## Uso de herramientas de IA
+## Uso de IA
 
-Hemos usado Claude Code (Anthropic, Claude Opus 5.5) y, en módulos concretos, Codex (OpenAI) como asistentes para limpiar el dataset y comprobar que nuestras ideas y procedimientos eran los correctos.
+El uso de IA se declara en la sección correspondiente del artículo final.
 
 ## Datos
 
-IDEAL Household Energy Dataset (Goddard et al., 2021), licencia CC BY 4.0. Viviendas de Madrid: Pérez González et al. (2026), Zenodo, doi:10.5281/zenodo.20367908, licencia CC BY 4.0. Más detalles en `docs/fuente_y_licencia.md`.
+IDEAL Household Energy Dataset (Goddard et al., 2021), licencia CC BY 4.0. Viviendas de Madrid: Pérez González et al. (2026), Zenodo, doi:10.5281/zenodo.20367908, licencia CC BY 4.0. Temperatura exterior de Madrid: reanálisis ERA5 (Hersbach et al., 2020) servido por Open-Meteo, CC BY 4.0. Más detalles en `docs/fuente_y_licencia.md`.

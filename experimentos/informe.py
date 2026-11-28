@@ -24,6 +24,8 @@ NOMBRE = {
     "ridge_hibrido_F": "Ridge híbrido (F)", "mlp_hibrido_F": "MLP híbrido (F)", "mlp_directo_P": "MLP directo (P)",
     "ridge_hibrido_P": "Ridge híbrido (P)", "mlp_hibrido_P": "MLP híbrido (P)",
 }
+CORTO = {"persistencia": "Persist.", "fisica_P": "Física P", "mlp_directo_P": "Directo P", "mlp_hibrido_P": "Híbrido P",
+         "fisica_F": "Física F", "mlp_hibrido_F": "Híbrido F"}
 # Color por familia de modelo (la identidad la dan además la etiqueta y el marcador, nunca solo el color).
 COLOR = {"referencia": "#8a8984", "fisica": "#00a888", "directo": "#257de0", "hibrido": "#f47230"}
 TINTA, TINTA_2, REJILLA = "#1b1b1b", "#55544f", "#e4e3df"
@@ -72,7 +74,8 @@ def cifras() -> dict[str, str]:
         if d is not None:
             for x in d.itertuples():
                 k = f"{conj}-{x.subconjunto}-{x.grupo}-{x.a}-vs-{x.b}"
-                c |= {f"{k}-dif": num(x.dif_mae), f"{k}-rel": num(100 * x.dif_relativa, 1), f"{k}-icb": num(x.ic_bajo),
+                c |= {f"{k}-dif": num(x.dif_mae), f"{k}-rel": num(100 * x.dif_relativa, 1),
+                      f"{k}-relabs": num(abs(100 * x.dif_relativa), 1), f"{k}-icb": num(x.ic_bajo),
                       f"{k}-ica": num(x.ic_alto), f"{k}-gana": str(x.gana_a), f"{k}-viv": str(x.viviendas)}
         s = _leer(f"{conj}_semillas.csv")
         if s is not None:
@@ -165,7 +168,7 @@ def tabla_madrid() -> str | None:
     r = _leer("madrid_resumen.csv")
     if r is None:
         return None
-    nombres = {"todo": "Todo el periodo", "calefaccion": "Temporada de calefacción", "confinamiento": "Confinamiento",
+    nombres = {"todo": "Todo el periodo", "calefaccion": "Calefacción", "confinamiento": "Confinamiento",
                "resto": "Resto"}
     filas = [r"\begin{tabular}{lcccc}", r"\toprule",
              r"Periodo & Viviendas & Persistencia & Ridge & MLP \\", r"\midrule"]
@@ -187,7 +190,7 @@ def tabla_episodios(conj: str) -> str | None:
     mods = ["persistencia", "fisica_P", "mlp_directo_P", "mlp_hibrido_P", "fisica_F", "mlp_hibrido_F"]
     nombres = {"apagada": "Apagada", "encendida": "Encendida", "cambio": "Con cambio"}
     filas = [r"\begin{tabular}{l" + "c" * (len(mods) + 1) + "}", r"\toprule",
-             "Calefacción & \\% filas & " + " & ".join(NOMBRE[m] for m in mods) + r" \\", r"\midrule"]
+             "Calefacción & \\% filas & " + " & ".join(CORTO[m] for m in mods) + r" \\", r"\midrule"]
     for ep in C.EPISODIOS:
         x = e[e.episodio == ep].set_index("modelo")
         if x.empty:
@@ -257,7 +260,8 @@ def fig_convergencia() -> None:
 def fig_modelos(conj: str) -> None:
     r = _leer(f"{conj}_resumen.csv")
     r = r[(r.grupo == "fisica") & (r.subconjunto == "todo")]
-    orden = [m for m, *_ in C.MODELOS["fisica"] if m in set(r.modelo)]
+    # La física por defecto (error > 1 °C) aplastaría la escala: se omite aquí y se da en la tabla.
+    orden = [m for m, *_ in C.MODELOS["fisica"] if m in set(r.modelo) and m != "fisica_previa_P"]
     r = r.set_index("modelo").loc[orden]
     fig, ax = plt.subplots(figsize=(6.2, 3.4))
     for i, (m, x) in enumerate(r.iterrows()):
@@ -279,7 +283,7 @@ def fig_viviendas(conj: str) -> None:
     pv = _leer(f"{conj}_por_vivienda.csv")
     pv = pv[(pv.grupo == "fisica") & (pv.semilla == C.SEMILLA)].pivot(index="id_home", columns="modelo", values="mae")
     fig, ejes = plt.subplots(1, 2, figsize=(6.6, 3.2), sharex=True, sharey=True)
-    lim = [0, float(pv.max().max()) * 1.05]
+    lim = [0, float(pv[["fisica_F", "fisica_P", "mlp_hibrido_F", "mlp_hibrido_P"]].max().max()) * 1.05]
     for ax, esc in zip(ejes, ("F", "P")):
         ax.plot(lim, lim, color=TINTA_2, lw=0.8)
         fis, hib = pv[f"fisica_{esc}"], pv[f"mlp_hibrido_{esc}"]
@@ -324,10 +328,10 @@ def fig_madrid() -> None:
     fig, ax = plt.subplots(figsize=(3.6, 3.4))
     lim = [0, float(t.max().max()) * 1.05]
     ax.plot(lim, lim, color=TINTA_2, lw=0.8)
-    for z, marca in (("UHI", "o"), ("UP", "^")):
+    for z, marca in zip(sorted(zona.unique()), "o^sDv"):
         k = zona.reindex(t.index) == z
         ax.scatter(t.persistencia[k], t.mlp[k], s=24, marker=marca, color=COLOR["directo"], edgecolor="white", lw=0.6,
-                   label={"UHI": "Isla de calor", "UP": "Periferia"}[z])
+                   label={"UHI": "Isla de calor", "UP": "Periferia"}.get(z, z))
     ax.set(xlim=lim, ylim=lim, aspect="equal")
     ax.set_xlabel("MAE de la persistencia (°C)", fontsize=8, color=TINTA_2)
     ax.set_ylabel("MAE del MLP (°C)", fontsize=8, color=TINTA_2)

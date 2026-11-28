@@ -123,7 +123,6 @@ EPISODIOS = ("apagada", "encendida", "cambio")
 
 # --- Madrid (experimento de transferencia) ---
 ZENODO_REGISTRO = "20367908"
-MADRID_ARCHIVOS = ("MADRID_UHI.zip", "MADRID_UP.zip")
 MADRID_LAT, MADRID_LON = 40.4168, -3.7038     # Puerta del Sol: una única serie exterior para las 20 viviendas
 MADRID_INICIO, MADRID_FIN = "2019-05-01", "2020-11-30"
 MADRID_CONFINAMIENTO = ("2020-03-14", "2020-06-21")  # estado de alarma (BOE 14/03/2020 – 21/06/2020)
