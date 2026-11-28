@@ -84,7 +84,7 @@ python -I modelo_mlp/evaluar.py     # métricas en validación y figuras
 
 ## Uso de herramientas de IA
 
-Hemos usado Claude Code (Anthropic, Claude Opus 5.5) y, en módulos concretos, Codex (OpenAI) como asistentes para limpiar el dataset y comprobar que nuestras ideas y procedimientos eran los correctos. El detalle está en `docs/uso_ia.md`.
+Hemos usado Claude Code (Anthropic, Claude Opus 5.5) y, en módulos concretos, Codex (OpenAI) como asistentes para limpiar el dataset y comprobar que nuestras ideas y procedimientos eran los correctos.
 
 ## Datos
 
