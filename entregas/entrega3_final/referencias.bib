@@ -1,5 +1,4 @@
-% Referencias del artículo. Antes de entregar, comprobar cada entrada en su fuente (DOI o editorial).
-% Las dos de IDEAL se comprobaron el 21/10/2026 en Edinburgh DataShare (handle 10283/3647).
+% Referencias del artículo final. Estilo: plain-es.bst (plain con las palabras en español).
 
 @article{pullinger2021ideal,
   author  = {Pullinger, Martin and Kilgour, Jonathan and Goddard, Nigel and Berliner, Niklas and
@@ -11,7 +10,7 @@
   volume  = {8},
   pages   = {146},
   year    = {2021},
-  doi     = {10.1038/s41597-021-00921-y}
+  note    = {\url{https://doi.org/10.1038/s41597-021-00921-y}}
 }
 
 @misc{goddard2021idealdata,
@@ -19,15 +18,89 @@
   title        = {{IDEAL} Household Energy Dataset},
   howpublished = {University of Edinburgh, School of Informatics. Licencia CC BY 4.0},
   year         = {2021},
-  doi          = {10.7488/ds/2836}
+  note         = {\url{https://doi.org/10.7488/ds/2836}}
+}
+
+@misc{perez2026madrid,
+  author       = {P{\'e}rez Gonz{\'a}lez, M. T. and Ludue{\~n}a, C. and Cuerda Barcaiztegui, E. and
+                  Barbero Barrera, M. M. and Neila Gonz{\'a}lez, F. J.},
+  title        = {Dataset of energy consumption and indoor thermal comfort measurements in 20
+                  multi-family dwellings in {Madrid}, {Spain}},
+  howpublished = {Zenodo, versión 1. Licencia CC BY 4.0},
+  year         = {2026},
+  note         = {\url{https://doi.org/10.5281/zenodo.20367908}}
+}
+
+@article{hersbach2020era5,
+  author  = {Hersbach, Hans and Bell, Bill and Berrisford, Paul and others},
+  title   = {The {ERA5} global reanalysis},
+  journal = {Quarterly Journal of the Royal Meteorological Society},
+  volume  = {146},
+  number  = {730},
+  pages   = {1999--2049},
+  year    = {2020},
+  note    = {\url{https://doi.org/10.1002/qj.3803}}
+}
+
+@misc{zippenfeld2023openmeteo,
+  author       = {Zippenfeld, Patrick},
+  title        = {{Open-Meteo.com Weather API}},
+  howpublished = {Zenodo. Datos con licencia CC BY 4.0},
+  year         = {2023},
+  note         = {\url{https://doi.org/10.5281/zenodo.7970649}}
+}
+
+@misc{energiainteligente2026,
+  author       = {de Vicente Luengo, Miguel and Ramos Nicol{\'a}s, Ignacio and Soria Franco, Adriana and
+                  Wolff Ram{\'i}rez, Juana},
+  title        = {{Energía Inteligente}: planificación energética doméstica},
+  howpublished = {Proyecto Integrador, Universidad Francisco de Vitoria},
+  year         = {2026}
+}
+
+@misc{iso13790,
+  author       = {{International Organization for Standardization}},
+  title        = {{ISO} 13790:2008. Energy performance of buildings --- Calculation of energy use for
+                  space heating and cooling},
+  howpublished = {Norma internacional},
+  year         = {2008}
+}
+
+@article{bacher2011,
+  author  = {Bacher, Peder and Madsen, Henrik},
+  title   = {Identifying suitable models for the heat dynamics of buildings},
+  journal = {Energy and Buildings},
+  volume  = {43},
+  number  = {7},
+  pages   = {1511--1522},
+  year    = {2011},
+  note    = {\url{https://doi.org/10.1016/j.enbuild.2011.02.005}}
+}
+
+@article{karniadakis2021piml,
+  author  = {Karniadakis, George Em and Kevrekidis, Ioannis G. and Lu, Lu and Perdikaris, Paris and
+             Wang, Sifan and Yang, Liu},
+  title   = {Physics-informed machine learning},
+  journal = {Nature Reviews Physics},
+  volume  = {3},
+  pages   = {422--440},
+  year    = {2021},
+  note    = {\url{https://doi.org/10.1038/s42254-021-00314-5}}
 }
 
 @book{chollet2021deep,
   author    = {Chollet, Fran{\c{c}}ois},
-  title     = {Deep Learning with Python},
-  edition   = {2},
+  title     = {Deep Learning with {Python}},
+  edition   = {2.ª},
   publisher = {Manning},
   year      = {2021}
+}
+
+@book{james2023isl,
+  author    = {James, Gareth and Witten, Daniela and Hastie, Trevor and Tibshirani, Robert and Taylor, Jonathan},
+  title     = {An Introduction to Statistical Learning with Applications in {Python}},
+  publisher = {Springer},
+  year      = {2023}
 }
 
 @article{pedregosa2011sklearn,
@@ -39,21 +112,36 @@
   year    = {2011}
 }
 
-@misc{iso13790,
-  author       = {{International Organization for Standardization}},
-  title        = {{ISO} 13790:2008. Energy performance of buildings --- Calculation of energy use for
-                  space heating and cooling},
-  howpublished = {Norma internacional},
-  year         = {2008}
+@inproceedings{kingma2015adam,
+  author    = {Kingma, Diederik P. and Ba, Jimmy},
+  title     = {Adam: A Method for Stochastic Optimization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2015},
+  note      = {\url{https://arxiv.org/abs/1412.6980}}
 }
 
-@article{karniadakis2021piml,
-  author  = {Karniadakis, George Em and Kevrekidis, Ioannis G. and Lu, Lu and Perdikaris, Paris and
-             Wang, Sifan and Yang, Liu},
-  title   = {Physics-informed machine learning},
-  journal = {Nature Reviews Physics},
+@inproceedings{glorot2011relu,
+  author    = {Glorot, Xavier and Bordes, Antoine and Bengio, Yoshua},
+  title     = {Deep Sparse Rectifier Neural Networks},
+  booktitle = {Proceedings of the Fourteenth International Conference on Artificial Intelligence and Statistics},
+  series    = {PMLR},
+  volume    = {15},
+  pages     = {315--323},
+  year      = {2011}
+}
+
+@book{efron1993bootstrap,
+  author    = {Efron, Bradley and Tibshirani, Robert J.},
+  title     = {An Introduction to the Bootstrap},
+  publisher = {Chapman \& Hall},
+  year      = {1993}
+}
+
+@article{saravanan2020bootstrap,
+  author  = {Saravanan, Varun and Berman, Gordon J. and Sober, Samuel J.},
+  title   = {Application of the hierarchical bootstrap to multi-level data in neuroscience},
+  journal = {Neurons, Behavior, Data Analysis, and Theory},
   volume  = {3},
-  pages   = {422--440},
-  year    = {2021},
-  doi     = {10.1038/s42254-021-00314-5}
+  number  = {5},
+  year    = {2020}
 }

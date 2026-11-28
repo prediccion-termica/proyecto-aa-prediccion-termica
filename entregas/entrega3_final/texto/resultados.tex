@@ -1,0 +1,211 @@
+% Resultados. Las cifras salen de generado/cifras.tex (\cf{...}) y las tablas de generado/tabla_*.tex.
+% Validación (50 viviendas) se usa para el análisis; la prueba (48 viviendas) se evaluó una sola vez al final.
+
+\subsection{Convergencia del entrenamiento}
+
+La reducción de la tasa de aprendizaje resolvió el problema detectado en la Entrega~2
+(Figura~\ref{fig:convergencia}). En el grupo común, la red oficial guardó la época \cf{ent-comun-mlp-epoca} de
+\cf{ent-comun-mlp-epocas}, con un MAE de parada de \cf{ent-comun-mlp-maepar}\,K frente a 0,2505\,K, y su sesgo en
+los datos de ajuste pasó de $+0{,}018$ a \cf{ent-comun-mlp-sesgo}\,K, como corresponde a un punto cercano al mínimo.
+Las cinco semillas terminaron entre las épocas \cf{ent-comun-mlp-epocamin} y \cf{ent-comun-mlp-epocamax}, y todas
+mejoran en validación a la red de la Entrega~2 (de \cf{validacion-todo-comun-mlp-sem-min} a
+\cf{validacion-todo-comun-mlp-sem-max}\gc frente a 0,248\gc). Aun así, la corrección no es perfecta, porque en dos de las cinco semillas el
+sesgo de ajuste sigue entre $-0{,}011$ y $-0{,}015$\,K. La dispersión entre semillas en validación
+(\cf{validacion-todo-comun-mlp-sem-desv}\gc) es mucho menor que las diferencias entre modelos que se discuten a
+continuación, por lo que no condiciona ninguna conclusión.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{convergencia.png}
+\caption{MAE en las 30 viviendas de parada por época. Línea gruesa: red oficial; líneas finas: las otras cuatro
+semillas; punto: época guardada; líneas de puntos: reducciones de la tasa de aprendizaje de la red oficial.}
+\label{fig:convergencia}
+\end{figure}
+
+\subsection{Grupo común}
+
+En las 50 viviendas de validación (Tabla~\ref{tab:comun}), el MLP reduce el error de la persistencia en
+\cf{validacion-todo-comun-mlp-vs-persistencia-dif}\gc (IC
+[\cf{validacion-todo-comun-mlp-vs-persistencia-icb}; \cf{validacion-todo-comun-mlp-vs-persistencia-ica}];
+\cf{validacion-todo-comun-mlp-vs-persistencia-rel}\,\%) y mejora en
+\cf{validacion-todo-comun-mlp-vs-persistencia-gana} viviendas. Como en la Entrega~2, la mayor parte de esa mejora
+la consigue ya el ridge (\cf{validacion-todo-comun-ridge-vs-persistencia-rel}\,\%), pero con la optimización
+corregida la ventaja de la no linealidad casi se ha duplicado. El MLP se equivoca \cf{validacion-todo-comun-mlp-vs-ridge-dif}\gc
+menos que el ridge (IC [\cf{validacion-todo-comun-mlp-vs-ridge-icb}; \cf{validacion-todo-comun-mlp-vs-ridge-ica}],
+\cf{validacion-todo-comun-mlp-vs-ridge-gana} de 50 viviendas), frente a $-0{,}009$\gc antes.
+
+\begin{table}[!htbp]
+\centering
+\caption{Grupo común en validación (°C). MAE medio por vivienda con IC del 95\,\% por bootstrap de viviendas;
+RMSE y sesgo sobre todas las filas; P90: percentil 90 del error absoluto, medio por vivienda. En negrita, el
+menor MAE.}
+\label{tab:comun}
+\small
+\input{generado/tabla_modelos_comun_validacion.tex}
+\end{table}
+
+\subsection{Física y modelo híbrido}
+
+La Tabla~\ref{tab:fisica} recoge el grupo físico en validación (\cf{validacion-todo-fisica-persistencia-viv}
+viviendas, \cf{validacion-todo-fisica-persistencia-filas} filas) y la Tabla~\ref{tab:fisica-pares}, las
+comparaciones fijadas de antemano.
+
+Con los parámetros por defecto de la aplicación, la física se equivoca
+\cf{validacion-todo-fisica-fisica_previa_P-mae}\gc de media y predice sistemáticamente temperaturas más bajas que
+las reales (sesgo \cf{validacion-todo-fisica-fisica_previa_P-sesgo}\gc), porque con las tablas genéricas las estancias
+se enfrían demasiado deprisa. Calibrar $\tau$ con los primeros 14 días reduce el error un
+\cf{validacion-todo-fisica-fisica_P-vs-fisica_previa_P-relabs}\,\%, pero ni siquiera así la física supera con claridad
+a la persistencia. En el escenario~F no hay diferencia (IC
+[\cf{validacion-todo-fisica-fisica_F-vs-persistencia-icb}; \cf{validacion-todo-fisica-fisica_F-vs-persistencia-ica}])
+y en el~P la mejora es de \cf{validacion-todo-fisica-fisica_P-vs-persistencia-dif}\gc. Además conserva un sesgo de
+\cf{validacion-todo-fisica-fisica_P-sesgo}\gc.
+
+Sobre esta física calibrada, el corrector híbrido sí supone una mejora clara. El MLP que aprende el error de la
+física lo reduce en
+\cf{validacion-todo-fisica-mlp_hibrido_F-vs-fisica_F-dif}\gc en el escenario~F
+(\cf{validacion-todo-fisica-mlp_hibrido_F-vs-fisica_F-gana} de 49 viviendas) y en
+\cf{validacion-todo-fisica-mlp_hibrido_P-vs-fisica_P-dif}\gc en el~P (\cf{validacion-todo-fisica-mlp_hibrido_P-vs-fisica_P-gana}
+de 49), y elimina casi todo el sesgo. La no linealidad también ayuda, ya que el MLP híbrido mejora al ridge
+híbrido en los dos escenarios.
+
+Lo que no se cumple es que la física ayude a la red. Con exactamente las mismas entradas, el MLP directo, que parte de la
+persistencia, se equivoca menos que el híbrido: \cf{validacion-todo-fisica-mlp_directo_F-mae} frente a
+\cf{validacion-todo-fisica-mlp_hibrido_F-mae}\gc en~F y \cf{validacion-todo-fisica-mlp_directo_P-mae} frente a
+\cf{validacion-todo-fisica-mlp_hibrido_P-mae}\gc en~P, y el híbrido solo gana en
+\cf{validacion-todo-fisica-mlp_hibrido_F-vs-mlp_directo_F-gana} y \cf{validacion-todo-fisica-mlp_hibrido_P-vs-mlp_directo_P-gana}
+viviendas, respectivamente. Como punto de partida, la física calibrada resulta peor que la persistencia. Una
+posible explicación es que el error de la física depende de la $\tau$ estimada para cada estancia, que es ruidosa, y de la
+regla de calefacción, que no detecta cerca de la mitad de los encendidos; la red no recibe $\tau$ ni ningún
+identificador de la estancia, así que no puede deshacer ese error y lo hereda.
+
+Por último, la información sobre la calefacción de la próxima hora es lo que más reduce el error. Pasar del
+escenario~F al~P reduce el error del
+híbrido en \cf{validacion-todo-fisica-mlp_hibrido_P-vs-mlp_hibrido_F-dif}\gc
+(\cf{validacion-todo-fisica-mlp_hibrido_P-vs-mlp_hibrido_F-rel}\,\%), mucho más que cualquier cambio de modelo. El
+mejor modelo de todo el estudio es el MLP directo en el escenario~P.
+
+\begin{table}[!htbp]
+\centering
+\caption{Grupo físico en validación (°C). F: sin información futura; P: con la calefacción y el exterior de la
+próxima hora. Todos los modelos sobre las mismas filas.}
+\label{tab:fisica}
+\small
+\input{generado/tabla_modelos_fisica_validacion.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparaciones por pares en el grupo físico, validación. Diferencia media de MAE por vivienda ($a - b$,
+°C; negativa si $a$ se equivoca menos), con IC del 95\,\%; $^{*}$: el intervalo no contiene el cero.}
+\label{tab:fisica-pares}
+\small
+\input{generado/tabla_comparaciones_fisica_validacion.tex}
+\end{table}
+
+\subsection{Análisis de los errores}
+
+La Tabla~\ref{tab:episodios} separa las filas según el estado de la calefacción en la última hora y en la próxima.
+La calefacción está apagada en las dos en el \cf{validacion-ep-apagada-persistencia-prop}\,\% de las filas,
+encendida en las dos en el \cf{validacion-ep-encendida-persistencia-prop}\,\% y cambia en el
+\cf{validacion-ep-cambio-persistencia-prop}\,\% restante. Este desglose ayuda a entender los resultados anteriores. Con la
+calefacción apagada, la física calibrada (\cf{validacion-ep-apagada-fisica_P-mae}\gc) sí mejora a la persistencia
+(\cf{validacion-ep-apagada-persistencia-mae}\gc), lo cual es lógico, ya que $\tau$ se estimó en tramos de enfriamiento libre.
+Con la calefacción encendida, en cambio, la física es peor que la persistencia
+(\cf{validacion-ep-encendida-fisica_P-mae} frente a \cf{validacion-ep-encendida-persistencia-mae}\gc), lo que
+indica que falla la parte de calentamiento del modelo, es decir, la potencia de 100\,W/m$^2$, que no se calibra,
+y el umbral con el que se deduce la calefacción. Los episodios con cambio concentran los errores más grandes y son donde los modelos aprendidos más ganan; en
+los tres estados, el MLP directo~P es el mejor modelo, aunque con cambio de calefacción casi empata con el híbrido.
+
+\begin{table}[!htbp]
+\centering
+\caption{MAE medio por vivienda (°C) según el estado de la calefacción en la última hora y en la próxima, validación.}
+\label{tab:episodios}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{generado/tabla_episodios_validacion.tex}
+\end{table}
+
+\subsection{Evaluación final en las viviendas de prueba}
+
+Con todos los modelos congelados, la prueba se evaluó una única vez en las 48 viviendas reservadas
+(Tablas~\ref{tab:prueba} y~\ref{tab:prueba-pares} y Figura~\ref{fig:viviendas}). Las cifras son muy
+próximas a las de validación y las conclusiones no cambian.
+
+La hipótesis principal \emph{no se rechaza} en ninguno de los dos escenarios. El MLP híbrido mejora a la física
+calibrada en \cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-dif}\gc en~F (IC
+[\cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-icb}; \cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-ica}],
+\cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-rel}\,\%, mejor en \cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-gana}
+de 47 viviendas) y en \cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-dif}\gc en~P
+([\cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-icb}; \cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-ica}],
+\cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-rel}\,\%, \cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-gana} de 47).
+También se confirma que el MLP directo es mejor que el híbrido (este solo gana en
+\cf{prueba-todo-fisica-mlp_hibrido_F-vs-mlp_directo_F-gana} y \cf{prueba-todo-fisica-mlp_hibrido_P-vs-mlp_directo_P-gana}
+viviendas). El MLP directo~P obtiene \cf{prueba-todo-fisica-mlp_directo_P-mae}\gc, frente a
+\cf{prueba-todo-fisica-persistencia-mae}\gc de la persistencia y \cf{prueba-todo-fisica-fisica_P-mae}\gc de la física
+calibrada. En el grupo común, el MLP obtiene \cf{prueba-todo-comun-mlp-mae}\gc, frente a
+\cf{prueba-todo-comun-ridge-mae}\gc del ridge y \cf{prueba-todo-comun-persistencia-mae}\gc de la persistencia; el
+MLP mejora al ridge en \cf{prueba-todo-comun-mlp-vs-ridge-dif}\gc (IC
+[\cf{prueba-todo-comun-mlp-vs-ridge-icb}; \cf{prueba-todo-comun-mlp-vs-ridge-ica}]).
+
+\begin{table}[!htbp]
+\centering
+\caption{Grupo físico en las 48 viviendas de prueba (47 con física calculable), evaluación única (°C).}
+\label{tab:prueba}
+\small
+\input{generado/tabla_modelos_fisica_prueba.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparaciones por pares en el grupo físico, prueba (°C). $^{*}$: el intervalo no contiene el cero.}
+\label{tab:prueba-pares}
+\small
+\input{generado/tabla_comparaciones_fisica_prueba.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{viviendas_prueba.png}
+\caption{MAE por vivienda de prueba: física calibrada frente al MLP híbrido. Por debajo de la diagonal, el
+híbrido se equivoca menos. La mejora es mayor y más uniforme en el escenario~P.}
+\label{fig:viviendas}
+\end{figure}
+
+\subsection{Transferencia a Madrid}
+
+La Tabla~\ref{tab:madrid} aplica en Madrid, sin reajustar nada, los modelos del grupo común entrenados en
+Escocia (\cf{madrid-todo-comun-mlp-viv} viviendas, \cf{madrid-todo-comun-mlp-filas} filas). Los dos
+modelos se comportan de forma distinta. El ridge mantiene su ventaja y mejora a la persistencia en
+\cf{madrid-todo-comun-ridge-vs-persistencia-dif}\gc (IC [\cf{madrid-todo-comun-ridge-vs-persistencia-icb};
+\cf{madrid-todo-comun-ridge-vs-persistencia-ica}], \cf{madrid-todo-comun-ridge-vs-persistencia-rel}\,\%), en
+\cf{madrid-todo-comun-ridge-vs-persistencia-gana} de 20 viviendas, una mejora relativa parecida a la de Escocia. El
+MLP, en cambio, empeora a la persistencia en \cf{madrid-todo-comun-mlp-vs-persistencia-dif}\gc
+([\cf{madrid-todo-comun-mlp-vs-persistencia-icb}; \cf{madrid-todo-comun-mlp-vs-persistencia-ica}]) y solo la mejora en
+\cf{madrid-todo-comun-mlp-vs-persistencia-gana} viviendas (Figura~\ref{fig:madrid}).
+
+El desglose por periodos permite ver dónde está el problema. En la temporada de calefacción y durante el confinamiento, el MLP
+queda a la par de la persistencia (diferencias de \cf{madrid-calefaccion-comun-mlp-vs-persistencia-dif} y
+\cf{madrid-confinamiento-comun-mlp-vs-persistencia-dif}\gc, sin diferencia clara). Fuera de ellas, en primavera,
+verano y otoño, el MLP se equivoca un \cf{madrid-resto-comun-mlp-vs-persistencia-rel}\,\% más que la persistencia. En esos
+meses las condiciones de Madrid quedan fuera de lo que la red vio en Escocia: en la muestra de ajuste, el
+percentil 95 de la temperatura exterior es 18,8\gc y el de la interior, 23,3\gc, mientras que el verano madrileño
+supera con frecuencia los 30\gc en el exterior. Una red con activaciones ReLU extrapola de forma lineal a trozos
+y sin control fuera del rango de entrenamiento; el ridge, al ser lineal y estar regularizado, se degrada mucho
+menos. El confinamiento, con ocupación permanente, no empeora los resultados.
+
+\begin{table}[!htbp]
+\centering
+\caption{Transferencia a Madrid: MAE medio por vivienda (°C) e IC del 95\,\% por periodo. Calefacción:
+de noviembre a marzo, fuera del confinamiento (14 de marzo a 21 de junio de 2020); resto: los demás meses.}
+\label{tab:madrid}
+\footnotesize
+\input{generado/tabla_madrid.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.45\textwidth]{madrid.png}
+\caption{Madrid: MAE por vivienda del MLP entrenado en Escocia frente al de la persistencia, todo el periodo. Por
+encima de la diagonal, el MLP se equivoca más.}
+\label{fig:madrid}
+\end{figure}

@@ -16,7 +16,7 @@ La aplicación Energía Inteligente, desarrollada en el Proyecto Integrador, pre
 | 2 · Primer avance (13/11) | Limpieza de IDEAL y primer MLP frente a persistencia y ridge  | Entregada |
 | 3 · Entrega final (30/11) | Modelo híbrido, evaluación en prueba y transferencia a Madrid | Entregada |
 
-El artículo final está en `entregas/entrega3_final/articulo.pdf`.
+El artículo final está en `entregas/entrega3_final/Entrega3_Final.pdf`.
 
 ## Resultados principales
 

@@ -1,79 +1,410 @@
-% Entrega 3 (30 de noviembre): artículo final. Plantilla de la guía de la asignatura (apartado 4).
-% ESQUELETO: ningún resultado de aprendizaje automático está escrito porque aún no existe.
-% Cada \PENDIENTE marca lo que se rellena al terminar los experimentos. Las cifras salen de
-% machine_learning/results/ (generadas por los scripts) y nunca se copian a mano sin comprobarlas.
-% Extensión orientativa: 8--12 páginas sin anexos. Figuras y tablas numeradas y con título.
+% Proyecto final de Aprendizaje Automático (Entrega 3). XeLaTeX + BibTeX: xelatex articulo && bibtex articulo && xelatex articulo && xelatex articulo
+% Las cifras, tablas y figuras de resultados se generan con  python -I experimentos/ejecutar.py informe (carpeta generado/); ninguna cifra de resultados está escrita a mano.
 \documentclass[11pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[spanish]{babel}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setmainlanguage{spanish}
+\gappto\captionsspanish{\renewcommand{\tablename}{Tabla}\renewcommand{\contentsname}{Índice}%
+  \renewcommand{\refname}{Referencias}\renewcommand{\abstractname}{Resumen}}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{geometry}
+\geometry{margin=2.5cm,headheight=14pt}
 \usepackage{amsmath, amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{hyperref}
-\usepackage{geometry}
-\geometry{margin=2.5cm}
-\graphicspath{{../../docs/figuras/}}
-\newcommand{\PENDIENTE}[1]{\textbf{[PENDIENTE: #1]}}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Modelo híbrido físico-neuronal para la predicción térmica residencial},
+            pdfauthor={Sara Miguel Winterburn, Ignacio Ramos Nicolás}}
+\graphicspath{{generado/figuras/}{../../docs/figuras/}}
 
-\title{Proyecto Final de Aprendizaje Automatico: \\
-Corrección aprendida de un modelo térmico físico para predecir la temperatura de las estancias}
-\author{\PENDIENTE{nombre(s) del autor(es)} \\
-Grado en Ingenieria Matematica \\
-Universidad Francisco de Vitoria}
-\date{Curso 2025--2026}
+\definecolor{principal}{HTML}{0E3A66}
+\definecolor{acento}{HTML}{C8102E}
+\definecolor{gris}{HTML}{5F6B7A}
+\definecolor{fondo}{HTML}{F3F6FA}
+\titleformat{\section}{\sffamily\Large\bfseries\color{principal}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{principal!85!black}}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{gris}Aprendizaje Automático · Proyecto final}
+\fancyhead[R]{\sffamily\small\color{gris}Modelo híbrido físico-neuronal}
+\fancyfoot[C]{\sffamily\small\color{principal}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+
+\input{generado/cifras.tex}
+\providecommand{\cifra}[1]{\textbf{??}}
+\newcommand{\cf}[1]{\cifra{#1}}                       % abreviatura
+\newcommand{\gc}{\,°C\xspace}
+\newcommand{\pendiente}[1]{{\color{acento}\textbf{[#1]}}}
+
+\title{Proyecto Final de Aprendizaje Automático: \\
+Modelo híbrido físico-neuronal para la predicción térmica residencial}
+\author{Sara Miguel Winterburn \and Ignacio Ramos Nicolás \\
+Grado en Ingeniería Matemática \\ Universidad Francisco de Vitoria}
+\date{Curso 2026--2027}
 
 \begin{document}
-\maketitle
 
+% ============================ PORTADA ================================
+\begin{titlepage}
+\setlength{\parindent}{0pt}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[principal] (current page.north west) rectangle ([yshift=-8.2cm]current page.north east);
+  \fill[acento] ([yshift=-8.2cm]current page.north west) rectangle ([yshift=-8.45cm]current page.north east);
+  \begin{scope}[shift={([xshift=-5.6cm,yshift=-4.1cm]current page.north east)}]
+    \foreach \i in {1,...,4} \coordinate (a\i) at (0,{1.5-\i*0.6});
+    \foreach \i in {1,...,5} \coordinate (b\i) at (1.3,{1.8-\i*0.6});
+    \foreach \i in {1,...,3} \coordinate (c\i) at (2.6,{1.2-\i*0.6});
+    \coordinate (d1) at (3.9,0);
+    \foreach \i in {1,...,4} \foreach \j in {1,...,5} \draw[white,opacity=.5,line width=.4pt] (a\i) -- (b\j);
+    \foreach \i in {1,...,5} \foreach \j in {1,...,3} \draw[white,opacity=.5,line width=.4pt] (b\i) -- (c\j);
+    \foreach \i in {1,...,3} \draw[white,opacity=.5,line width=.4pt] (c\i) -- (d1);
+    \foreach \n in {a1,a2,a3,a4,b1,b2,b3,b4,b5,c1,c2,c3}
+      \node[circle,draw=white,fill=principal,line width=.6pt,minimum size=4mm,inner sep=0pt] at (\n) {};
+    \node[circle,draw=white,fill=acento,line width=.6pt,minimum size=4mm,inner sep=0pt] at (d1) {};
+  \end{scope}
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\large,align=left]
+    at ([xshift=2.5cm,yshift=-1.6cm]current page.north west)
+    {Universidad Francisco de Vitoria\\[-1pt]\normalsize\mdseries Escuela Politécnica Superior};
+  \node[anchor=north west,text=white,font=\sffamily,align=left]
+    at ([xshift=2.5cm,yshift=-3.3cm]current page.north west)
+    {\small Grado en Ingeniería Matemática\\[2pt]
+     \small Aprendizaje Automático (4963) · 3\textsuperscript{er} curso\\[2pt]
+     \small Curso 2026--2027};
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\Large]
+    at ([xshift=2.5cm,yshift=-6.4cm]current page.north west) {Proyecto final · Entrega 3};
+\end{tikzpicture}
+
+\vspace*{7.6cm}
+{\sffamily\bfseries\color{principal}\fontsize{25}{30}\selectfont
+Modelo híbrido físico-neuronal\\[4pt]
+para la predicción térmica\\[4pt]
+residencial\par}
+\vspace{8pt}
+{\color{acento}\rule{0.32\textwidth}{2pt}}\par
+\vspace{10pt}
+{\sffamily\large\color{gris}Un perceptrón multicapa que corrige un modelo físico,\\
+evaluado en viviendas de Escocia y de Madrid\par}
+
+\vfill
+\begin{tcolorbox}[enhanced,colback=fondo,colframe=principal,boxrule=0pt,leftrule=3pt,arc=1pt,
+                  left=10pt,top=8pt,bottom=8pt,width=0.75\textwidth]
+{\sffamily\bfseries\color{principal}Equipo:}\par\vspace{6pt}
+{\sffamily
+\begin{tabular}{@{}ll@{}}
+Sara Miguel Winterburn & Matrícula 9407057\\
+Ignacio Ramos Nicolás  & Matrícula 9406807
+\end{tabular}\par}
+\end{tcolorbox}
+\vspace{14pt}
+{\sffamily\small\color{gris}
+\begin{tabular}{@{}ll@{}}
+Profesor: & Juan Arturo Silva Ordaz\\
+Fecha:    & 30 de noviembre de 2026\\
+Código:   & \url{https://github.com/prediccion-termica/proyecto-aa-prediccion-termica}
+\end{tabular}\par}
+\end{titlepage}
+
+% ============================ RESUMEN ================================
 \begin{abstract}
-\PENDIENTE{150--250 palabras al final: problema, datos (IDEAL, 255 viviendas del Reino Unido),
-método (corrector del residuo de un modelo físico), resultado principal en prueba con su intervalo
-de confianza y conclusión.}
+\input{texto/resumen.tex}
 \end{abstract}
 
-\section{Introduccion}
-% Motivación: la app planifica la calefacción con un modelo de Newton de una estancia; su error
-% condiciona la decisión. Pregunta: ¿un corrector aprendido sobre el residuo de la física generaliza
-% a viviendas no vistas mejor que la física calibrada y que un modelo directo?
-% Aprendizaje automático informado por la física \cite{karniadakis2021piml}.
-\PENDIENTE{redactar a partir de docs/metodologia\_propuesta.md y de la propuesta.}
+\newpage
+\tableofcontents
+\newpage
 
-\section{Descripcion del problema y de los datos}
-\subsection{Datos}
-% IDEAL \cite{pullinger2021ideal,goddard2021idealdata}: fuente, licencia CC BY 4.0, sensores,
-% unidades y frecuencias (docs/auditoria_ideal.md); extracción en flujo sin descomprimir los 32 GB.
-\subsection{Preparación}
-% Agregación a 15 min (docs/dataset_maestro.md), reglas de calidad y de valores ausentes,
-% elegibilidad y particiones por vivienda (docs/particiones.md).
-% Tabla: viviendas por conjunto y estrato (splits/particiones.json).
-\subsection{Análisis exploratorio}
-% Figuras de docs/figuras/ generadas por scripts/eda.py (solo entrenamiento y validación):
-% cobertura_temperatura, temp_interior, caldera_ida, gas_vs_exterior, correlaciones_termicas.
-\PENDIENTE{texto y figuras.}
+% =====================================================================
+\section{Introducción}
 
-\section{Metodologia}
+La aplicación Energía Inteligente, desarrollada en el Proyecto Integrador~\cite{energiainteligente2026},
+decide a qué hora conviene encender la calefacción de cada estancia para alcanzar una temperatura a una hora
+dada con el menor coste. Para ello simula la temperatura interior con la ley de enfriamiento de Newton aplicada a
+cada estancia como un único nodo térmico:
+\begin{equation}\label{eq:newton}
+C\,\frac{dT}{dt} = -H\bigl(T - T_{\mathrm{ext}}\bigr) + P(t), \qquad \tau = \frac{C}{H},
+\end{equation}
+donde $C$ es la capacidad térmica, $H$ el coeficiente de pérdidas y $P$ la potencia aportada. El modelo ignora
+la inercia de muros y muebles, las ganancias solares e internas y el intercambio de calor entre estancias, y sus
+parámetros salen de tablas genéricas~\cite{iso13790}. Hasta ahora no se había contrastado de forma sistemática con mediciones reales. Como la
+decisión depende de la temperatura prevista, cualquier sesgo del modelo se traslada a la recomendación.
+
+Para corregirlo hay dos caminos. Uno es sustituir la ecuación por un modelo aprendido de los datos, que puede ser
+muy preciso pero pierde la interpretación física y suele necesitar muchos datos de cada vivienda. El otro, que
+seguimos aquí, es el de los modelos híbridos o de caja gris~\cite{bacher2011,karniadakis2021piml}: la física
+hace el cálculo principal y una red neuronal aprende solo la parte que la física no explica, su error. Si la red
+no aprende nada útil, el modelo se reduce a la física, de modo que la comparación entre ambos es directa.
+
+La pregunta de investigación, fijada en la propuesta, tiene dos partes: \emph{¿en qué medida un perceptrón
+multicapa que corrige los errores del modelo físico mejora la predicción de la temperatura en viviendas que no
+ha visto durante el entrenamiento, y cuánto de esa mejora se conserva al pasar de viviendas escocesas a
+españolas?} La hipótesis se contrasta con la diferencia de error absoluto medio entre el modelo híbrido y la
+física calibrada en las viviendas de prueba, con un intervalo de confianza del 95\,\% obtenido remuestreando
+viviendas; se rechaza si el intervalo contiene el cero o favorece a la física.
+
+En concreto, el trabajo contrasta el modelo de la aplicación con datos reales de 245 viviendas,
+plantea un corrector híbrido para dos escenarios de información (un pronóstico sin información futura y el del
+planificador, que conoce la calefacción que va a aplicar) y estudia cómo se transfiere a 20 viviendas de Madrid.
+Para la evaluación seguimos un protocolo que toma la vivienda como unidad estadística y que reserva un conjunto
+de prueba, evaluado una sola vez al final, que no ha intervenido en ninguna decisión.
+
+% =====================================================================
+\section{Descripción del problema y de los datos}
+
+\subsection{Formulación}
+
+Para una estancia y un instante de referencia $t$, el objetivo es predecir la temperatura medida una hora
+después, $y = T(t + 1\,\mathrm{h})$. Se trata de una regresión supervisada en la que cada observación tiene unas entradas
+conocidas en $t$ y una etiqueta continua. Distinguimos dos escenarios según la información disponible:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Escenario F (pronóstico).} Solo se usa lo medido hasta $t$: temperaturas interior y exterior,
+  humedad, hora y estado de la calefacción en el pasado.
+\item \textbf{Escenario P (planificador).} Además se conoce la fracción de la próxima hora en que la calefacción
+  estará encendida, que es lo que decide la aplicación, y la temperatura exterior media de esa hora.
+  Como esta última es la medida, equivale a una previsión perfecta, y los resultados de P son una cota optimista de lo que
+  se obtendría con una previsión real.
+\end{itemize}
+
+\subsection{Datos de IDEAL}
+
+IDEAL~\cite{pullinger2021ideal,goddard2021idealdata} recoge mediciones de 255 viviendas escocesas entre 2016 y
+2018: temperatura y humedad de cada estancia cada 12\,s, sondas en la caldera, meteorología de la zona y
+metadatos de las estancias, con licencia CC~BY~4.0. Es, que sepamos, el mayor conjunto abierto con temperatura
+por estancia en viviendas habitadas, lo que permite evaluar en viviendas no vistas. Su tamaño (32,3\,GB
+comprimidos y unos 13\,200 millones de lecturas) obligó a procesarlo en flujo, vivienda a vivienda.
+
+La preparación, descrita en la Entrega~2, se resume así. Las lecturas se agregan a intervalos de 15\,min en UTC.
+Las físicamente imposibles (más de 40\gc dentro de una vivienda o humedad fuera de 0--100\,\%) se eliminan; los
+cambios bruscos se conservan, porque pueden ser reales, y no se imputa ningún valor. Se toma una referencia por
+hora. Cada fila usa solo información de intervalos ya terminados y su objetivo está exactamente una hora
+después; las columnas con información futura llevan un prefijo propio y solo se usan en el escenario~P.
+Como la calefacción no se mide en cada estancia, se considera encendida cuando la temperatura de ida de la caldera
+supera 40\gc, y una estancia sin radiador se considera siempre sin calefacción.
+
+La Figura~\ref{fig:eda} resume el comportamiento de la temperatura interior. La temperatura cambia muy despacio. La
+autocorrelación mediana entre intervalos consecutivos es 0,995, y la desviación típica del cambio en una hora
+(0,51\,K) es mucho menor que la de la temperatura (2,69\,K). Por eso la persistencia, $\hat y = T(t)$, es una
+referencia difícil de batir, y por eso los modelos aprenden un cambio o una corrección y no la temperatura.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{temp_interior.png}
+\caption{Temperatura interior en IDEAL (viviendas de entrenamiento y validación). Izquierda: distribución de las
+medias de 15\,min. Derecha: perfil diario medio y rango intercuartílico en invierno y en verano.}
+\label{fig:eda}
+\end{figure}
+
+\subsection{Particiones y poblaciones}
+
+La unidad de partición es la vivienda completa. Las 245 viviendas elegibles se reparten en entrenamiento (147),
+validación (50) y prueba (48), estratificando por tipo de vivienda y de instalación con una semilla fija. Dentro
+del entrenamiento, 30 viviendas se apartan para la parada temprana y la elección de hiperparámetros, y el ajuste
+se hace con las otras 117. Las filas de una misma estancia están muy correlacionadas (0,965 a una hora), así que
+si una vivienda estuviera a la vez en entrenamiento y en evaluación el error saldría optimista.
+
+Comparamos los modelos en dos poblaciones de filas, y dentro de cada una todos los modelos se evalúan sobre
+exactamente las mismas filas:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Grupo común:} filas completas en las doce entradas que también existen en Madrid. Es la población
+  de la Entrega~2 y la única transferible.
+\item \textbf{Grupo físico:} filas de estancias con radiador en las que el modelo físico se puede calcular (con
+  constante de tiempo calibrada y estado de la calefacción conocido). Se excluyen las estancias sin radiador
+  porque en ellas la calefacción está fijada a cero aunque reciban calor de las contiguas, lo que sesga la
+  calibración de $\tau$.
+\end{itemize}
+Los primeros 14 días de cada vivienda se reservan para calibrar la física y no se evalúan. La muestra de ajuste
+tiene \cf{ent-comun-filas} filas en el grupo común y \cf{ent-fisica-filas} en el físico, con el mismo número de
+filas por vivienda; la evaluación usa todas las filas admitidas de cada vivienda.
+
+\subsection{Viviendas de Madrid}
+
+El conjunto de Pérez González et al.~\cite{perez2026madrid} (CC~BY~4.0) contiene la temperatura y la humedad del
+salón de 20 viviendas plurifamiliares de Madrid cada 15\,min, diez en la isla de calor urbana y diez en la
+periferia. En casi todas la temperatura cubre de mayo de 2019 a junio de 2020, así que hay un único invierno,
+afectado al final por el confinamiento. No incluye temperatura exterior, estado de la calefacción ni geometría:
+la física no se puede parametrizar y en Madrid solo se puede aplicar el grupo común. La temperatura exterior se
+toma del reanálisis ERA5~\cite{hersbach2020era5}, servido por Open-Meteo~\cite{zippenfeld2023openmeteo}, en un
+único punto del centro de Madrid. Las filas se construyen con la misma definición que en IDEAL. La hora local
+se convierte a UTC, la hora repetida del cambio de hora de octubre se descarta y la media del intervalo, que no
+existe con una lectura cada 15\,min, se aproxima por la media de las dos lecturas que lo delimitan.
+
+% =====================================================================
+\section{Metodología}
+
 \subsection{Modelo físico de referencia}
-% Newton de una estancia con paso exacto (ZOH): C dT/dt = -U (T - T_ext) + Q;
-% valores por defecto de la app (ISO 13790 \cite{iso13790}) y calibración de tau con enfriamientos
-% en los 14 primeros días de cada vivienda.
-\subsection{Modelos de aprendizaje automático}
-\PENDIENTE{solo lo que se implemente de verdad, con su justificación teórica
-(docs/metodologia\_propuesta.md) y las bibliotecas \cite{pedregosa2011sklearn,chollet2021deep}.}
+
+Con $T_{\mathrm{ext}}$ y $P$ constantes durante un paso $\Delta t$, la ecuación~\eqref{eq:newton} tiene solución
+exacta, que es la que usa la aplicación:
+\begin{equation}\label{eq:paso}
+T(t+\Delta t) = T_{\mathrm{eq}} + \bigl(T(t) - T_{\mathrm{eq}}\bigr)\,e^{-\Delta t/\tau},
+\qquad T_{\mathrm{eq}} = T_{\mathrm{ext}} + \frac{f\,P}{H},
+\end{equation}
+con $f\in[0,1]$ la fracción del paso con la calefacción encendida. Encadenando cuatro pasos de 15\,min se obtiene
+la predicción a una hora. Los parámetros por defecto son los de la aplicación: $C$ proporcional a la superficie,
+$H$ al volumen según el aislamiento deducido de la época de construcción y $P = 100$\,W/m$^2$. En la versión
+calibrada, $\tau$ se estima con la prueba de enfriamiento libre de la aplicación,
+$\tau = -\Delta t/\ln\bigl((T_2 - T_{\mathrm{ext}})/(T_1 - T_{\mathrm{ext}})\bigr)$, como la mediana sobre los tramos
+sin calefacción de los 14 primeros días de cada vivienda. En el escenario~P, la física recorre la hora con la
+calefacción y el exterior medidos; en el F, los congela en sus valores de $t$.
+
+\subsection{Formulación residual}
+
+Todos los modelos aprendidos tienen la misma forma:
+\begin{equation}\label{eq:residual}
+\hat y = b(t) + g_\theta(x_t), \qquad r = y - b(t),
+\end{equation}
+donde $b$ es una predicción de base y $g_\theta$ aprende la corrección $r$ a partir de las entradas
+estandarizadas $x_t$. Si la base es la persistencia, $r$ es el cambio de temperatura en la hora y hablamos de un
+modelo \emph{directo}; si es la física calibrada, $r$ es el error de la física y el modelo es \emph{híbrido}. En los
+dos casos, $g_\theta\equiv 0$ devuelve la base. Comparar el MLP directo con el híbrido, con las mismas entradas,
+mide lo que aporta la física; comparar el MLP con un ridge con la misma base mide lo que aporta la no linealidad.
+
+Las entradas se agrupan en tres bloques (Tabla~\ref{tab:entradas}). El bloque común describe el estado y la
+tendencia de la estancia y el término de pérdidas $H(T - T_{\mathrm{ext}})$; el de calefacción, el pasado de la
+caldera; y el del plan, lo que el planificador conoce de la próxima hora.
+
+\begin{table}[htbp]
+\centering
+\caption{Entradas de cada escenario. Ninguna procede de instantes posteriores a $t$ salvo las del plan.}
+\label{tab:entradas}
+\small
+\begin{tabular}{p{2.6cm}p{8.6cm}l}
+\toprule
+Bloque & Variables & Escenarios \\
+\midrule
+Común (12) & $T(t)$, media del último intervalo, $T(t-15\,\mathrm{min})$, $T(t-30\,\mathrm{min})$,
+$T(t-1\,\mathrm{h})$, humedad relativa, $T_{\mathrm{ext}}(t)$, $T_{\mathrm{ext}}(t-1\,\mathrm{h})$, seno y coseno
+de la hora y del mes & común, F, P \\
+Calefacción (3) & estado en $t$ y fracción encendida en la última hora y en las últimas 6\,h & F, P \\
+Plan (2) & fracción encendida y $T_{\mathrm{ext}}$ media en la próxima hora & P \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modelos}
+
+\paragraph{Ridge.} Es la referencia lineal y minimiza $\lVert r - X\beta\rVert^2 + \alpha\lVert\beta\rVert^2$, cuya
+solución es $\hat\beta = (X^\top X + \alpha I)^{-1}X^\top r$~\cite{james2023isl}. La penalización estabiliza la
+solución cuando las entradas están muy correlacionadas, como las temperaturas y sus retardos. El valor de
+$\alpha\in\{0{,}1;\,1;\,10;\,100\}$ se elige con las viviendas de parada.
+
+\paragraph{Perceptrón multicapa.} Una red con dos capas ocultas de 32 y 16 neuronas y activación
+ReLU~\cite{glorot2011relu},
+\begin{equation}
+g_\theta(x) = W_3\,\varphi\bigl(W_2\,\varphi(W_1 x + b_1) + b_2\bigr) + b_3, \qquad \varphi(u)=\max(0,u),
+\end{equation}
+con 961 parámetros en el grupo común y \cf{ent-fisica-mlp_hibrido_P-param} en el escenario~P. Se ajusta con
+Adam~\cite{kingma2015adam} en lotes de 256 observaciones, minimizando el error cuadrático con penalización L2 de
+los pesos ($\alpha_{L2} = 10^{-4}$):
+\begin{equation}\label{eq:perdida}
+L(\theta) = \frac{1}{2n}\sum_{i=1}^{n}\bigl(r_i - g_\theta(x_i)\bigr)^2 + \frac{\alpha_{L2}}{2n}\sum_{l=1}^{3}\lVert W_l\rVert_F^2 .
+\end{equation}
+Elegimos una red pequeña a propósito. Con unas 200 filas por parámetro el riesgo de sobreajuste es bajo y, como
+entre las entradas no hay ningún identificador, la red no puede memorizar viviendas. Usamos scikit-learn~\cite{pedregosa2011sklearn}
+en lugar de PyTorch, previsto en la propuesta, porque a este tamaño no aporta nada y así el escalado y las
+métricas son los mismos que los del ridge.
+
+\paragraph{Corrección de la optimización.} En la Entrega~2 la red se entrenaba con tasa de aprendizaje fija y se
+detenía tras 6 épocas sin mejora, y había indicios de que no llegaba al mínimo. El sesgo de salida $b_3$ no está
+penalizado, así que en un mínimo de~\eqref{eq:perdida}
+\begin{equation}
+\frac{\partial L}{\partial b_3} = -\frac{1}{n}\sum_{i=1}^{n}\bigl(r_i - g_\theta(x_i)\bigr) = 0
+\quad\Longrightarrow\quad \frac{1}{n}\sum_i g_\theta(x_i) = \frac{1}{n}\sum_i r_i ,
+\end{equation}
+es decir, la corrección media predicha debe coincidir con la observada en los propios datos de ajuste. En la Entrega~2
+la red tenía en esos datos un sesgo de $+0{,}018$\,K, mientras que el ridge sí cumplía la condición. Con tasa fija
+los pasos de Adam no se hacen más pequeños y el error de parada oscila de una época a otra; esa oscilación,
+del mismo orden que la mejora mínima exigida, bastaba para detener el entrenamiento. Ahora la tasa se divide
+por dos cada 5 épocas sin mejora y el entrenamiento se detiene tras 15, con un máximo de 200 épocas. Tras cada
+época se mide el MAE en las 30 viviendas de parada y se guarda la mejor red. No se usa la parada temprana
+integrada de scikit-learn porque aparta filas al azar de las mismas viviendas del ajuste, lo que daría una
+señal optimista.
+
 \subsection{Diseño experimental}
-% Referencias: persistencia, física sin calibrar y calibrada. Métricas: MAE, RMSE, sesgo, p90.
-% Intervalos de confianza por remuestreo de viviendas. La prueba se usa una sola vez.
 
+\paragraph{Métricas.} La métrica principal es el error absoluto medio por vivienda,
+\begin{equation}\label{eq:mae}
+\mathrm{MAE}_v = \frac{1}{n_v}\sum_{i=1}^{n_v}\lvert\hat y_{vi} - y_{vi}\rvert, \qquad
+\mathrm{MAE} = \frac{1}{V}\sum_{v=1}^{V}\mathrm{MAE}_v ,
+\end{equation}
+porque interesa el error esperado en una vivienda nueva y así ninguna vivienda con muchos datos domina el
+resultado. Se informan también el RMSE y el sesgo (media de $\hat y - y$) sobre todas las filas, y el percentil
+90 del error absoluto, medio por vivienda.
+
+\paragraph{Incertidumbre.} Los intervalos de confianza del 95\,\% se calculan por bootstrap de percentiles
+remuestreando viviendas completas con 2000 réplicas~\cite{efron1993bootstrap,saravanan2020bootstrap}. Para comparar dos
+modelos se calcula la diferencia de MAE en cada vivienda y el intervalo de su media. Consideramos
+que una diferencia es clara cuando su intervalo no contiene el cero.
+
+\paragraph{Protocolo.} Todas las decisiones (variables, arquitectura, criterio de parada y comparaciones) se
+fijaron antes de ver resultados de validación o de prueba, y las dos únicas elecciones con datos ($\alpha$ del
+ridge y época de parada) usan las viviendas de parada. Cada red se entrena con cinco semillas; la oficial es la
+del proyecto y las otras cuatro miden la variabilidad debida a la inicialización. La validación sirve para
+analizar los modelos, pero no para elegirlos. La prueba se evalúa una sola vez; el código comprueba con una
+huella SHA-256 que los modelos son los mismos que se validaron y se niega a repetir la evaluación. Madrid es un
+conjunto de prueba externo en el que no se ajusta nada.
+
+% =====================================================================
 \section{Experimentos y resultados}
-% Tabla 1: error de las referencias físicas en validación (results/fisica_errores.csv).
-% Tabla 2: \PENDIENTE{modelos de aprendizaje automático en validación}.
-% Tabla 3: \PENDIENTE{evaluación final en prueba, una sola vez}.
-% Análisis crítico: por horizonte, con y sin calefacción, por tipo de vivienda.
-\PENDIENTE{resultados.}
 
-\section{Conclusiones y lineas futuras}
-\PENDIENTE{conclusiones, limitaciones (Reino Unido 2016--2018, caldera de gas, calefacción
-deducida de la temperatura de ida) y líneas futuras.}
+\input{texto/resultados.tex}
 
-\bibliographystyle{plain}
+% =====================================================================
+\section{Conclusiones, limitaciones y líneas futuras}
+
+\input{texto/conclusiones.tex}
+
+% =====================================================================
+\section*{Uso de herramientas de inteligencia artificial}
+\addcontentsline{toc}{section}{Uso de herramientas de inteligencia artificial}
+
+Hemos utilizado Claude Opus 5.5 (Anthropic), a través de Claude Code y del asistente de Claude, y en módulos
+concretos Codex (OpenAI). Con más de 13\,200 millones de lecturas, limpiar y agregar IDEAL a mano no era viable:
+nosotros fijamos las reglas (rangos físicos, no imputar, agregación a 15\,min, partición por viviendas y umbral de
+calefacción) y las herramientas escribieron el código que las pone en práctica, así como el de generación de las figuras para 
+implementar en el documento directamente. Su principal limitación es que proponen con seguridad cosas incorrectas, 
+por eso, siempre hemos comprobado, contrastado y supervisado sus operaciones.
+
+% =====================================================================
+\clearpage
+\bibliographystyle{plain-es}
 \bibliography{referencias}
+
+% =====================================================================
+\clearpage
+\appendix
+\section{Reproducción e hiperparámetros}\label{anx:repro}
+
+El repositorio contiene el código, las pruebas (\texttt{tests/}) y las particiones congeladas
+(\texttt{splits/}). Con el conjunto preparado en \texttt{data/processed/termico\_v1}, los experimentos se
+reproducen con:
+\begin{verbatim}
+python -I experimentos/ejecutar.py entrenar     # muestras, ridge y MLP
+python -I experimentos/ejecutar.py validacion   # 50 viviendas de validación
+python -I experimentos/ejecutar.py madrid       # descarga y evalúa Madrid
+python -I experimentos/ejecutar.py prueba --confirmo   # una sola vez
+python -I experimentos/ejecutar.py informe      # tablas, figuras y cifras
+\end{verbatim}
+El entrenamiento completo tardó \cf{ent-minutos}\,min con Python \cf{ent-python} y scikit-learn
+\cf{ent-sklearn}. Hiperparámetros de todas las redes: capas $(32, 16)$, ReLU, Adam con tasa inicial $10^{-3}$,
+lotes de 256, L2 de $10^{-4}$, máximo de 200 épocas, reducción de la tasa a la mitad tras 5 épocas sin mejora
+(mínimo $10^{-5}$), parada tras 15 y mejora mínima de $10^{-4}$\,K. Semillas: 20261021 (oficial) y las cuatro
+siguientes. Muestras de 200\,000 filas de ajuste y 50\,000 de parada con el mismo número de filas por vivienda.
+
+\input{texto/anexo.tex}
+
 \end{document}

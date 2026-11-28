@@ -1,0 +1,45 @@
+\section{Entrenamiento y variabilidad entre semillas}
+
+\begin{table}[htbp]
+\centering
+\caption{Entrenamiento de las redes. Época guardada y épocas totales de la red oficial; MAE en las viviendas de
+parada (red oficial y media $\pm$ desviación de las cinco semillas); sesgo de la red oficial en los datos de
+ajuste; MAE en validación, media $\pm$ desviación de las cinco semillas (K).}
+\label{tab:semillas}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Red & Época & MAE parada & Parada, 5 semillas & Sesgo en ajuste & Validación, 5 semillas \\
+\midrule
+MLP (común) & \cf{ent-comun-mlp-epoca}/\cf{ent-comun-mlp-epocas} & \cf{ent-comun-mlp-maepar} &
+  \cf{ent-comun-mlp-semmedia} $\pm$ \cf{ent-comun-mlp-semdesv} & \cf{ent-comun-mlp-sesgo} &
+  \cf{validacion-todo-comun-mlp-sem-media} $\pm$ \cf{validacion-todo-comun-mlp-sem-desv} \\
+MLP directo (F) & \cf{ent-fisica-mlp_directo_F-epoca}/\cf{ent-fisica-mlp_directo_F-epocas} & \cf{ent-fisica-mlp_directo_F-maepar} &
+  \cf{ent-fisica-mlp_directo_F-semmedia} $\pm$ \cf{ent-fisica-mlp_directo_F-semdesv} & \cf{ent-fisica-mlp_directo_F-sesgo} &
+  \cf{validacion-todo-fisica-mlp_directo_F-sem-media} $\pm$ \cf{validacion-todo-fisica-mlp_directo_F-sem-desv} \\
+MLP híbrido (F) & \cf{ent-fisica-mlp_hibrido_F-epoca}/\cf{ent-fisica-mlp_hibrido_F-epocas} & \cf{ent-fisica-mlp_hibrido_F-maepar} &
+  \cf{ent-fisica-mlp_hibrido_F-semmedia} $\pm$ \cf{ent-fisica-mlp_hibrido_F-semdesv} & \cf{ent-fisica-mlp_hibrido_F-sesgo} &
+  \cf{validacion-todo-fisica-mlp_hibrido_F-sem-media} $\pm$ \cf{validacion-todo-fisica-mlp_hibrido_F-sem-desv} \\
+MLP directo (P) & \cf{ent-fisica-mlp_directo_P-epoca}/\cf{ent-fisica-mlp_directo_P-epocas} & \cf{ent-fisica-mlp_directo_P-maepar} &
+  \cf{ent-fisica-mlp_directo_P-semmedia} $\pm$ \cf{ent-fisica-mlp_directo_P-semdesv} & \cf{ent-fisica-mlp_directo_P-sesgo} &
+  \cf{validacion-todo-fisica-mlp_directo_P-sem-media} $\pm$ \cf{validacion-todo-fisica-mlp_directo_P-sem-desv} \\
+MLP híbrido (P) & \cf{ent-fisica-mlp_hibrido_P-epoca}/\cf{ent-fisica-mlp_hibrido_P-epocas} & \cf{ent-fisica-mlp_hibrido_P-maepar} &
+  \cf{ent-fisica-mlp_hibrido_P-semmedia} $\pm$ \cf{ent-fisica-mlp_hibrido_P-semdesv} & \cf{ent-fisica-mlp_hibrido_P-sesgo} &
+  \cf{validacion-todo-fisica-mlp_hibrido_P-sem-media} $\pm$ \cf{validacion-todo-fisica-mlp_hibrido_P-sem-desv} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El ridge eligió $\alpha = 10$ en sus tres versiones (común, híbrido~F e híbrido~P). La muestra del grupo físico
+tiene \cf{ent-fisica-filas} filas de ajuste de \cf{ent-fisica-viv} viviendas y \cf{ent-fisica-filaspar} de parada de
+\cf{ent-fisica-vivpar} viviendas (una vivienda de parada no tiene estancias con física calculable).
+
+\section{Grupo común en la prueba}
+
+\begin{table}[htbp]
+\centering
+\caption{Grupo común en las 48 viviendas de prueba (°C), evaluación única.}
+\small
+\input{generado/tabla_modelos_comun_prueba.tex}
+\end{table}

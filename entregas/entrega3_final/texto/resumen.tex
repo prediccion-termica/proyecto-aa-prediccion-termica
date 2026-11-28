@@ -1,0 +1,18 @@
+La aplicación Energía Inteligente planifica el encendido de la calefacción con un modelo térmico de un nodo
+basado en la ley de enfriamiento de Newton, que no se había contrastado de forma sistemática con mediciones reales. Lo evaluamos con 245
+viviendas escocesas del conjunto IDEAL y estudiamos si un perceptrón multicapa que aprende su error (modelo
+híbrido) mejora la predicción de la temperatura de una estancia a una hora en viviendas no vistas, y si esa
+mejora se conserva en 20 viviendas de Madrid. Los modelos se comparan sobre las mismas filas, con la vivienda como
+unidad estadística, intervalos de confianza por bootstrap de viviendas y una única evaluación final en 48
+viviendas de prueba. Con los parámetros por defecto, la física se equivoca \cf{prueba-todo-fisica-fisica_previa_P-mae}\gc
+de media; calibrada, apenas mejora a la persistencia. El híbrido reduce el error de la física calibrada un
+\cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-relabs}\,\% sin información futura y un
+\cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-relabs}\,\% cuando se conoce la calefacción planificada, de modo que la
+hipótesis no se rechaza. Sin embargo, un MLP con las mismas entradas que no parte de la física es aún mejor
+(\cf{prueba-todo-fisica-mlp_directo_P-mae}\gc frente a \cf{prueba-todo-fisica-mlp_hibrido_P-mae}\gc): tal como está
+calibrada, la física no aporta a la red. En Madrid, la corrección lineal se transfiere
+(\cf{madrid-todo-comun-ridge-vs-persistencia-rel}\,\% frente a la persistencia), pero el MLP empeora fuera de la temporada
+de calefacción, en condiciones que no aparecen en los datos de entrenamiento.
+
+\medskip\noindent\textbf{Palabras clave:} modelo híbrido, perceptrón multicapa, predicción térmica, transferencia,
+bootstrap por grupos.

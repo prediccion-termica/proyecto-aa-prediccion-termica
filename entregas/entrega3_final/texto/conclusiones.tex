@@ -1,0 +1,37 @@
+\paragraph{Respuesta a la pregunta de investigación.} La primera parte de la pregunta tiene una respuesta
+afirmativa. Un perceptrón multicapa que corrige el modelo físico mejora su predicción en viviendas no vistas, un
+\cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-relabs}\,\% en el escenario de pronóstico y un
+\cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-relabs}\,\% en el del planificador, con intervalos de confianza que no
+contienen el cero en la prueba. La segunda parte no se puede contestar para el híbrido, porque los datos de Madrid
+no permiten parametrizar la física; para el corrector sin física, la mejora del modelo lineal se conserva y la del
+MLP no. Según la regla de decisión de la propuesta, el resultado es, por tanto, parcial.
+
+\paragraph{Discusión.} De los resultados destacamos tres. El primero es que el modelo de la
+aplicación necesita calibración. Con los parámetros por defecto el error supera el grado, y calibrar la constante
+de tiempo lo reduce a un nivel parecido al de la persistencia. El modelo describe bien el
+enfriamiento, pero no el calentamiento. El segundo es que el modelo híbrido mejora a la física, pero no al aprendizaje directo de los
+datos, ya que con las mismas entradas partir de la persistencia es mejor que partir de la física en casi todas las
+viviendas. Esto no invalida la idea de los modelos híbridos, pero muestra que una física mal calibrada puede ser
+un mal punto de partida, y que la comparación con un modelo directo es imprescindible para no atribuir a la física
+una mejora que procede de la red. El tercero es que conocer qué va a hacer la calefacción reduce el error más que
+cualquier cambio de modelo. Esa información es precisamente la que tiene la aplicación cuando planifica, y con
+ella el error baja a
+\cf{prueba-todo-fisica-mlp_directo_P-mae}\gc. Para la aplicación, la recomendación práctica es sustituir la física
+por el MLP directo del escenario~P en la predicción a una hora y conservar la física, ya calibrada, como modelo
+interpretable.
+
+\paragraph{Limitaciones.} La calefacción no se mide en cada estancia, sino que se deduce de la caldera con un umbral que
+detecta alrededor del 55\,\% de los encendidos, y eso perjudica sobre todo a la física y al híbrido. En el
+escenario~P la temperatura exterior futura es la medida, por lo que sus resultados son una cota optimista. Los
+resultados se refieren a un horizonte de una hora y a viviendas escocesas con caldera de gas; en Madrid hay un
+único sensor por vivienda, la temperatura exterior procede de un reanálisis en un solo punto y no sabemos si la
+marca horaria de cada lectura indica el inicio o el final del intervalo. Los hiperparámetros del MLP no se
+buscaron, y la optimización, aunque mejorada, no converge igual con todas las semillas.
+
+\paragraph{Líneas futuras.} Para que la física aporte, el híbrido debería recibir la constante de tiempo calibrada
+y los datos de la estancia, y la calibración debería incluir también la potencia de calentamiento, no solo $\tau$;
+antes conviene revisar el umbral de calefacción con un análisis de sensibilidad. Para la transferencia, el paso
+natural es reajustar el modelo con unas pocas semanas de datos de cada vivienda madrileña (el experimento D de la
+propuesta) y limitar la extrapolación de la red, por ejemplo acotando las entradas o combinándola con el modelo
+lineal. Por último, la aplicación necesita predicciones a varias horas y una medida de incertidumbre, que podrían
+obtenerse con modelos directos por horizonte y con regresión por cuantiles.
