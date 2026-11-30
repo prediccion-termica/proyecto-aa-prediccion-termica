@@ -1,0 +1,444 @@
+{
+ "etiqueta": "EVALUACIÓN EXTERNA EXPLORATORIA bajo el contrato PROVISIONAL de Madrid (estadística del valor y convenio de la marca sin documentar)",
+ "interpretacion_ic": "IC 95 % por remuestreo de las 20 viviendas de Madrid con las semillas y modelos fijos: refleja variación entre estas viviendas, no la de reentrenar ni la de otras muestras de viviendas o periodos",
+ "cotejo_previo": {
+  "parquet_sha256": "669d52133dccc3a9a04d62dbb0f245ed22492a8fbf843e1de8b2a21e7bc5c4b0",
+  "parquet_sha256_manifiesto": "669d52133dccc3a9a04d62dbb0f245ed22492a8fbf843e1de8b2a21e7bc5c4b0",
+  "contrato_sha256": "451c9e460aac7ab3247f603e0ba24c343f7936e651f14b9ab71e562bf2cd70e6",
+  "contrato_sha256_manifiesto": "451c9e460aac7ab3247f603e0ba24c343f7936e651f14b9ab71e562bf2cd70e6",
+  "huella_claves": "b205246a81c48cbf7e3accf25c818cb1791af6af5a594ea6a01995afebfca1ca",
+  "huella_claves_manifiesto": "b205246a81c48cbf7e3accf25c818cb1791af6af5a594ea6a01995afebfca1ca",
+  "filas": 182426,
+  "viviendas": 20,
+  "claves_unicas": true,
+  "orden_columnas_entradas": [
+   "tmean_t0_c",
+   "tmean_lag1_c",
+   "tmean_lag2_c",
+   "tmean_lag4_c"
+  ],
+  "todas_ref_horaria": true,
+  "modelos": {
+   "ridge_medias_h4.joblib": {
+    "sha256": "867a3119d73c720ae33ead9cae66aa1303180f40158ce1ff75face8986fc7473",
+    "coincide_manifiesto": true,
+    "escalador_media": [
+     19.19763199418417,
+     19.19671330990772,
+     19.196004329188366,
+     19.194171454098583
+    ],
+    "escalador_escala": [
+     2.694444455043127,
+     2.695806308979408,
+     2.696823146946318,
+     2.698250379829609
+    ]
+   },
+   "mlp_medias_s20261021_e120.joblib": {
+    "sha256": "da3ea8366c2a93bf19de430dab0723660d553bcfebf962711d74388e984923a2",
+    "coincide_manifiesto": true,
+    "escalador_media": [
+     19.19763199418417,
+     19.19671330990772,
+     19.196004329188366,
+     19.194171454098583
+    ],
+    "escalador_escala": [
+     2.694444455043127,
+     2.695806308979408,
+     2.696823146946318,
+     2.698250379829609
+    ]
+   },
+   "mlp_medias_s20261022_e120.joblib": {
+    "sha256": "a9b6af3f6f7a4d70567a70a299f867fc788c51d6801bab678b36c3c29fd3c7b2",
+    "coincide_manifiesto": true,
+    "escalador_media": [
+     19.19763199418417,
+     19.19671330990772,
+     19.196004329188366,
+     19.194171454098583
+    ],
+    "escalador_escala": [
+     2.694444455043127,
+     2.695806308979408,
+     2.696823146946318,
+     2.698250379829609
+    ]
+   },
+   "mlp_medias_s20261023_e120.joblib": {
+    "sha256": "e9a9d2b431831ca2295212137015f2307c0aaa935ac78e663c7f3b389c78109a",
+    "coincide_manifiesto": true,
+    "escalador_media": [
+     19.19763199418417,
+     19.19671330990772,
+     19.196004329188366,
+     19.194171454098583
+    ],
+    "escalador_escala": [
+     2.694444455043127,
+     2.695806308979408,
+     2.696823146946318,
+     2.698250379829609
+    ]
+   },
+   "mlp_medias_s20261024_e120.joblib": {
+    "sha256": "efe86917ee97dc25c6c37d8da8216c0cba103b9334072860804fd91e3c5c7f24",
+    "coincide_manifiesto": true,
+    "escalador_media": [
+     19.19763199418417,
+     19.19671330990772,
+     19.196004329188366,
+     19.194171454098583
+    ],
+    "escalador_escala": [
+     2.694444455043127,
+     2.695806308979408,
+     2.696823146946318,
+     2.698250379829609
+    ]
+   },
+   "mlp_medias_s20261025_e120.joblib": {
+    "sha256": "dba4ca2ff34a5fecec4a49692edf2dd951ecfd8fcd506b8f3febcec93d5b67eb",
+    "coincide_manifiesto": true,
+    "escalador_media": [
+     19.19763199418417,
+     19.19671330990772,
+     19.196004329188366,
+     19.194171454098583
+    ],
+    "escalador_escala": [
+     2.694444455043127,
+     2.695806308979408,
+     2.696823146946318,
+     2.698250379829609
+    ]
+   },
+   "mlp_medias_s20261026_e120.joblib": {
+    "sha256": "17e34841c4291778d51f203a26e384a8ea89e4bf0a2a7ca7e73aa78e22776347",
+    "coincide_manifiesto": true,
+    "escalador_media": [
+     19.19763199418417,
+     19.19671330990772,
+     19.196004329188366,
+     19.194171454098583
+    ],
+    "escalador_escala": [
+     2.694444455043127,
+     2.695806308979408,
+     2.696823146946318,
+     2.698250379829609
+    ]
+   }
+  }
+ },
+ "reglas": {
+  "filas": "todas las del Parquet horario (sin filtros adicionales)",
+  "persistencia": "tmean_t0_c",
+  "ridge_mlp": "tmean_t0_c + Δ̂ con los escaladores y parámetros de IDEAL",
+  "objetivo": "tmean_t4_c",
+  "bootstrap": "evaluar.bootstrap_viviendas, 1000 réplicas, semilla 20261021, percentiles",
+  "mlp_conjunto": "media de MAE de las seis semillas por vivienda (no es el error de un ensemble)",
+  "sin": [
+   "reentrenar",
+   "recalibrar",
+   "cambiar limpieza",
+   "elegir semillas con Madrid",
+   "abrir la prueba de IDEAL"
+  ]
+ },
+ "por_semilla": [
+  {
+   "semilla": 20261021,
+   "mae_macro": 0.24106980570820774,
+   "mae_micro": 0.24214614812444643,
+   "mlp_menos_persistencia": {
+    "dif_media": 0.02886346335764207,
+    "ic95": [
+     0.016880864899035876,
+     0.041941416125774116
+    ],
+    "viviendas_mejora": 3,
+    "viviendas_empeora": 17,
+    "viviendas_iguales": 0
+   },
+   "mlp_menos_ridge": {
+    "dif_media": 0.026899091425889404,
+    "ic95": [
+     0.01861031736418495,
+     0.03463444058716876
+    ],
+    "viviendas_mejora": 1,
+    "viviendas_empeora": 19,
+    "viviendas_iguales": 0
+   }
+  },
+  {
+   "semilla": 20261022,
+   "mae_macro": 0.3104331861385973,
+   "mae_micro": 0.31190183479921124,
+   "mlp_menos_persistencia": {
+    "dif_media": 0.09822684378803162,
+    "ic95": [
+     0.08012270719927186,
+     0.11798060092740655
+    ],
+    "viviendas_mejora": 0,
+    "viviendas_empeora": 20,
+    "viviendas_iguales": 0
+   },
+   "mlp_menos_ridge": {
+    "dif_media": 0.09626247185627897,
+    "ic95": [
+     0.08067830104056282,
+     0.11294404052441083
+    ],
+    "viviendas_mejora": 0,
+    "viviendas_empeora": 20,
+    "viviendas_iguales": 0
+   }
+  },
+  {
+   "semilla": 20261023,
+   "mae_macro": 0.29330590845193205,
+   "mae_micro": 0.29461364775018833,
+   "mlp_menos_persistencia": {
+    "dif_media": 0.08109956610136637,
+    "ic95": [
+     0.06541932021742493,
+     0.09860828773844924
+    ],
+    "viviendas_mejora": 0,
+    "viviendas_empeora": 20,
+    "viviendas_iguales": 0
+   },
+   "mlp_menos_ridge": {
+    "dif_media": 0.07913519416961369,
+    "ic95": [
+     0.06558227859265989,
+     0.09337242353348024
+    ],
+    "viviendas_mejora": 0,
+    "viviendas_empeora": 20,
+    "viviendas_iguales": 0
+   }
+  },
+  {
+   "semilla": 20261024,
+   "mae_macro": 0.20349835774283415,
+   "mae_micro": 0.20447660234623,
+   "mlp_menos_persistencia": {
+    "dif_media": -0.008707984607731482,
+    "ic95": [
+     -0.020757272009127192,
+     0.0030139288254120923
+    ],
+    "viviendas_mejora": 14,
+    "viviendas_empeora": 6,
+    "viviendas_iguales": 0
+   },
+   "mlp_menos_ridge": {
+    "dif_media": -0.010672356539484151,
+    "ic95": [
+     -0.012997425562549625,
+     -0.008185654534812487
+    ],
+    "viviendas_mejora": 19,
+    "viviendas_empeora": 1,
+    "viviendas_iguales": 0
+   }
+  },
+  {
+   "semilla": 20261025,
+   "mae_macro": 0.22618120598893832,
+   "mae_micro": 0.2270320444165442,
+   "mlp_menos_persistencia": {
+    "dif_media": 0.013974863638372702,
+    "ic95": [
+     0.0023880953680329078,
+     0.02533690474574926
+    ],
+    "viviendas_mejora": 6,
+    "viviendas_empeora": 14,
+    "viviendas_iguales": 0
+   },
+   "mlp_menos_ridge": {
+    "dif_media": 0.012010491706620035,
+    "ic95": [
+     0.008921354501705756,
+     0.014901378819474955
+    ],
+    "viviendas_mejora": 1,
+    "viviendas_empeora": 19,
+    "viviendas_iguales": 0
+   }
+  },
+  {
+   "semilla": 20261026,
+   "mae_macro": 0.26509004386149637,
+   "mae_micro": 0.26654829671089436,
+   "mlp_menos_persistencia": {
+    "dif_media": 0.05288370151093069,
+    "ic95": [
+     0.03381392429120915,
+     0.0739092941193404
+    ],
+    "viviendas_mejora": 1,
+    "viviendas_empeora": 19,
+    "viviendas_iguales": 0
+   },
+   "mlp_menos_ridge": {
+    "dif_media": 0.05091932957917803,
+    "ic95": [
+     0.03384776876850373,
+     0.07008253568739799
+    ],
+    "viviendas_mejora": 1,
+    "viviendas_empeora": 19,
+    "viviendas_iguales": 0
+   }
+  }
+ ],
+ "conjunto": {
+  "criterio": "MLP: media de los MAE de las seis semillas dentro de cada vivienda; después contraste y bootstrap emparejado por vivienda",
+  "mlp_menos_persistencia": {
+   "dif_media": 0.04439007563143532,
+   "ic95": [
+    0.030509474300505313,
+    0.05940583346423547
+   ],
+   "viviendas_mejora": 1,
+   "viviendas_empeora": 19,
+   "viviendas_iguales": 0
+  },
+  "mlp_menos_ridge": {
+   "dif_media": 0.04242570369968266,
+   "ic95": [
+    0.03280404398862131,
+    0.05300863819830341
+   ],
+   "viviendas_mejora": 0,
+   "viviendas_empeora": 20,
+   "viviendas_iguales": 0
+  },
+  "ridge_menos_persistencia": {
+   "dif_media": 0.0019643719317526697,
+   "ic95": [
+    -0.009265192439622462,
+    0.012825987758853886
+   ],
+   "viviendas_mejora": 12,
+   "viviendas_empeora": 8,
+   "viviendas_iguales": 0
+  },
+  "mae_macro": {
+   "persistencia": 0.21220634235056565,
+   "ridge": 0.21417071428231832,
+   "mlp_media_6": 0.25659641798200095
+  },
+  "mae_macro_ic95": {
+   "persistencia": [
+    0.18653025733513096,
+    0.23730404657121842
+   ],
+   "ridge": [
+    0.19065216115946085,
+    0.2406563246431787
+   ],
+   "mlp_media_6": [
+    0.22924307147694228,
+    0.2854125475373408
+   ]
+  },
+  "mae_micro": {
+   "persistencia": 0.2134645280826198,
+   "ridge": 0.21504072727658824,
+   "mlp_media_de_micro_6": 0.2577864290245857
+  }
+ },
+ "contexto": {
+  "ideal_validacion": {
+   "viviendas": 50,
+   "filas": 2261744,
+   "persistencia": 0.3005597214822323,
+   "ridge": 0.25075250936299104,
+   "mlp_media_6": 0.24274327071842314,
+   "mlp_min_semilla": 0.23245182180127652,
+   "mlp_max_semilla": 0.2481268392146545,
+   "mlp_menos_persistencia": {
+    "dif_media": -0.057816450763809174,
+    "ic95": [
+     -0.07251266249131058,
+     -0.04443858375804435
+    ],
+    "viviendas_mejora": 45,
+    "viviendas_empeora": 5
+   },
+   "mlp_menos_ridge": {
+    "dif_media": -0.008009238644567923,
+    "ic95": [
+     -0.011413544925149517,
+     -0.005205371040866397
+    ],
+    "viviendas_mejora": 40,
+    "viviendas_empeora": 10
+   },
+   "ridge_menos_persistencia": {
+    "dif_media": -0.04980721211924126,
+    "ic95": [
+     -0.061868785234270224,
+     -0.03878151728289681
+    ],
+    "viviendas_mejora": 45,
+    "viviendas_empeora": 5
+   }
+  },
+  "distribuciones": {
+   "tmean_t0_c": {
+    "ideal_ajuste": {
+     "p1": 11.5,
+     "p50": 19.400000000000006,
+     "p99": 24.90000000000003
+    },
+    "madrid": {
+     "p1": 16.1625,
+     "p50": 22.98,
+     "p99": 32.4
+    }
+   },
+   "abs_delta_60min": {
+    "ideal_ajuste": {
+     "p1": 0.0,
+     "p50": 0.17297297297292324,
+     "p99": 2.068968749963254
+    },
+    "madrid": {
+     "p1": 0.0,
+     "p50": 0.120000000000001,
+     "p99": 1.3200000000000003
+    }
+   },
+   "delta_lag1": {
+    "ideal_ajuste": {
+     "p1": -0.320160450450431,
+     "p50": -3.552713678800501e-15,
+     "p99": 0.6331319629488813
+    },
+    "madrid": {
+     "p1": -0.28000000000000114,
+     "p50": 0.0,
+     "p99": 0.379999999999999
+    }
+   }
+  },
+  "fraccion_filas_madrid_fuera_rango_ajuste_ideal": {
+   "tmean_t0_c": 3.837172332891145e-05,
+   "tmean_lag1_c": 4.9335072851457574e-05,
+   "tmean_lag2_c": 0.0,
+   "tmean_lag4_c": 5.481674761273064e-06
+  }
+ },
+ "segundos": 2.7,
+ "codigo_sha256": "1809c9794a6339777ad22fa113c623fff67525ecb8a52d12b4fff1199f26a2bb"
+}

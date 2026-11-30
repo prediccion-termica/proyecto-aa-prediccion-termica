@@ -15,13 +15,13 @@ Red & Época & MAE parada & Parada, 5 semillas & Sesgo en ajuste & Validación, 
 MLP (común) & \cf{ent-comun-mlp-epoca}/\cf{ent-comun-mlp-epocas} & \cf{ent-comun-mlp-maepar} &
   \cf{ent-comun-mlp-semmedia} $\pm$ \cf{ent-comun-mlp-semdesv} & \cf{ent-comun-mlp-sesgo} &
   \cf{validacion-todo-comun-mlp-sem-media} $\pm$ \cf{validacion-todo-comun-mlp-sem-desv} \\
-MLP directo (F) & \cf{ent-fisica-mlp_directo_F-epoca}/\cf{ent-fisica-mlp_directo_F-epocas} & \cf{ent-fisica-mlp_directo_F-maepar} &
+MLP incremental (F) & \cf{ent-fisica-mlp_directo_F-epoca}/\cf{ent-fisica-mlp_directo_F-epocas} & \cf{ent-fisica-mlp_directo_F-maepar} &
   \cf{ent-fisica-mlp_directo_F-semmedia} $\pm$ \cf{ent-fisica-mlp_directo_F-semdesv} & \cf{ent-fisica-mlp_directo_F-sesgo} &
   \cf{validacion-todo-fisica-mlp_directo_F-sem-media} $\pm$ \cf{validacion-todo-fisica-mlp_directo_F-sem-desv} \\
 MLP híbrido (F) & \cf{ent-fisica-mlp_hibrido_F-epoca}/\cf{ent-fisica-mlp_hibrido_F-epocas} & \cf{ent-fisica-mlp_hibrido_F-maepar} &
   \cf{ent-fisica-mlp_hibrido_F-semmedia} $\pm$ \cf{ent-fisica-mlp_hibrido_F-semdesv} & \cf{ent-fisica-mlp_hibrido_F-sesgo} &
   \cf{validacion-todo-fisica-mlp_hibrido_F-sem-media} $\pm$ \cf{validacion-todo-fisica-mlp_hibrido_F-sem-desv} \\
-MLP directo (P) & \cf{ent-fisica-mlp_directo_P-epoca}/\cf{ent-fisica-mlp_directo_P-epocas} & \cf{ent-fisica-mlp_directo_P-maepar} &
+MLP incremental (P) & \cf{ent-fisica-mlp_directo_P-epoca}/\cf{ent-fisica-mlp_directo_P-epocas} & \cf{ent-fisica-mlp_directo_P-maepar} &
   \cf{ent-fisica-mlp_directo_P-semmedia} $\pm$ \cf{ent-fisica-mlp_directo_P-semdesv} & \cf{ent-fisica-mlp_directo_P-sesgo} &
   \cf{validacion-todo-fisica-mlp_directo_P-sem-media} $\pm$ \cf{validacion-todo-fisica-mlp_directo_P-sem-desv} \\
 MLP híbrido (P) & \cf{ent-fisica-mlp_hibrido_P-epoca}/\cf{ent-fisica-mlp_hibrido_P-epocas} & \cf{ent-fisica-mlp_hibrido_P-maepar} &
@@ -42,4 +42,46 @@ tiene \cf{ent-fisica-filas} filas de ajuste de \cf{ent-fisica-viv} viviendas y \
 \caption{Grupo común en las 48 viviendas de prueba (°C), evaluación única.}
 \small
 \input{generado/tabla_modelos_comun_prueba.tex}
+\end{table}
+
+\section{Comparación suplementaria con Gradient Boosting}\label{anx:gb}
+
+\paragraph{Planteamiento.} Por sugerencia del profesor, comparamos el MLP con otra familia no lineal, el
+\emph{gradient boosting} de árboles de regresión (\texttt{GradientBoostingRegressor} de scikit-learn). Usa las mismas
+doce entradas del grupo común, la misma muestra de ajuste (\cf{comp-gb-filas-ajuste} filas de
+\cf{comp-gb-viv-ajuste} viviendas) y el mismo objetivo incremental, y se evalúa solo en las 50 viviendas de
+validación; el script impide leer las de prueba y una prueba automática lo comprueba.
+
+\paragraph{Modelo.} Parte de la media del incremento en el ajuste y añade árboles uno a uno. Con pérdida cuadrática,
+el gradiente negativo de la pérdida respecto a la predicción es el residuo, así que cada árbol $h_m$ se ajusta a los
+residuos que deja la suma de los anteriores y se añade multiplicado por la tasa de aprendizaje:
+\begin{equation}
+F_m(x) = F_{m-1}(x) + 0{,}1\,h_m(x), \qquad \hat T(t+1\,\mathrm{h}) = T(t) + F_{100}(x).
+\end{equation}
+Usamos 100 árboles de profundidad 2 (hasta cuatro hojas cada uno) y tasa 0,1, sin submuestreo y con la semilla del
+proyecto. La configuración se fijó antes de ver resultados y no se ajustó.
+
+\paragraph{Comparabilidad.} El script comprueba que coinciden con los resultados de la Tabla~\ref{tab:comun} las
+viviendas, el número de filas de cada una (\cf{comp-gb-filas} en total) y el MAE de la persistencia en cada vivienda.
+Esos resultados no guardan la identificación de cada fila, así que no se puede comprobar fila a fila, pero el error de
+la persistencia depende de todas ellas y es, por tanto, una comprobación exigente.
+
+\paragraph{Resultado.} El MAE es \cf{comp-gb-mae}\gc (Tabla~\ref{tab:gb}). El \emph{boosting} mejora a la persistencia
+(\cf{comp-gb-persistencia-dif}\gc, IC [\cf{comp-gb-persistencia-icb}; \cf{comp-gb-persistencia-ica}], mejor en
+\cf{comp-gb-persistencia-mej} de 50 viviendas), pero queda por detrás del ridge (+\cf{comp-gb-ridge-dif}\gc, IC
+[\cf{comp-gb-ridge-icb}; \cf{comp-gb-ridge-ica}]) y del MLP (+\cf{comp-gb-mlp-dif}\gc, IC [\cf{comp-gb-mlp-icb};
+\cf{comp-gb-mlp-ica}]). Su error es parecido en ajuste y en parada (\cf{comp-gb-inc-ajuste} y
+\cf{comp-gb-inc-parada}\gc), lo que apunta a falta de capacidad más que a sobreajuste: con árboles tan poco profundos,
+una corrección que varía de forma continua con las diferencias entre $T(t)$ y sus retardos se aproxima a escalones.
+Comprobarlo exigiría probar otras profundidades, tasas o números de árboles, y no lo hicimos para no convertir esta
+comparación en una búsqueda de hiperparámetros sobre la validación.
+
+\begin{table}[htbp]
+\centering
+\caption{Gradient Boosting en validación, grupo común (50 viviendas, °C). MAE medio por vivienda con IC del 95\,\%;
+diferencia emparejada GB $-$ modelo con IC del 95\,\% ($^{*}$: no contiene el cero) y viviendas en que el boosting se
+equivoca menos. Persistencia, ridge y MLP (semilla oficial) son los resultados archivados de la Tabla~\ref{tab:comun}.}
+\label{tab:gb}
+\small
+\input{generado/tabla_gradient_boosting.tex}
 \end{table}

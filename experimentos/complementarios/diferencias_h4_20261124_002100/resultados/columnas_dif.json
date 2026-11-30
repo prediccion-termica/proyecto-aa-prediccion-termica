@@ -1,0 +1,24 @@
+{
+ "variante": "tres diferencias térmicas, h = 4 (60 min)",
+ "entradas_en_orden": [
+  {
+   "pos": 0,
+   "columna": "dif_lag1_c",
+   "definicion": "tmean_t0_c − tmean_lag1_c"
+  },
+  {
+   "pos": 1,
+   "columna": "dif_lag2_c",
+   "definicion": "tmean_t0_c − tmean_lag2_c"
+  },
+  {
+   "pos": 2,
+   "columna": "dif_lag4_c",
+   "definicion": "tmean_t0_c − tmean_lag4_c"
+  }
+ ],
+ "base_no_entrada": "tmean_t0_c",
+ "objetivo": "dtmean_h4_k = tmean_t4_c − tmean_t0_c",
+ "reconstruccion": "pronóstico = tmean_t0_c + Δ̂ ; persistencia = tmean_t0_c",
+ "uso": "X = tabla[['dif_lag1_c', 'dif_lag2_c', 'dif_lag4_c']].to_numpy(float64)"
+}

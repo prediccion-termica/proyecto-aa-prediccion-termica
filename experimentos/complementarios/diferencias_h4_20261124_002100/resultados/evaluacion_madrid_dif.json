@@ -1,0 +1,687 @@
+{
+ "etiqueta": "SEGUIMIENTO EXPLORATORIO: variante propuesta tras observar el diagnóstico de transferencia; mismas 20 viviendas; contrato PROVISIONAL de Madrid",
+ "ic": "bootstrap emparejado de viviendas (1000 réplicas, semilla 20261021): variación entre estas 20 viviendas con modelos y semillas fijos",
+ "reproduccion_4niveles": {
+  "pares": 160,
+  "esperados": 160,
+  "n_iguales": true,
+  "max_abs_dif_mae": 0.0
+ },
+ "resultados": {
+  "todas": {
+   "filas": 182426,
+   "viviendas": 20,
+   "mae_macro": {
+    "mlp_3dif_s20261021": 0.17811176856825453,
+    "mlp_3dif_s20261022": 0.1780574001410719,
+    "mlp_3dif_s20261023": 0.18441428373645283,
+    "mlp_3dif_s20261024": 0.17708752495472052,
+    "mlp_3dif_s20261025": 0.18237844241262816,
+    "mlp_3dif_s20261026": 0.1824850220871727,
+    "mlp_4niveles_s20261021": 0.24106980570820763,
+    "mlp_4niveles_s20261022": 0.3104331861385972,
+    "mlp_4niveles_s20261023": 0.2933059084519321,
+    "mlp_4niveles_s20261024": 0.20349835774283415,
+    "mlp_4niveles_s20261025": 0.22618120598893826,
+    "mlp_4niveles_s20261026": 0.26509004386149637,
+    "persistencia": 0.21220634235056565,
+    "ridge_3dif": 0.18052059716783858,
+    "ridge_4niveles": 0.21417071428231832,
+    "mlp_4niveles_media6": 0.25659641798200095,
+    "mlp_3dif_media6": 0.18042240698338338
+   },
+   "sesgo_macro": {
+    "mlp_3dif_s20261021": 0.009701724607343719,
+    "mlp_3dif_s20261022": -0.0038736632723987757,
+    "mlp_3dif_s20261023": 0.021714970065412217,
+    "mlp_3dif_s20261024": 0.005682849518607214,
+    "mlp_3dif_s20261025": 0.01641513990464665,
+    "mlp_3dif_s20261026": 0.012408214747246469,
+    "mlp_4niveles_s20261021": -0.1282327500787418,
+    "mlp_4niveles_s20261022": -0.20901069167265035,
+    "mlp_4niveles_s20261023": -0.1657698351606367,
+    "mlp_4niveles_s20261024": -0.06770073194621098,
+    "mlp_4niveles_s20261025": -0.08740692732284394,
+    "mlp_4niveles_s20261026": -0.1211642940512077,
+    "persistencia": -0.0002478668001260242,
+    "ridge_3dif": 0.001967414303915373,
+    "ridge_4niveles": -0.09422530050326093,
+    "mlp_4niveles_media6": -0.12988087170538193,
+    "mlp_3dif_media6": 0.010341539261809585
+   },
+   "contrastes_conjuntos": {
+    "mlp_3dif_media6 − mlp_4niveles_media6": {
+     "dif_media": -0.07617401099861756,
+     "ic95": [
+      -0.08998027092739201,
+      -0.06318412629022556
+     ],
+     "viviendas": 20,
+     "mejora": 20,
+     "empeora": 0
+    },
+    "ridge_3dif − ridge_4niveles": {
+     "dif_media": -0.033650117114479725,
+     "ic95": [
+      -0.03921410959667536,
+      -0.028238669657019155
+     ],
+     "viviendas": 20,
+     "mejora": 20,
+     "empeora": 0
+    },
+    "mlp_3dif_media6 − ridge_3dif": {
+     "dif_media": -9.819018445518315e-05,
+     "ic95": [
+      -0.0023589792838068406,
+      0.0022655849673415365
+     ],
+     "viviendas": 20,
+     "mejora": 10,
+     "empeora": 10
+    },
+    "mlp_3dif_media6 − persistencia": {
+     "dif_media": -0.031783935367182235,
+     "ic95": [
+      -0.04198700164277772,
+      -0.021799996752022984
+     ],
+     "viviendas": 20,
+     "mejora": 18,
+     "empeora": 2
+    },
+    "ridge_3dif − persistencia": {
+     "dif_media": -0.03168574518272706,
+     "ic95": [
+      -0.039845692652598665,
+      -0.023246315955009117
+     ],
+     "viviendas": 20,
+     "mejora": 19,
+     "empeora": 1
+    },
+    "mlp_4niveles_media6 − persistencia": {
+     "dif_media": 0.04439007563143532,
+     "ic95": [
+      0.030509474300505313,
+      0.05940583346423547
+     ],
+     "viviendas": 20,
+     "mejora": 1,
+     "empeora": 19
+    },
+    "mlp_4niveles_media6 − ridge_4niveles": {
+     "dif_media": 0.04242570369968266,
+     "ic95": [
+      0.03280404398862131,
+      0.05300863819830341
+     ],
+     "viviendas": 20,
+     "mejora": 0,
+     "empeora": 20
+    },
+    "ridge_4niveles − persistencia": {
+     "dif_media": 0.0019643719317526697,
+     "ic95": [
+      -0.009265192439622462,
+      0.012825987758853886
+     ],
+     "viviendas": 20,
+     "mejora": 12,
+     "empeora": 8
+    }
+   },
+   "por_semilla": {
+    "20261021": {
+     "mae_macro_3dif": 0.17811176856825447,
+     "mae_macro_4niveles": 0.24106980570820774,
+     "sesgo_macro_3dif": 0.009701724607343722,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.06295803713995324,
+      "ic95": [
+       -0.07442395830524724,
+       -0.051415436377218016
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": -0.0024088285995840972,
+      "ic95": [
+       -0.00423509745758368,
+       -0.00045083409371104625
+      ],
+      "viviendas": 20,
+      "mejora": 16,
+      "empeora": 4
+     },
+     "3dif − persistencia": {
+      "dif_media": -0.034094573782311156,
+      "ic95": [
+       -0.043510061711402155,
+       -0.024972551778731616
+      ],
+      "viviendas": 20,
+      "mejora": 19,
+      "empeora": 1
+     }
+    },
+    "20261022": {
+     "mae_macro_3dif": 0.1780574001410719,
+     "mae_macro_4niveles": 0.3104331861385973,
+     "sesgo_macro_3dif": -0.0038736632723987757,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.13237578599752536,
+      "ic95": [
+       -0.15269121651858633,
+       -0.11312032705849792
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": -0.002463197026766706,
+      "ic95": [
+       -0.005201954815878061,
+       0.0005167773303699704
+      ],
+      "viviendas": 20,
+      "mejora": 15,
+      "empeora": 5
+     },
+     "3dif − persistencia": {
+      "dif_media": -0.03414894220949376,
+      "ic95": [
+       -0.044521604662804345,
+       -0.023889906649696174
+      ],
+      "viviendas": 20,
+      "mejora": 18,
+      "empeora": 2
+     }
+    },
+    "20261023": {
+     "mae_macro_3dif": 0.18441428373645283,
+     "mae_macro_4niveles": 0.29330590845193205,
+     "sesgo_macro_3dif": 0.021714970065412217,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.1088916247154792,
+      "ic95": [
+       -0.1264434092965857,
+       -0.09219046981024662
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.0038936865686142338,
+      "ic95": [
+       0.001856346855847818,
+       0.006112657778532978
+      ],
+      "viviendas": 20,
+      "mejora": 6,
+      "empeora": 14
+     },
+     "3dif − persistencia": {
+      "dif_media": -0.027792058614112825,
+      "ic95": [
+       -0.037487538218226715,
+       -0.018163629818383605
+      ],
+      "viviendas": 20,
+      "mejora": 17,
+      "empeora": 3
+     }
+    },
+    "20261024": {
+     "mae_macro_3dif": 0.1770875249547205,
+     "mae_macro_4niveles": 0.20349835774283415,
+     "sesgo_macro_3dif": 0.005682849518607215,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.026410832788113698,
+      "ic95": [
+       -0.03263139235962939,
+       -0.02062059012096298
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": -0.00343307221311812,
+      "ic95": [
+       -0.0064542039810955255,
+       -0.0003224408443222195
+      ],
+      "viviendas": 20,
+      "mejora": 16,
+      "empeora": 4
+     },
+     "3dif − persistencia": {
+      "dif_media": -0.03511881739584518,
+      "ic95": [
+       -0.045979644143556056,
+       -0.023977129776484345
+      ],
+      "viviendas": 20,
+      "mejora": 18,
+      "empeora": 2
+     }
+    },
+    "20261025": {
+     "mae_macro_3dif": 0.18237844241262816,
+     "mae_macro_4niveles": 0.22618120598893832,
+     "sesgo_macro_3dif": 0.01641513990464665,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.04380276357631023,
+      "ic95": [
+       -0.05085993165564729,
+       -0.03679241281687049
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.0018578452447895355,
+      "ic95": [
+       -0.00036720767849773807,
+       0.0041867958929483065
+      ],
+      "viviendas": 20,
+      "mejora": 10,
+      "empeora": 10
+     },
+     "3dif − persistencia": {
+      "dif_media": -0.02982789993793753,
+      "ic95": [
+       -0.03993732183753353,
+       -0.019535524860697547
+      ],
+      "viviendas": 20,
+      "mejora": 18,
+      "empeora": 2
+     }
+    },
+    "20261026": {
+     "mae_macro_3dif": 0.18248502208717265,
+     "mae_macro_4niveles": 0.26509004386149637,
+     "sesgo_macro_3dif": 0.012408214747246469,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.08260502177432372,
+      "ic95": [
+       -0.1057210143469446,
+       -0.06224112892187399
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.0019644249193340444,
+      "ic95": [
+       -0.0003308203456037377,
+       0.004540100196130299
+      ],
+      "viviendas": 20,
+      "mejora": 10,
+      "empeora": 10
+     },
+     "3dif − persistencia": {
+      "dif_media": -0.029721320263393015,
+      "ic95": [
+       -0.03994948373852135,
+       -0.01941149775277286
+      ],
+      "viviendas": 20,
+      "mejora": 18,
+      "empeora": 2
+     }
+    }
+   }
+  },
+  "|Δobs|<0,1": {
+   "filas": 65328,
+   "viviendas": 20,
+   "mae_macro": {
+    "mlp_3dif_s20261021": 0.07240015483380084,
+    "mlp_3dif_s20261022": 0.07278942948005725,
+    "mlp_3dif_s20261023": 0.07904815819395553,
+    "mlp_3dif_s20261024": 0.07401249351616551,
+    "mlp_3dif_s20261025": 0.07365872180078856,
+    "mlp_3dif_s20261026": 0.0744971837109594,
+    "mlp_4niveles_s20261021": 0.16122480768660014,
+    "mlp_4niveles_s20261022": 0.24127129298313296,
+    "mlp_4niveles_s20261023": 0.21621701786726497,
+    "mlp_4niveles_s20261024": 0.11464484211441564,
+    "mlp_4niveles_s20261025": 0.141689369265308,
+    "mlp_4niveles_s20261026": 0.1909928350042575,
+    "persistencia": 0.038507903275140185,
+    "ridge_3dif": 0.057013943585003,
+    "ridge_4niveles": 0.12381647968358407,
+    "mlp_4niveles_media6": 0.17767336082016322,
+    "mlp_3dif_media6": 0.07440102358928784
+   },
+   "sesgo_macro": {
+    "mlp_3dif_s20261021": 0.024137652523823532,
+    "mlp_3dif_s20261022": 0.015979186337936633,
+    "mlp_3dif_s20261023": 0.04183895088016308,
+    "mlp_3dif_s20261024": 0.018239073702165258,
+    "mlp_3dif_s20261025": 0.03331142513566978,
+    "mlp_3dif_s20261026": 0.027464873279888714,
+    "mlp_4niveles_s20261021": -0.11740591491854642,
+    "mlp_4niveles_s20261022": -0.21826081944374107,
+    "mlp_4niveles_s20261023": -0.1662788529102579,
+    "mlp_4niveles_s20261024": -0.05752054175087777,
+    "mlp_4niveles_s20261025": -0.07578957489480678,
+    "mlp_4niveles_s20261026": -0.11936613427891415,
+    "persistencia": 0.008449394222485614,
+    "ridge_3dif": 0.010233643106558273,
+    "ridge_4niveles": -0.09284865705691939,
+    "mlp_4niveles_media6": -0.12577030636619063,
+    "mlp_3dif_media6": 0.02682852697660783
+   },
+   "contrastes_conjuntos": {
+    "mlp_3dif_media6 − mlp_4niveles_media6": {
+     "dif_media": -0.10327233723087537,
+     "ic95": [
+      -0.12430756084125359,
+      -0.08468495770244301
+     ],
+     "viviendas": 20,
+     "mejora": 20,
+     "empeora": 0
+    },
+    "ridge_3dif − ridge_4niveles": {
+     "dif_media": -0.06680253609858108,
+     "ic95": [
+      -0.07507921026826296,
+      -0.05923497124180581
+     ],
+     "viviendas": 20,
+     "mejora": 20,
+     "empeora": 0
+    },
+    "mlp_3dif_media6 − ridge_3dif": {
+     "dif_media": 0.01738708000428484,
+     "ic95": [
+      0.015057478157082247,
+      0.020017716082576277
+     ],
+     "viviendas": 20,
+     "mejora": 0,
+     "empeora": 20
+    },
+    "mlp_3dif_media6 − persistencia": {
+     "dif_media": 0.03589312031414767,
+     "ic95": [
+      0.028694855401675025,
+      0.04389796453060472
+     ],
+     "viviendas": 20,
+     "mejora": 0,
+     "empeora": 20
+    },
+    "ridge_3dif − persistencia": {
+     "dif_media": 0.018506040309862824,
+     "ic95": [
+      0.01349906368870806,
+      0.02393196151816445
+     ],
+     "viviendas": 20,
+     "mejora": 0,
+     "empeora": 20
+    },
+    "mlp_4niveles_media6 − persistencia": {
+     "dif_media": 0.13916545754502302,
+     "ic95": [
+      0.1179109560431624,
+      0.16183743831362765
+     ],
+     "viviendas": 20,
+     "mejora": 0,
+     "empeora": 20
+    },
+    "mlp_4niveles_media6 − ridge_4niveles": {
+     "dif_media": 0.053856881136579125,
+     "ic95": [
+      0.04098977725599365,
+      0.06825751926694164
+     ],
+     "viviendas": 20,
+     "mejora": 0,
+     "empeora": 20
+    },
+    "ridge_4niveles − persistencia": {
+     "dif_media": 0.08530857640844389,
+     "ic95": [
+      0.07523483574493839,
+      0.0951043551888581
+     ],
+     "viviendas": 20,
+     "mejora": 0,
+     "empeora": 20
+    }
+   },
+   "por_semilla": {
+    "20261021": {
+     "mae_macro_3dif": 0.07240015483380086,
+     "mae_macro_4niveles": 0.1612248076866001,
+     "sesgo_macro_3dif": 0.024137652523823532,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.08882465285279925,
+      "ic95": [
+       -0.10549360491490765,
+       -0.07400456401532067
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.01538621124879784,
+      "ic95": [
+       0.012926746548735475,
+       0.01798795483454651
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     },
+     "3dif − persistencia": {
+      "dif_media": 0.03389225155866067,
+      "ic95": [
+       0.026546829601781702,
+       0.04192439486185017
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     }
+    },
+    "20261022": {
+     "mae_macro_3dif": 0.07278942948005725,
+     "mae_macro_4niveles": 0.24127129298313296,
+     "sesgo_macro_3dif": 0.015979186337936633,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.16848186350307576,
+      "ic95": [
+       -0.19926123082607597,
+       -0.1405065972008186
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.01577548589505423,
+      "ic95": [
+       0.01249288124729458,
+       0.01924165706361842
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     },
+     "3dif − persistencia": {
+      "dif_media": 0.03428152620491706,
+      "ic95": [
+       0.026090647101188982,
+       0.04322971713309119
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     }
+    },
+    "20261023": {
+     "mae_macro_3dif": 0.07904815819395553,
+     "mae_macro_4niveles": 0.21621701786726497,
+     "sesgo_macro_3dif": 0.041838950880163074,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.13716885967330944,
+      "ic95": [
+       -0.16345582639337447,
+       -0.11303467319063824
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.02203421460895252,
+      "ic95": [
+       0.020226960933999102,
+       0.024280736083319238
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     },
+     "3dif − persistencia": {
+      "dif_media": 0.040540254918815355,
+      "ic95": [
+       0.03372679357171404,
+       0.04833103588991562
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     }
+    },
+    "20261024": {
+     "mae_macro_3dif": 0.07401249351616551,
+     "mae_macro_4niveles": 0.11464484211441564,
+     "sesgo_macro_3dif": 0.018239073702165258,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.04063234859825013,
+      "ic95": [
+       -0.050226102498838,
+       -0.03238899472600676
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.016998549931162503,
+      "ic95": [
+       0.013947687791720028,
+       0.02022796088027899
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     },
+     "3dif − persistencia": {
+      "dif_media": 0.03550459024102533,
+      "ic95": [
+       0.027538390854552574,
+       0.04427464310734279
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     }
+    },
+    "20261025": {
+     "mae_macro_3dif": 0.07365872180078857,
+     "mae_macro_4niveles": 0.141689369265308,
+     "sesgo_macro_3dif": 0.03331142513566978,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.0680306474645194,
+      "ic95": [
+       -0.07877355485873198,
+       -0.05812579086966253
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.016644778215785565,
+      "ic95": [
+       0.015085213933763103,
+       0.01845495715790242
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     },
+     "3dif − persistencia": {
+      "dif_media": 0.03515081852564839,
+      "ic95": [
+       0.028611982485153422,
+       0.04233801013671068
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     }
+    },
+    "20261026": {
+     "mae_macro_3dif": 0.0744971837109594,
+     "mae_macro_4niveles": 0.1909928350042575,
+     "sesgo_macro_3dif": 0.027464873279888714,
+     "3dif − 4niveles (misma semilla)": {
+      "dif_media": -0.11649565129329813,
+      "ic95": [
+       -0.14868090749913343,
+       -0.08869376374644901
+      ],
+      "viviendas": 20,
+      "mejora": 20,
+      "empeora": 0
+     },
+     "3dif − ridge_3dif": {
+      "dif_media": 0.017483240125956385,
+      "ic95": [
+       0.015458470386677288,
+       0.019697717976546444
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     },
+     "3dif − persistencia": {
+      "dif_media": 0.03598928043581921,
+      "ic95": [
+       0.02897526772644846,
+       0.04350189029835277
+      ],
+      "viviendas": 20,
+      "mejora": 0,
+      "empeora": 20
+     }
+    }
+   }
+  }
+ },
+ "tramo_retrospectivo": "|Δ observado| < 0,1 °C: solo agrupa errores después de predecir",
+ "congelado_sha256": "f612ab5bb6f2ef40159f4cf931d03c7d85fb8f548dc0b24da83196b25c1acf4e",
+ "segundos": 1.8
+}

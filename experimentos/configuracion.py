@@ -60,7 +60,8 @@ POBLACIONES = {
 
 # Modelos de cada grupo: (nombre, tipo, base, variables). La predicción es  ŷ = base + corrección aprendida;
 # en las referencias no hay corrección (ŷ = base).
-#   · base = persistencia → el modelo aprende el cambio de temperatura en la hora (modelo «directo»).
+#   · base = persistencia → el modelo aprende el cambio de temperatura en la hora (MLP «incremental» o corrector
+#     de persistencia; las claves `mlp_directo_*` son históricas y se conservan en CSV, macros y tests).
 #   · base = física       → el modelo aprende el error de la física (modelo «híbrido»).
 MODELOS = {
     "comun": [

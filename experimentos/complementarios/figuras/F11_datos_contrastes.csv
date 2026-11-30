@@ -1,0 +1,9 @@
+contraste,etiqueta,dif,ic_inf,ic_sup,mejora,empeora,viviendas
+mlp_3dif_media6 − mlp_4niveles_media6,MLP: 3 dif. − 4 niveles,-0.076174011,-0.08998027093,-0.06318412629,20,0,20
+ridge_3dif − ridge_4niveles,Ridge: 3 dif. − 4 niveles,-0.03365011711,-0.0392141096,-0.02823866966,20,0,20
+mlp_3dif_media6 − ridge_3dif,MLP 3 dif. − Ridge 3 dif.,-9.819018446e-05,-0.002358979284,0.002265584967,10,10,20
+mlp_3dif_media6 − persistencia,MLP 3 dif. − persistencia,-0.03178393537,-0.04198700164,-0.02179999675,18,2,20
+ridge_3dif − persistencia,Ridge 3 dif. − persistencia,-0.03168574518,-0.03984569265,-0.02324631596,19,1,20
+mlp_4niveles_media6 − ridge_4niveles,MLP 4 niv. − Ridge 4 niv.,0.0424257037,0.03280404399,0.0530086382,0,20,20
+mlp_4niveles_media6 − persistencia,MLP 4 niv. − persistencia,0.04439007563,0.0305094743,0.05940583346,1,19,20
+ridge_4niveles − persistencia,Ridge 4 niv. − persistencia,0.001964371932,-0.00926519244,0.01282598776,12,8,20

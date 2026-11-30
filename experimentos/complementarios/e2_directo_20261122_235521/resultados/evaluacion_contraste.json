@@ -1,0 +1,485 @@
+{
+ "atol": 1e-12,
+ "cotejo": {
+  "persistencia": {
+   "n_iguales": true,
+   "max_dif_mae": 0.0,
+   "mae_macro": 0.3019030467018168
+  },
+  "ridge": {
+   "n_iguales": true,
+   "max_dif_mae": 0.0,
+   "mae_macro": 0.2570797191503267
+  },
+  "incremental_vs_e2_epocas": {
+   "max_dif_mae": 0.0,
+   "n_iguales": true
+  }
+ },
+ "filas_validacion": 2238527,
+ "viviendas_validacion": 50,
+ "por_semilla": [
+  {
+   "semilla": 20261021,
+   "directo": {
+    "mejor_epoca": 31,
+    "epocas_ejecutadas": 37,
+    "motivo_parada": "paciencia (detenida en la época 37)",
+    "sigue_mejorando_en_techo": false,
+    "mae_parada": 0.2936240574894447,
+    "mae_macro_val": 0.2874865928075593,
+    "ic95_val": [
+     0.26831871196203977,
+     0.3079315244917793
+    ],
+    "menos_ridge": {
+     "dif_media": 0.030406873657232648,
+     "ic95": [
+      0.02503952402008981,
+      0.03568999603620678
+     ],
+     "viviendas_directo_mejor": 2,
+     "viviendas_directo_peor": 48,
+     "viviendas_igual": 0
+    },
+    "menos_persistencia": {
+     "dif_media": -0.01441645389425745,
+     "ic95": [
+      -0.03161912968221805,
+      0.001886690357845718
+     ],
+     "viviendas_directo_mejor": 26,
+     "viviendas_directo_peor": 24,
+     "viviendas_igual": 0
+    }
+   },
+   "incremental": {
+    "mejor_epoca": 20,
+    "epocas_ejecutadas": 26,
+    "motivo_parada": "paciencia (detenida en la época 26)",
+    "mae_parada": 0.2504559197648356,
+    "mae_macro_val": 0.24816259400235538,
+    "ic95_val": [
+     0.22737352010052614,
+     0.2703637697172521
+    ],
+    "menos_ridge": {
+     "dif_media": -0.008917125147971296,
+     "ic95": [
+      -0.014291049286946276,
+      -0.003901643799130783
+     ],
+     "viviendas_directo_mejor": 35,
+     "viviendas_directo_peor": 15,
+     "viviendas_igual": 0
+    }
+   },
+   "directo_menos_incremental": {
+    "dif_media": 0.039323998805203944,
+    "ic95": [
+     0.03637813138648251,
+     0.0422839348759156
+    ],
+    "viviendas_directo_mejor": 0,
+    "viviendas_directo_peor": 50,
+    "viviendas_igual": 0
+   },
+   "dif_mae_parada": 0.04316813772460909
+  },
+  {
+   "semilla": 20261022,
+   "directo": {
+    "mejor_epoca": 38,
+    "epocas_ejecutadas": 44,
+    "motivo_parada": "paciencia (detenida en la época 44)",
+    "sigue_mejorando_en_techo": false,
+    "mae_parada": 0.28016706952831366,
+    "mae_macro_val": 0.2741101021704977,
+    "ic95_val": [
+     0.2556669876406031,
+     0.2945471684700353
+    ],
+    "menos_ridge": {
+     "dif_media": 0.017030383020171055,
+     "ic95": [
+      0.009235058490920692,
+      0.02462273990774133
+     ],
+     "viviendas_directo_mejor": 16,
+     "viviendas_directo_peor": 34,
+     "viviendas_igual": 0
+    },
+    "menos_persistencia": {
+     "dif_media": -0.027792944531319044,
+     "ic95": [
+      -0.04773489500966329,
+      -0.008821081016594347
+     ],
+     "viviendas_directo_mejor": 31,
+     "viviendas_directo_peor": 19,
+     "viviendas_igual": 0
+    }
+   },
+   "incremental": {
+    "mejor_epoca": 94,
+    "epocas_ejecutadas": 100,
+    "motivo_parada": "paciencia (detenida en la época 100)",
+    "mae_parada": 0.24402033712405585,
+    "mae_macro_val": 0.24442415662689157,
+    "ic95_val": [
+     0.22444557364094064,
+     0.26610970063802186
+    ],
+    "menos_ridge": {
+     "dif_media": -0.012655562523435103,
+     "ic95": [
+      -0.01882993822666961,
+      -0.006811734647719427
+     ],
+     "viviendas_directo_mejor": 38,
+     "viviendas_directo_peor": 12,
+     "viviendas_igual": 0
+    }
+   },
+   "directo_menos_incremental": {
+    "dif_media": 0.029685945543606155,
+    "ic95": [
+     0.02576489645394004,
+     0.03396572362563927
+    ],
+    "viviendas_directo_mejor": 0,
+    "viviendas_directo_peor": 50,
+    "viviendas_igual": 0
+   },
+   "dif_mae_parada": 0.03614673240425781
+  },
+  {
+   "semilla": 20261023,
+   "directo": {
+    "mejor_epoca": 51,
+    "epocas_ejecutadas": 57,
+    "motivo_parada": "paciencia (detenida en la época 57)",
+    "sigue_mejorando_en_techo": false,
+    "mae_parada": 0.25710402948277544,
+    "mae_macro_val": 0.25584004989651815,
+    "ic95_val": [
+     0.23629093690062383,
+     0.2771960931248484
+    ],
+    "menos_ridge": {
+     "dif_media": -0.0012396692538085541,
+     "ic95": [
+      -0.007021706201982865,
+      0.00447484276639561
+     ],
+     "viviendas_directo_mejor": 25,
+     "viviendas_directo_peor": 25,
+     "viviendas_igual": 0
+    },
+    "menos_persistencia": {
+     "dif_media": -0.046062996805298656,
+     "ic95": [
+      -0.06391724300024273,
+      -0.02938645195748426
+     ],
+     "viviendas_directo_mejor": 42,
+     "viviendas_directo_peor": 8,
+     "viviendas_igual": 0
+    }
+   },
+   "incremental": {
+    "mejor_epoca": 15,
+    "epocas_ejecutadas": 21,
+    "motivo_parada": "paciencia (detenida en la época 21)",
+    "mae_parada": 0.24870420173145255,
+    "mae_macro_val": 0.2475377843825516,
+    "ic95_val": [
+     0.22688711338600057,
+     0.269519740551703
+    ],
+    "menos_ridge": {
+     "dif_media": -0.009541934767775064,
+     "ic95": [
+      -0.014760167256241949,
+      -0.004559554022687724
+     ],
+     "viviendas_directo_mejor": 35,
+     "viviendas_directo_peor": 15,
+     "viviendas_igual": 0
+    }
+   },
+   "directo_menos_incremental": {
+    "dif_media": 0.00830226551396651,
+    "ic95": [
+     0.006057780731745373,
+     0.010391574226085165
+    ],
+    "viviendas_directo_mejor": 5,
+    "viviendas_directo_peor": 45,
+    "viviendas_igual": 0
+   },
+   "dif_mae_parada": 0.008399827751322891
+  },
+  {
+   "semilla": 20261024,
+   "directo": {
+    "mejor_epoca": 45,
+    "epocas_ejecutadas": 51,
+    "motivo_parada": "paciencia (detenida en la época 51)",
+    "sigue_mejorando_en_techo": false,
+    "mae_parada": 0.2606849912014287,
+    "mae_macro_val": 0.26127902989746543,
+    "ic95_val": [
+     0.24089686189827508,
+     0.28329633201625015
+    ],
+    "menos_ridge": {
+     "dif_media": 0.004199310747138768,
+     "ic95": [
+      -0.0005622864898126378,
+      0.008550716669859581
+     ],
+     "viviendas_directo_mejor": 19,
+     "viviendas_directo_peor": 31,
+     "viviendas_igual": 0
+    },
+    "menos_persistencia": {
+     "dif_media": -0.040624016804351334,
+     "ic95": [
+      -0.0563127337122168,
+      -0.025676107763585004
+     ],
+     "viviendas_directo_mejor": 41,
+     "viviendas_directo_peor": 9,
+     "viviendas_igual": 0
+    }
+   },
+   "incremental": {
+    "mejor_epoca": 58,
+    "epocas_ejecutadas": 64,
+    "motivo_parada": "paciencia (detenida en la época 64)",
+    "mae_parada": 0.2446663946793506,
+    "mae_macro_val": 0.24342630107416072,
+    "ic95_val": [
+     0.2235126531648442,
+     0.2643846148867061
+    ],
+    "menos_ridge": {
+     "dif_media": -0.013653418076165933,
+     "ic95": [
+      -0.0202182607380213,
+      -0.00757832832478381
+     ],
+     "viviendas_directo_mejor": 39,
+     "viviendas_directo_peor": 11,
+     "viviendas_igual": 0
+    }
+   },
+   "directo_menos_incremental": {
+    "dif_media": 0.0178527288233047,
+    "ic95": [
+     0.01481754886464143,
+     0.02114924435519492
+    ],
+    "viviendas_directo_mejor": 2,
+    "viviendas_directo_peor": 48,
+    "viviendas_igual": 0
+   },
+   "dif_mae_parada": 0.01601859652207807
+  },
+  {
+   "semilla": 20261025,
+   "directo": {
+    "mejor_epoca": 8,
+    "epocas_ejecutadas": 14,
+    "motivo_parada": "paciencia (detenida en la época 14)",
+    "sigue_mejorando_en_techo": false,
+    "mae_parada": 0.29191258375324947,
+    "mae_macro_val": 0.29089344529933403,
+    "ic95_val": [
+     0.27005298321893634,
+     0.31320859688975955
+    ],
+    "menos_ridge": {
+     "dif_media": 0.03381372614900737,
+     "ic95": [
+      0.029206456729280277,
+      0.038547743068355955
+     ],
+     "viviendas_directo_mejor": 1,
+     "viviendas_directo_peor": 49,
+     "viviendas_igual": 0
+    },
+    "menos_persistencia": {
+     "dif_media": -0.011009601402482734,
+     "ic95": [
+      -0.025679440978488236,
+      0.0030562413926256997
+     ],
+     "viviendas_directo_mejor": 30,
+     "viviendas_directo_peor": 20,
+     "viviendas_igual": 0
+    }
+   },
+   "incremental": {
+    "mejor_epoca": 29,
+    "epocas_ejecutadas": 35,
+    "motivo_parada": "paciencia (detenida en la época 35)",
+    "mae_parada": 0.2515738049342366,
+    "mae_macro_val": 0.25092312058204075,
+    "ic95_val": [
+     0.22995852225286287,
+     0.27300792365820237
+    ],
+    "menos_ridge": {
+     "dif_media": -0.006156598568286006,
+     "ic95": [
+      -0.011308536175578756,
+      -0.0011116307804649732
+     ],
+     "viviendas_directo_mejor": 33,
+     "viviendas_directo_peor": 17,
+     "viviendas_igual": 0
+    }
+   },
+   "directo_menos_incremental": {
+    "dif_media": 0.039970324717293365,
+    "ic95": [
+     0.036690974290958425,
+     0.043630898506377844
+    ],
+    "viviendas_directo_mejor": 0,
+    "viviendas_directo_peor": 50,
+    "viviendas_igual": 0
+   },
+   "dif_mae_parada": 0.04033877881901288
+  },
+  {
+   "semilla": 20261026,
+   "directo": {
+    "mejor_epoca": 60,
+    "epocas_ejecutadas": 66,
+    "motivo_parada": "paciencia (detenida en la época 66)",
+    "sigue_mejorando_en_techo": false,
+    "mae_parada": 0.25336047858994115,
+    "mae_macro_val": 0.2533593167775351,
+    "ic95_val": [
+     0.23393112869904567,
+     0.2742453678306572
+    ],
+    "menos_ridge": {
+     "dif_media": -0.0037204023727916446,
+     "ic95": [
+      -0.009679038030327528,
+      0.0016808843558198143
+     ],
+     "viviendas_directo_mejor": 30,
+     "viviendas_directo_peor": 20,
+     "viviendas_igual": 0
+    },
+    "menos_persistencia": {
+     "dif_media": -0.04854372992428174,
+     "ic95": [
+      -0.06577700494014224,
+      -0.031967826773123494
+     ],
+     "viviendas_directo_mejor": 42,
+     "viviendas_directo_peor": 8,
+     "viviendas_igual": 0
+    }
+   },
+   "incremental": {
+    "mejor_epoca": 55,
+    "epocas_ejecutadas": 61,
+    "motivo_parada": "paciencia (detenida en la época 61)",
+    "mae_parada": 0.24420299389537903,
+    "mae_macro_val": 0.24409438984335532,
+    "ic95_val": [
+     0.22375240472491845,
+     0.26595516400291896
+    ],
+    "menos_ridge": {
+     "dif_media": -0.012985329306971329,
+     "ic95": [
+      -0.019253720885458205,
+      -0.0072686574659422964
+     ],
+     "viviendas_directo_mejor": 37,
+     "viviendas_directo_peor": 13,
+     "viviendas_igual": 0
+    }
+   },
+   "directo_menos_incremental": {
+    "dif_media": 0.009264926934179683,
+    "ic95": [
+     0.007714292549773453,
+     0.010956458931381334
+    ],
+    "viviendas_directo_mejor": 3,
+    "viviendas_directo_peor": 47,
+    "viviendas_igual": 0
+   },
+   "dif_mae_parada": 0.009157484694562124
+  }
+ ],
+ "seis_semillas": {
+  "criterio": "por vivienda, media de las 6 diferencias directo − incremental; bootstrap emparejado de las 50 viviendas",
+  "directo_menos_incremental": {
+   "dif_media": 0.024066698389592397,
+   "ic95": [
+    0.022416675026566194,
+    0.025748584600812776
+   ],
+   "viviendas_directo_mejor": 0,
+   "viviendas_directo_peor": 50,
+   "viviendas_igual": 0
+  },
+  "dif_por_semilla": {
+   "min": 0.00830226551396651,
+   "max": 0.039970324717293365,
+   "semillas_directo_mejor": 0,
+   "semillas_con_ic_que_excluye_0": 6
+  },
+  "mae_macro_val_directo_media_semillas": 0.27049475614148494,
+  "mae_macro_val_incremental_media_semillas": 0.24642805775189253,
+  "directo_menos_ridge": {
+   "dif_media": 0.013415036991158273,
+   "ic95": [
+    0.008225713563716817,
+    0.018396208250114177
+   ],
+   "viviendas_directo_mejor": 9,
+   "viviendas_directo_peor": 41,
+   "viviendas_igual": 0
+  },
+  "incremental_menos_ridge": {
+   "dif_media": -0.010651661398434122,
+   "ic95": [
+    -0.016366760549421933,
+    -0.005307726651509924
+   ],
+   "viviendas_directo_mejor": 38,
+   "viviendas_directo_peor": 12,
+   "viviendas_igual": 0
+  },
+  "directo_menos_persistencia": {
+   "dif_media": -0.03140829056033183,
+   "ic95": [
+    -0.04840540887365331,
+    -0.015024920999738553
+   ],
+   "viviendas_directo_mejor": 36,
+   "viviendas_directo_peor": 14,
+   "viviendas_igual": 0
+  },
+  "semillas_directo_en_techo_mejorando": [],
+  "referencias": {
+   "persistencia_mae_macro": 0.3019030467018168,
+   "ridge_mae_macro": 0.2570797191503267
+  }
+ },
+ "segundos": {
+  "prediccion": 14.2,
+  "total": 14.4
+ }
+}

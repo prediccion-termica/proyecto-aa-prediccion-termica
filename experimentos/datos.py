@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import json
 import math
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -98,7 +97,3 @@ def matrices(d: pd.DataFrame, base: str, variables: list[str]) -> tuple[np.ndarr
     """(X, r, base): entradas, objetivo de la corrección r = y − base, y la base (°C)."""
     b = d[base].to_numpy(float)
     return d[variables].to_numpy(float), d[C.OBJETIVO].to_numpy(float) - b, b
-
-
-def ruta_muestra(grupo: str) -> Path:
-    return C.RESULTADOS / f"muestra_{grupo}.parquet"

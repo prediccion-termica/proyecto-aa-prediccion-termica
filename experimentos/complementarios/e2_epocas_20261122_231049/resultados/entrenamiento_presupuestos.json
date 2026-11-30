@@ -1,0 +1,4272 @@
+{
+ "creado": "2026-11-22 23:11:45",
+ "fijo": {
+  "variables": 12,
+  "capas": [
+   32,
+   16
+  ],
+  "activacion": "relu",
+  "alfa_l2": 0.0001,
+  "lote": 256,
+  "tasa": 0.001,
+  "paciencia": 6,
+  "mejora_minima": 0.0001,
+  "horizonte": 4,
+  "semilla": 20261021,
+  "epocas_max_original": 60
+ },
+ "atol": 1e-12,
+ "versiones": {
+  "python": "3.13.7",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scikit-learn": "1.9.1"
+ },
+ "semillas": {
+  "20261021": {
+   "60": {
+    "epocas_ejecutadas": 26,
+    "mejor_epoca": 20,
+    "mae_parada_historial": 0.2504559197648356,
+    "mae_parada_modelo": 0.2504559197648356,
+    "mae_ajuste_modelo": 0.24491263101356542,
+    "motivo_parada": "paciencia (detenida en la época 26)",
+    "segundos": 13.2,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11568688935042623,
+      "mae_ajuste": 0.2763573125114542,
+      "mae_parada": 0.28562202289066013,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10651139622045815,
+      "mae_ajuste": 0.2667797872415798,
+      "mae_parada": 0.2757187113062699,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10350275202818272,
+      "mae_ajuste": 0.2608535652126891,
+      "mae_parada": 0.26857425088363485,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10111032844443668,
+      "mae_ajuste": 0.25736508089250626,
+      "mae_parada": 0.2639445515279807,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09935148694500069,
+      "mae_ajuste": 0.2540104828677944,
+      "mae_parada": 0.26024592143313363,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.09825569234220209,
+      "mae_ajuste": 0.25208582436502863,
+      "mae_parada": 0.2581117980387808,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09752815364531957,
+      "mae_ajuste": 0.2514960981432937,
+      "mae_parada": 0.2573898955172719,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09697310025236039,
+      "mae_ajuste": 0.25042678744979435,
+      "mae_parada": 0.2561268635603348,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09654793538167657,
+      "mae_ajuste": 0.24981573797408224,
+      "mae_parada": 0.25553297339589603,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09618109218245643,
+      "mae_ajuste": 0.24940795041820693,
+      "mae_parada": 0.25509937046941716,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09587289025802392,
+      "mae_ajuste": 0.24862952549183495,
+      "mae_parada": 0.25433914974417904,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09559085361577556,
+      "mae_ajuste": 0.24848534078326004,
+      "mae_parada": 0.2540940766225662,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.0953281831018309,
+      "mae_ajuste": 0.2476826016433681,
+      "mae_parada": 0.25318262321342444,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09507810014356886,
+      "mae_ajuste": 0.24715274022497827,
+      "mae_parada": 0.2525251938744646,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09487179504957942,
+      "mae_ajuste": 0.2465359706618183,
+      "mae_parada": 0.25176546700122304,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09464278876400008,
+      "mae_ajuste": 0.24622941664372006,
+      "mae_parada": 0.25160599811636053,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09440441471782657,
+      "mae_ajuste": 0.24574940747164967,
+      "mae_parada": 0.25125068821022506,
+      "guardada": true
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09420706788922747,
+      "mae_ajuste": 0.24594743459666715,
+      "mae_parada": 0.25127677080803174,
+      "guardada": false
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09402535003399261,
+      "mae_ajuste": 0.24563158874654448,
+      "mae_parada": 0.251039379844365,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09386703706053354,
+      "mae_ajuste": 0.24491263101356542,
+      "mae_parada": 0.2504559197648356,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09372265727104412,
+      "mae_ajuste": 0.24562158554394845,
+      "mae_parada": 0.25123259683781834,
+      "guardada": false
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09358306161851888,
+      "mae_ajuste": 0.24519827429727867,
+      "mae_parada": 0.2508966936771235,
+      "guardada": false
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09343522471236507,
+      "mae_ajuste": 0.24543663002042787,
+      "mae_parada": 0.2510796709588761,
+      "guardada": false
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09330280406422627,
+      "mae_ajuste": 0.24501827904837378,
+      "mae_parada": 0.25069598822994926,
+      "guardada": false
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.0931733752854794,
+      "mae_ajuste": 0.24490690519790886,
+      "mae_parada": 0.2506176526169381,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09308130784594958,
+      "mae_ajuste": 0.24494440658061575,
+      "mae_parada": 0.250728463329039,
+      "guardada": false
+     }
+    ]
+   },
+   "120": {
+    "epocas_ejecutadas": 26,
+    "mejor_epoca": 20,
+    "mae_parada_historial": 0.2504559197648356,
+    "mae_parada_modelo": 0.2504559197648356,
+    "mae_ajuste_modelo": 0.24491263101356542,
+    "motivo_parada": "paciencia (detenida en la época 26)",
+    "segundos": 15.1,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11568688935042623,
+      "mae_ajuste": 0.2763573125114542,
+      "mae_parada": 0.28562202289066013,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10651139622045815,
+      "mae_ajuste": 0.2667797872415798,
+      "mae_parada": 0.2757187113062699,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10350275202818272,
+      "mae_ajuste": 0.2608535652126891,
+      "mae_parada": 0.26857425088363485,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10111032844443668,
+      "mae_ajuste": 0.25736508089250626,
+      "mae_parada": 0.2639445515279807,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09935148694500069,
+      "mae_ajuste": 0.2540104828677944,
+      "mae_parada": 0.26024592143313363,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.09825569234220209,
+      "mae_ajuste": 0.25208582436502863,
+      "mae_parada": 0.2581117980387808,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09752815364531957,
+      "mae_ajuste": 0.2514960981432937,
+      "mae_parada": 0.2573898955172719,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09697310025236039,
+      "mae_ajuste": 0.25042678744979435,
+      "mae_parada": 0.2561268635603348,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09654793538167657,
+      "mae_ajuste": 0.24981573797408224,
+      "mae_parada": 0.25553297339589603,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09618109218245643,
+      "mae_ajuste": 0.24940795041820693,
+      "mae_parada": 0.25509937046941716,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09587289025802392,
+      "mae_ajuste": 0.24862952549183495,
+      "mae_parada": 0.25433914974417904,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09559085361577556,
+      "mae_ajuste": 0.24848534078326004,
+      "mae_parada": 0.2540940766225662,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.0953281831018309,
+      "mae_ajuste": 0.2476826016433681,
+      "mae_parada": 0.25318262321342444,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09507810014356886,
+      "mae_ajuste": 0.24715274022497827,
+      "mae_parada": 0.2525251938744646,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09487179504957942,
+      "mae_ajuste": 0.2465359706618183,
+      "mae_parada": 0.25176546700122304,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09464278876400008,
+      "mae_ajuste": 0.24622941664372006,
+      "mae_parada": 0.25160599811636053,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09440441471782657,
+      "mae_ajuste": 0.24574940747164967,
+      "mae_parada": 0.25125068821022506,
+      "guardada": true
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09420706788922747,
+      "mae_ajuste": 0.24594743459666715,
+      "mae_parada": 0.25127677080803174,
+      "guardada": false
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09402535003399261,
+      "mae_ajuste": 0.24563158874654448,
+      "mae_parada": 0.251039379844365,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09386703706053354,
+      "mae_ajuste": 0.24491263101356542,
+      "mae_parada": 0.2504559197648356,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09372265727104412,
+      "mae_ajuste": 0.24562158554394845,
+      "mae_parada": 0.25123259683781834,
+      "guardada": false
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09358306161851888,
+      "mae_ajuste": 0.24519827429727867,
+      "mae_parada": 0.2508966936771235,
+      "guardada": false
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09343522471236507,
+      "mae_ajuste": 0.24543663002042787,
+      "mae_parada": 0.2510796709588761,
+      "guardada": false
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09330280406422627,
+      "mae_ajuste": 0.24501827904837378,
+      "mae_parada": 0.25069598822994926,
+      "guardada": false
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.0931733752854794,
+      "mae_ajuste": 0.24490690519790886,
+      "mae_parada": 0.2506176526169381,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09308130784594958,
+      "mae_ajuste": 0.24494440658061575,
+      "mae_parada": 0.250728463329039,
+      "guardada": false
+     }
+    ]
+   },
+   "prefijo_identico": true,
+   "comparten_resultado": true
+  },
+  "20261022": {
+   "60": {
+    "epocas_ejecutadas": 60,
+    "mejor_epoca": 60,
+    "mae_parada_historial": 0.2488037449581153,
+    "mae_parada_modelo": 0.2488037449581153,
+    "mae_ajuste_modelo": 0.24347325817324186,
+    "motivo_parada": "límite de 60 épocas",
+    "segundos": 39.6,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.1162180717201556,
+      "mae_ajuste": 0.270667288698704,
+      "mae_parada": 0.2756637233022621,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10632519887185601,
+      "mae_ajuste": 0.2685489191187856,
+      "mae_parada": 0.2754430506180267,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10282971400361611,
+      "mae_ajuste": 0.262070453211604,
+      "mae_parada": 0.2686829902743816,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10036026634552729,
+      "mae_ajuste": 0.2567515597324935,
+      "mae_parada": 0.26240124432658796,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09884161542425947,
+      "mae_ajuste": 0.25448165864883965,
+      "mae_parada": 0.25997805968697096,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.09801689925610559,
+      "mae_ajuste": 0.25407765694293855,
+      "mae_parada": 0.2596952731168931,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09742966353230016,
+      "mae_ajuste": 0.2537075412947455,
+      "mae_parada": 0.2596006821982815,
+      "guardada": false
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09697407521868136,
+      "mae_ajuste": 0.25447004507598137,
+      "mae_parada": 0.26045664538912694,
+      "guardada": false
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09653137527331355,
+      "mae_ajuste": 0.25378566360858823,
+      "mae_parada": 0.2594303419837786,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09615686790575008,
+      "mae_ajuste": 0.2531028131573334,
+      "mae_parada": 0.2587517495610196,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09582429401537479,
+      "mae_ajuste": 0.25257890886323264,
+      "mae_parada": 0.25820162682119185,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09555423800445972,
+      "mae_ajuste": 0.2516944502297308,
+      "mae_parada": 0.2573384783429947,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09531118356371443,
+      "mae_ajuste": 0.25119084084031584,
+      "mae_parada": 0.25695853065611596,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.0950632665555391,
+      "mae_ajuste": 0.25113354031102114,
+      "mae_parada": 0.256904429087487,
+      "guardada": false
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09486465227983934,
+      "mae_ajuste": 0.25020122681524937,
+      "mae_parada": 0.2559638442808776,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09468791665289325,
+      "mae_ajuste": 0.2495617300574183,
+      "mae_parada": 0.2552689595104578,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09453085956180092,
+      "mae_ajuste": 0.2494579256538238,
+      "mae_parada": 0.25519878150270514,
+      "guardada": false
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09439957366864415,
+      "mae_ajuste": 0.24925747843195775,
+      "mae_parada": 0.2550002465226186,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.094260805487489,
+      "mae_ajuste": 0.2486504479020004,
+      "mae_parada": 0.2545807276876417,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09413486413462832,
+      "mae_ajuste": 0.24830049845690125,
+      "mae_parada": 0.25416482606411017,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09402144631685808,
+      "mae_ajuste": 0.24823406432014583,
+      "mae_parada": 0.25403235230906573,
+      "guardada": true
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09394259571747,
+      "mae_ajuste": 0.24826429770878514,
+      "mae_parada": 0.25428069941761716,
+      "guardada": false
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09384572354391975,
+      "mae_ajuste": 0.24801921853350029,
+      "mae_parada": 0.25383988461426715,
+      "guardada": true
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09376850400987634,
+      "mae_ajuste": 0.24771514339484782,
+      "mae_parada": 0.25356277877510286,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09368773398635491,
+      "mae_ajuste": 0.2477852073699498,
+      "mae_parada": 0.25358333944695693,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09361851691768748,
+      "mae_ajuste": 0.24776754872031315,
+      "mae_parada": 0.25359505819181266,
+      "guardada": false
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09354045654450585,
+      "mae_ajuste": 0.24789773645014546,
+      "mae_parada": 0.2536750096574513,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.09349209523797664,
+      "mae_ajuste": 0.2475184569807269,
+      "mae_parada": 0.25337478263210717,
+      "guardada": true
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.0934379936995783,
+      "mae_ajuste": 0.24766552617443022,
+      "mae_parada": 0.253458602626728,
+      "guardada": false
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09337916774247297,
+      "mae_ajuste": 0.24717841632511053,
+      "mae_parada": 0.2529484699714952,
+      "guardada": true
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.0933282406153633,
+      "mae_ajuste": 0.24789339831552107,
+      "mae_parada": 0.2537573458048112,
+      "guardada": false
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.09329832939201153,
+      "mae_ajuste": 0.24777473162104288,
+      "mae_parada": 0.25360890361859834,
+      "guardada": false
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09323695648829534,
+      "mae_ajuste": 0.24744142074274933,
+      "mae_parada": 0.2531757980772841,
+      "guardada": false
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.09319100406510503,
+      "mae_ajuste": 0.2471294250957398,
+      "mae_parada": 0.2528331354914699,
+      "guardada": true
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.0931346911257614,
+      "mae_ajuste": 0.24694463010605536,
+      "mae_parada": 0.2526977062820875,
+      "guardada": true
+     },
+     {
+      "epoca": 36,
+      "perdida_ajuste": 0.09309883667303133,
+      "mae_ajuste": 0.2466916908385335,
+      "mae_parada": 0.25241606896042307,
+      "guardada": true
+     },
+     {
+      "epoca": 37,
+      "perdida_ajuste": 0.09306797482302215,
+      "mae_ajuste": 0.24611286051682799,
+      "mae_parada": 0.25180953161877856,
+      "guardada": true
+     },
+     {
+      "epoca": 38,
+      "perdida_ajuste": 0.093029606934169,
+      "mae_ajuste": 0.2461554627069678,
+      "mae_parada": 0.2518660037341036,
+      "guardada": false
+     },
+     {
+      "epoca": 39,
+      "perdida_ajuste": 0.09299692982671073,
+      "mae_ajuste": 0.24593156011603115,
+      "mae_parada": 0.25168708021539926,
+      "guardada": true
+     },
+     {
+      "epoca": 40,
+      "perdida_ajuste": 0.09292383962726115,
+      "mae_ajuste": 0.2457795904612073,
+      "mae_parada": 0.2514367052580779,
+      "guardada": true
+     },
+     {
+      "epoca": 41,
+      "perdida_ajuste": 0.09290419509332828,
+      "mae_ajuste": 0.2455476138543236,
+      "mae_parada": 0.25117253200589607,
+      "guardada": true
+     },
+     {
+      "epoca": 42,
+      "perdida_ajuste": 0.09285375387024881,
+      "mae_ajuste": 0.24558526185380558,
+      "mae_parada": 0.25118997480736394,
+      "guardada": false
+     },
+     {
+      "epoca": 43,
+      "perdida_ajuste": 0.09282122358297609,
+      "mae_ajuste": 0.24517079214147788,
+      "mae_parada": 0.2506741251171539,
+      "guardada": true
+     },
+     {
+      "epoca": 44,
+      "perdida_ajuste": 0.09277020522432294,
+      "mae_ajuste": 0.24504609460569815,
+      "mae_parada": 0.2503734275067597,
+      "guardada": true
+     },
+     {
+      "epoca": 45,
+      "perdida_ajuste": 0.09273460246394592,
+      "mae_ajuste": 0.24519506735168137,
+      "mae_parada": 0.2505643859575342,
+      "guardada": false
+     },
+     {
+      "epoca": 46,
+      "perdida_ajuste": 0.09269240636276233,
+      "mae_ajuste": 0.2448026722603649,
+      "mae_parada": 0.25014822508754664,
+      "guardada": true
+     },
+     {
+      "epoca": 47,
+      "perdida_ajuste": 0.09264966398060766,
+      "mae_ajuste": 0.24452198170086886,
+      "mae_parada": 0.24979820498867678,
+      "guardada": true
+     },
+     {
+      "epoca": 48,
+      "perdida_ajuste": 0.09261324697189394,
+      "mae_ajuste": 0.24492220580122118,
+      "mae_parada": 0.2502536930035447,
+      "guardada": false
+     },
+     {
+      "epoca": 49,
+      "perdida_ajuste": 0.09255880477937331,
+      "mae_ajuste": 0.2442801401042311,
+      "mae_parada": 0.24970175030309616,
+      "guardada": false
+     },
+     {
+      "epoca": 50,
+      "perdida_ajuste": 0.09253089275592283,
+      "mae_ajuste": 0.2443770037877963,
+      "mae_parada": 0.24965914781634296,
+      "guardada": true
+     },
+     {
+      "epoca": 51,
+      "perdida_ajuste": 0.09246465660942227,
+      "mae_ajuste": 0.2442171463185756,
+      "mae_parada": 0.24965676670007816,
+      "guardada": false
+     },
+     {
+      "epoca": 52,
+      "perdida_ajuste": 0.09244236281370273,
+      "mae_ajuste": 0.24446881076424257,
+      "mae_parada": 0.24986054939654553,
+      "guardada": false
+     },
+     {
+      "epoca": 53,
+      "perdida_ajuste": 0.09239491607994384,
+      "mae_ajuste": 0.24422116557151383,
+      "mae_parada": 0.24955772757878633,
+      "guardada": true
+     },
+     {
+      "epoca": 54,
+      "perdida_ajuste": 0.09235399193054167,
+      "mae_ajuste": 0.24356885360472044,
+      "mae_parada": 0.2489845934626807,
+      "guardada": true
+     },
+     {
+      "epoca": 55,
+      "perdida_ajuste": 0.09233731198487363,
+      "mae_ajuste": 0.24364423791779477,
+      "mae_parada": 0.24917683678709823,
+      "guardada": false
+     },
+     {
+      "epoca": 56,
+      "perdida_ajuste": 0.09229428011493793,
+      "mae_ajuste": 0.24377665280208471,
+      "mae_parada": 0.24920804422808343,
+      "guardada": false
+     },
+     {
+      "epoca": 57,
+      "perdida_ajuste": 0.09226389278456615,
+      "mae_ajuste": 0.24370380814888207,
+      "mae_parada": 0.24913813329765908,
+      "guardada": false
+     },
+     {
+      "epoca": 58,
+      "perdida_ajuste": 0.09222518234936207,
+      "mae_ajuste": 0.24369832929375118,
+      "mae_parada": 0.24924869363200625,
+      "guardada": false
+     },
+     {
+      "epoca": 59,
+      "perdida_ajuste": 0.09219158370938528,
+      "mae_ajuste": 0.24387530890893064,
+      "mae_parada": 0.249355865754253,
+      "guardada": false
+     },
+     {
+      "epoca": 60,
+      "perdida_ajuste": 0.09216037409482716,
+      "mae_ajuste": 0.24347325817324186,
+      "mae_parada": 0.2488037449581153,
+      "guardada": true
+     }
+    ]
+   },
+   "120": {
+    "epocas_ejecutadas": 100,
+    "mejor_epoca": 94,
+    "mae_parada_historial": 0.24402033712405585,
+    "mae_parada_modelo": 0.24402033712405585,
+    "mae_ajuste_modelo": 0.23943458672769005,
+    "motivo_parada": "paciencia (detenida en la época 100)",
+    "segundos": 55.9,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.1162180717201556,
+      "mae_ajuste": 0.270667288698704,
+      "mae_parada": 0.2756637233022621,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10632519887185601,
+      "mae_ajuste": 0.2685489191187856,
+      "mae_parada": 0.2754430506180267,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10282971400361611,
+      "mae_ajuste": 0.262070453211604,
+      "mae_parada": 0.2686829902743816,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10036026634552729,
+      "mae_ajuste": 0.2567515597324935,
+      "mae_parada": 0.26240124432658796,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09884161542425947,
+      "mae_ajuste": 0.25448165864883965,
+      "mae_parada": 0.25997805968697096,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.09801689925610559,
+      "mae_ajuste": 0.25407765694293855,
+      "mae_parada": 0.2596952731168931,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09742966353230016,
+      "mae_ajuste": 0.2537075412947455,
+      "mae_parada": 0.2596006821982815,
+      "guardada": false
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09697407521868136,
+      "mae_ajuste": 0.25447004507598137,
+      "mae_parada": 0.26045664538912694,
+      "guardada": false
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09653137527331355,
+      "mae_ajuste": 0.25378566360858823,
+      "mae_parada": 0.2594303419837786,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09615686790575008,
+      "mae_ajuste": 0.2531028131573334,
+      "mae_parada": 0.2587517495610196,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09582429401537479,
+      "mae_ajuste": 0.25257890886323264,
+      "mae_parada": 0.25820162682119185,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09555423800445972,
+      "mae_ajuste": 0.2516944502297308,
+      "mae_parada": 0.2573384783429947,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09531118356371443,
+      "mae_ajuste": 0.25119084084031584,
+      "mae_parada": 0.25695853065611596,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.0950632665555391,
+      "mae_ajuste": 0.25113354031102114,
+      "mae_parada": 0.256904429087487,
+      "guardada": false
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09486465227983934,
+      "mae_ajuste": 0.25020122681524937,
+      "mae_parada": 0.2559638442808776,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09468791665289325,
+      "mae_ajuste": 0.2495617300574183,
+      "mae_parada": 0.2552689595104578,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09453085956180092,
+      "mae_ajuste": 0.2494579256538238,
+      "mae_parada": 0.25519878150270514,
+      "guardada": false
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09439957366864415,
+      "mae_ajuste": 0.24925747843195775,
+      "mae_parada": 0.2550002465226186,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.094260805487489,
+      "mae_ajuste": 0.2486504479020004,
+      "mae_parada": 0.2545807276876417,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09413486413462832,
+      "mae_ajuste": 0.24830049845690125,
+      "mae_parada": 0.25416482606411017,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09402144631685808,
+      "mae_ajuste": 0.24823406432014583,
+      "mae_parada": 0.25403235230906573,
+      "guardada": true
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09394259571747,
+      "mae_ajuste": 0.24826429770878514,
+      "mae_parada": 0.25428069941761716,
+      "guardada": false
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09384572354391975,
+      "mae_ajuste": 0.24801921853350029,
+      "mae_parada": 0.25383988461426715,
+      "guardada": true
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09376850400987634,
+      "mae_ajuste": 0.24771514339484782,
+      "mae_parada": 0.25356277877510286,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09368773398635491,
+      "mae_ajuste": 0.2477852073699498,
+      "mae_parada": 0.25358333944695693,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09361851691768748,
+      "mae_ajuste": 0.24776754872031315,
+      "mae_parada": 0.25359505819181266,
+      "guardada": false
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09354045654450585,
+      "mae_ajuste": 0.24789773645014546,
+      "mae_parada": 0.2536750096574513,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.09349209523797664,
+      "mae_ajuste": 0.2475184569807269,
+      "mae_parada": 0.25337478263210717,
+      "guardada": true
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.0934379936995783,
+      "mae_ajuste": 0.24766552617443022,
+      "mae_parada": 0.253458602626728,
+      "guardada": false
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09337916774247297,
+      "mae_ajuste": 0.24717841632511053,
+      "mae_parada": 0.2529484699714952,
+      "guardada": true
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.0933282406153633,
+      "mae_ajuste": 0.24789339831552107,
+      "mae_parada": 0.2537573458048112,
+      "guardada": false
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.09329832939201153,
+      "mae_ajuste": 0.24777473162104288,
+      "mae_parada": 0.25360890361859834,
+      "guardada": false
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09323695648829534,
+      "mae_ajuste": 0.24744142074274933,
+      "mae_parada": 0.2531757980772841,
+      "guardada": false
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.09319100406510503,
+      "mae_ajuste": 0.2471294250957398,
+      "mae_parada": 0.2528331354914699,
+      "guardada": true
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.0931346911257614,
+      "mae_ajuste": 0.24694463010605536,
+      "mae_parada": 0.2526977062820875,
+      "guardada": true
+     },
+     {
+      "epoca": 36,
+      "perdida_ajuste": 0.09309883667303133,
+      "mae_ajuste": 0.2466916908385335,
+      "mae_parada": 0.25241606896042307,
+      "guardada": true
+     },
+     {
+      "epoca": 37,
+      "perdida_ajuste": 0.09306797482302215,
+      "mae_ajuste": 0.24611286051682799,
+      "mae_parada": 0.25180953161877856,
+      "guardada": true
+     },
+     {
+      "epoca": 38,
+      "perdida_ajuste": 0.093029606934169,
+      "mae_ajuste": 0.2461554627069678,
+      "mae_parada": 0.2518660037341036,
+      "guardada": false
+     },
+     {
+      "epoca": 39,
+      "perdida_ajuste": 0.09299692982671073,
+      "mae_ajuste": 0.24593156011603115,
+      "mae_parada": 0.25168708021539926,
+      "guardada": true
+     },
+     {
+      "epoca": 40,
+      "perdida_ajuste": 0.09292383962726115,
+      "mae_ajuste": 0.2457795904612073,
+      "mae_parada": 0.2514367052580779,
+      "guardada": true
+     },
+     {
+      "epoca": 41,
+      "perdida_ajuste": 0.09290419509332828,
+      "mae_ajuste": 0.2455476138543236,
+      "mae_parada": 0.25117253200589607,
+      "guardada": true
+     },
+     {
+      "epoca": 42,
+      "perdida_ajuste": 0.09285375387024881,
+      "mae_ajuste": 0.24558526185380558,
+      "mae_parada": 0.25118997480736394,
+      "guardada": false
+     },
+     {
+      "epoca": 43,
+      "perdida_ajuste": 0.09282122358297609,
+      "mae_ajuste": 0.24517079214147788,
+      "mae_parada": 0.2506741251171539,
+      "guardada": true
+     },
+     {
+      "epoca": 44,
+      "perdida_ajuste": 0.09277020522432294,
+      "mae_ajuste": 0.24504609460569815,
+      "mae_parada": 0.2503734275067597,
+      "guardada": true
+     },
+     {
+      "epoca": 45,
+      "perdida_ajuste": 0.09273460246394592,
+      "mae_ajuste": 0.24519506735168137,
+      "mae_parada": 0.2505643859575342,
+      "guardada": false
+     },
+     {
+      "epoca": 46,
+      "perdida_ajuste": 0.09269240636276233,
+      "mae_ajuste": 0.2448026722603649,
+      "mae_parada": 0.25014822508754664,
+      "guardada": true
+     },
+     {
+      "epoca": 47,
+      "perdida_ajuste": 0.09264966398060766,
+      "mae_ajuste": 0.24452198170086886,
+      "mae_parada": 0.24979820498867678,
+      "guardada": true
+     },
+     {
+      "epoca": 48,
+      "perdida_ajuste": 0.09261324697189394,
+      "mae_ajuste": 0.24492220580122118,
+      "mae_parada": 0.2502536930035447,
+      "guardada": false
+     },
+     {
+      "epoca": 49,
+      "perdida_ajuste": 0.09255880477937331,
+      "mae_ajuste": 0.2442801401042311,
+      "mae_parada": 0.24970175030309616,
+      "guardada": false
+     },
+     {
+      "epoca": 50,
+      "perdida_ajuste": 0.09253089275592283,
+      "mae_ajuste": 0.2443770037877963,
+      "mae_parada": 0.24965914781634296,
+      "guardada": true
+     },
+     {
+      "epoca": 51,
+      "perdida_ajuste": 0.09246465660942227,
+      "mae_ajuste": 0.2442171463185756,
+      "mae_parada": 0.24965676670007816,
+      "guardada": false
+     },
+     {
+      "epoca": 52,
+      "perdida_ajuste": 0.09244236281370273,
+      "mae_ajuste": 0.24446881076424257,
+      "mae_parada": 0.24986054939654553,
+      "guardada": false
+     },
+     {
+      "epoca": 53,
+      "perdida_ajuste": 0.09239491607994384,
+      "mae_ajuste": 0.24422116557151383,
+      "mae_parada": 0.24955772757878633,
+      "guardada": true
+     },
+     {
+      "epoca": 54,
+      "perdida_ajuste": 0.09235399193054167,
+      "mae_ajuste": 0.24356885360472044,
+      "mae_parada": 0.2489845934626807,
+      "guardada": true
+     },
+     {
+      "epoca": 55,
+      "perdida_ajuste": 0.09233731198487363,
+      "mae_ajuste": 0.24364423791779477,
+      "mae_parada": 0.24917683678709823,
+      "guardada": false
+     },
+     {
+      "epoca": 56,
+      "perdida_ajuste": 0.09229428011493793,
+      "mae_ajuste": 0.24377665280208471,
+      "mae_parada": 0.24920804422808343,
+      "guardada": false
+     },
+     {
+      "epoca": 57,
+      "perdida_ajuste": 0.09226389278456615,
+      "mae_ajuste": 0.24370380814888207,
+      "mae_parada": 0.24913813329765908,
+      "guardada": false
+     },
+     {
+      "epoca": 58,
+      "perdida_ajuste": 0.09222518234936207,
+      "mae_ajuste": 0.24369832929375118,
+      "mae_parada": 0.24924869363200625,
+      "guardada": false
+     },
+     {
+      "epoca": 59,
+      "perdida_ajuste": 0.09219158370938528,
+      "mae_ajuste": 0.24387530890893064,
+      "mae_parada": 0.249355865754253,
+      "guardada": false
+     },
+     {
+      "epoca": 60,
+      "perdida_ajuste": 0.09216037409482716,
+      "mae_ajuste": 0.24347325817324186,
+      "mae_parada": 0.2488037449581153,
+      "guardada": true
+     },
+     {
+      "epoca": 61,
+      "perdida_ajuste": 0.09215948994029143,
+      "mae_ajuste": 0.24350757124339423,
+      "mae_parada": 0.2489786264385444,
+      "guardada": false
+     },
+     {
+      "epoca": 62,
+      "perdida_ajuste": 0.09210818508899571,
+      "mae_ajuste": 0.24327761278241522,
+      "mae_parada": 0.24880881624544637,
+      "guardada": false
+     },
+     {
+      "epoca": 63,
+      "perdida_ajuste": 0.0920752622135075,
+      "mae_ajuste": 0.24300690906293576,
+      "mae_parada": 0.24848041822837538,
+      "guardada": true
+     },
+     {
+      "epoca": 64,
+      "perdida_ajuste": 0.09206091992034444,
+      "mae_ajuste": 0.2429521327116753,
+      "mae_parada": 0.24841911232229014,
+      "guardada": false
+     },
+     {
+      "epoca": 65,
+      "perdida_ajuste": 0.09202117182574518,
+      "mae_ajuste": 0.2430614579956898,
+      "mae_parada": 0.24851037346615704,
+      "guardada": false
+     },
+     {
+      "epoca": 66,
+      "perdida_ajuste": 0.09201021663967064,
+      "mae_ajuste": 0.24244157574166425,
+      "mae_parada": 0.2478796534562486,
+      "guardada": true
+     },
+     {
+      "epoca": 67,
+      "perdida_ajuste": 0.09196279926943285,
+      "mae_ajuste": 0.2429130892532768,
+      "mae_parada": 0.24826181017017718,
+      "guardada": false
+     },
+     {
+      "epoca": 68,
+      "perdida_ajuste": 0.09194954038145452,
+      "mae_ajuste": 0.2422707701120102,
+      "mae_parada": 0.24747029935465575,
+      "guardada": true
+     },
+     {
+      "epoca": 69,
+      "perdida_ajuste": 0.09190736348284734,
+      "mae_ajuste": 0.24201492058971788,
+      "mae_parada": 0.24731416723662258,
+      "guardada": true
+     },
+     {
+      "epoca": 70,
+      "perdida_ajuste": 0.09187666506621808,
+      "mae_ajuste": 0.24274204711715475,
+      "mae_parada": 0.24800111366331606,
+      "guardada": false
+     },
+     {
+      "epoca": 71,
+      "perdida_ajuste": 0.09184602010923022,
+      "mae_ajuste": 0.24220414968699588,
+      "mae_parada": 0.24738833910960809,
+      "guardada": false
+     },
+     {
+      "epoca": 72,
+      "perdida_ajuste": 0.09182027738950493,
+      "mae_ajuste": 0.24207637828804515,
+      "mae_parada": 0.24723756649832576,
+      "guardada": false
+     },
+     {
+      "epoca": 73,
+      "perdida_ajuste": 0.0917677635259102,
+      "mae_ajuste": 0.24164775602416858,
+      "mae_parada": 0.24671444078766394,
+      "guardada": true
+     },
+     {
+      "epoca": 74,
+      "perdida_ajuste": 0.09175944871744143,
+      "mae_ajuste": 0.24148027855485904,
+      "mae_parada": 0.24654732613197178,
+      "guardada": true
+     },
+     {
+      "epoca": 75,
+      "perdida_ajuste": 0.09172594720684567,
+      "mae_ajuste": 0.24132106094883476,
+      "mae_parada": 0.24627793527424643,
+      "guardada": true
+     },
+     {
+      "epoca": 76,
+      "perdida_ajuste": 0.09169898424746283,
+      "mae_ajuste": 0.24124922876150506,
+      "mae_parada": 0.24614897883826176,
+      "guardada": true
+     },
+     {
+      "epoca": 77,
+      "perdida_ajuste": 0.09166717865149288,
+      "mae_ajuste": 0.2409812795247345,
+      "mae_parada": 0.2459174960408268,
+      "guardada": true
+     },
+     {
+      "epoca": 78,
+      "perdida_ajuste": 0.09162444903758292,
+      "mae_ajuste": 0.24101165320166593,
+      "mae_parada": 0.24579549074995458,
+      "guardada": true
+     },
+     {
+      "epoca": 79,
+      "perdida_ajuste": 0.0916003075537171,
+      "mae_ajuste": 0.24131325056110794,
+      "mae_parada": 0.24614660765336352,
+      "guardada": false
+     },
+     {
+      "epoca": 80,
+      "perdida_ajuste": 0.09157267819693872,
+      "mae_ajuste": 0.24083075882742996,
+      "mae_parada": 0.24566550873053192,
+      "guardada": true
+     },
+     {
+      "epoca": 81,
+      "perdida_ajuste": 0.09154789648353474,
+      "mae_ajuste": 0.24135702170628867,
+      "mae_parada": 0.24625785944725462,
+      "guardada": false
+     },
+     {
+      "epoca": 82,
+      "perdida_ajuste": 0.09153010747600052,
+      "mae_ajuste": 0.24097385523728893,
+      "mae_parada": 0.24581757980974436,
+      "guardada": false
+     },
+     {
+      "epoca": 83,
+      "perdida_ajuste": 0.09149650947384742,
+      "mae_ajuste": 0.24072339471832788,
+      "mae_parada": 0.24555884584992654,
+      "guardada": true
+     },
+     {
+      "epoca": 84,
+      "perdida_ajuste": 0.09148984900222204,
+      "mae_ajuste": 0.24064660296024895,
+      "mae_parada": 0.24538383476940495,
+      "guardada": true
+     },
+     {
+      "epoca": 85,
+      "perdida_ajuste": 0.09144229348226268,
+      "mae_ajuste": 0.24056283659349653,
+      "mae_parada": 0.2453236034536952,
+      "guardada": false
+     },
+     {
+      "epoca": 86,
+      "perdida_ajuste": 0.09143888079538012,
+      "mae_ajuste": 0.24042612257247764,
+      "mae_parada": 0.2450305825949762,
+      "guardada": true
+     },
+     {
+      "epoca": 87,
+      "perdida_ajuste": 0.09140718804477514,
+      "mae_ajuste": 0.24052153917854574,
+      "mae_parada": 0.24516509307951656,
+      "guardada": false
+     },
+     {
+      "epoca": 88,
+      "perdida_ajuste": 0.09138824110986661,
+      "mae_ajuste": 0.24018792096732655,
+      "mae_parada": 0.24480568254139898,
+      "guardada": true
+     },
+     {
+      "epoca": 89,
+      "perdida_ajuste": 0.0913519092682879,
+      "mae_ajuste": 0.2401972581459422,
+      "mae_parada": 0.2448219385038132,
+      "guardada": false
+     },
+     {
+      "epoca": 90,
+      "perdida_ajuste": 0.09132678193331659,
+      "mae_ajuste": 0.24030360000799683,
+      "mae_parada": 0.24511043084155174,
+      "guardada": false
+     },
+     {
+      "epoca": 91,
+      "perdida_ajuste": 0.09126614978133393,
+      "mae_ajuste": 0.24006227470170355,
+      "mae_parada": 0.2446782700629998,
+      "guardada": true
+     },
+     {
+      "epoca": 92,
+      "perdida_ajuste": 0.09125990283719862,
+      "mae_ajuste": 0.240404498452758,
+      "mae_parada": 0.24502434395422115,
+      "guardada": false
+     },
+     {
+      "epoca": 93,
+      "perdida_ajuste": 0.09121463699438902,
+      "mae_ajuste": 0.23976637506623383,
+      "mae_parada": 0.24438272856325807,
+      "guardada": true
+     },
+     {
+      "epoca": 94,
+      "perdida_ajuste": 0.09120945353569365,
+      "mae_ajuste": 0.23943458672769005,
+      "mae_parada": 0.24402033712405585,
+      "guardada": true
+     },
+     {
+      "epoca": 95,
+      "perdida_ajuste": 0.0911709570408435,
+      "mae_ajuste": 0.23988529761518715,
+      "mae_parada": 0.24440318843444864,
+      "guardada": false
+     },
+     {
+      "epoca": 96,
+      "perdida_ajuste": 0.09112111469421483,
+      "mae_ajuste": 0.23967428249999206,
+      "mae_parada": 0.24419489647126028,
+      "guardada": false
+     },
+     {
+      "epoca": 97,
+      "perdida_ajuste": 0.09110865451933385,
+      "mae_ajuste": 0.23960864133436482,
+      "mae_parada": 0.24429911386874126,
+      "guardada": false
+     },
+     {
+      "epoca": 98,
+      "perdida_ajuste": 0.09104624438277704,
+      "mae_ajuste": 0.23943958842424895,
+      "mae_parada": 0.24412405598158096,
+      "guardada": false
+     },
+     {
+      "epoca": 99,
+      "perdida_ajuste": 0.09104035763373193,
+      "mae_ajuste": 0.23956039137428503,
+      "mae_parada": 0.2442769474597852,
+      "guardada": false
+     },
+     {
+      "epoca": 100,
+      "perdida_ajuste": 0.09101490797215356,
+      "mae_ajuste": 0.23943494938145252,
+      "mae_parada": 0.24421135624247425,
+      "guardada": false
+     }
+    ]
+   },
+   "prefijo_identico": true,
+   "comparten_resultado": false
+  },
+  "20261023": {
+   "60": {
+    "epocas_ejecutadas": 21,
+    "mejor_epoca": 15,
+    "mae_parada_historial": 0.24870420173145255,
+    "mae_parada_modelo": 0.24870420173145255,
+    "mae_ajuste_modelo": 0.24448949542861315,
+    "motivo_parada": "paciencia (detenida en la época 21)",
+    "segundos": 12.2,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11576520775690204,
+      "mae_ajuste": 0.2769387649902341,
+      "mae_parada": 0.2850395680675021,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10600471533954607,
+      "mae_ajuste": 0.2654351884400038,
+      "mae_parada": 0.2724342040308799,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10258235966348062,
+      "mae_ajuste": 0.26199249886052584,
+      "mae_parada": 0.2675918058871782,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10032259510886925,
+      "mae_ajuste": 0.25772287836315655,
+      "mae_parada": 0.2624271546987577,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09883942878196184,
+      "mae_ajuste": 0.25411356238197863,
+      "mae_parada": 0.25865963179841184,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.0978126807268685,
+      "mae_ajuste": 0.252679281341576,
+      "mae_parada": 0.2570629341107616,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09711172566859262,
+      "mae_ajuste": 0.25067246513392155,
+      "mae_parada": 0.2548946351249342,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09654479076677655,
+      "mae_ajuste": 0.24929794452462625,
+      "mae_parada": 0.2535564946628933,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09605859092944745,
+      "mae_ajuste": 0.24827989139327486,
+      "mae_parada": 0.2525366113644172,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09565448710812906,
+      "mae_ajuste": 0.2472426225942918,
+      "mae_parada": 0.25161726382592425,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09533091959073492,
+      "mae_ajuste": 0.24701318829564975,
+      "mae_parada": 0.2513137853876472,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09504220967328188,
+      "mae_ajuste": 0.24616374501416574,
+      "mae_parada": 0.25047453150275373,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09479301039442073,
+      "mae_ajuste": 0.24568359896170258,
+      "mae_parada": 0.25008459337692557,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09456523853491723,
+      "mae_ajuste": 0.24510239324347594,
+      "mae_parada": 0.24935291276159235,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.094361005393082,
+      "mae_ajuste": 0.24448949542861315,
+      "mae_parada": 0.24870420173145255,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09418327018850449,
+      "mae_ajuste": 0.24449156134632172,
+      "mae_parada": 0.24886346171752685,
+      "guardada": false
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09402776534977215,
+      "mae_ajuste": 0.24421184854725772,
+      "mae_parada": 0.2487386860500755,
+      "guardada": false
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09388489847307659,
+      "mae_ajuste": 0.24404287191573956,
+      "mae_parada": 0.24869911276747236,
+      "guardada": false
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09376227640131807,
+      "mae_ajuste": 0.24424803762165495,
+      "mae_parada": 0.24869071163373746,
+      "guardada": false
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09363361207469145,
+      "mae_ajuste": 0.24403556232303786,
+      "mae_parada": 0.24861327238350606,
+      "guardada": false
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09349749035151417,
+      "mae_ajuste": 0.2443035189624383,
+      "mae_parada": 0.24896393234055536,
+      "guardada": false
+     }
+    ]
+   },
+   "120": {
+    "epocas_ejecutadas": 21,
+    "mejor_epoca": 15,
+    "mae_parada_historial": 0.24870420173145255,
+    "mae_parada_modelo": 0.24870420173145255,
+    "mae_ajuste_modelo": 0.24448949542861315,
+    "motivo_parada": "paciencia (detenida en la época 21)",
+    "segundos": 11.7,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11576520775690204,
+      "mae_ajuste": 0.2769387649902341,
+      "mae_parada": 0.2850395680675021,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10600471533954607,
+      "mae_ajuste": 0.2654351884400038,
+      "mae_parada": 0.2724342040308799,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10258235966348062,
+      "mae_ajuste": 0.26199249886052584,
+      "mae_parada": 0.2675918058871782,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10032259510886925,
+      "mae_ajuste": 0.25772287836315655,
+      "mae_parada": 0.2624271546987577,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09883942878196184,
+      "mae_ajuste": 0.25411356238197863,
+      "mae_parada": 0.25865963179841184,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.0978126807268685,
+      "mae_ajuste": 0.252679281341576,
+      "mae_parada": 0.2570629341107616,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09711172566859262,
+      "mae_ajuste": 0.25067246513392155,
+      "mae_parada": 0.2548946351249342,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09654479076677655,
+      "mae_ajuste": 0.24929794452462625,
+      "mae_parada": 0.2535564946628933,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09605859092944745,
+      "mae_ajuste": 0.24827989139327486,
+      "mae_parada": 0.2525366113644172,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09565448710812906,
+      "mae_ajuste": 0.2472426225942918,
+      "mae_parada": 0.25161726382592425,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09533091959073492,
+      "mae_ajuste": 0.24701318829564975,
+      "mae_parada": 0.2513137853876472,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09504220967328188,
+      "mae_ajuste": 0.24616374501416574,
+      "mae_parada": 0.25047453150275373,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09479301039442073,
+      "mae_ajuste": 0.24568359896170258,
+      "mae_parada": 0.25008459337692557,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09456523853491723,
+      "mae_ajuste": 0.24510239324347594,
+      "mae_parada": 0.24935291276159235,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.094361005393082,
+      "mae_ajuste": 0.24448949542861315,
+      "mae_parada": 0.24870420173145255,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09418327018850449,
+      "mae_ajuste": 0.24449156134632172,
+      "mae_parada": 0.24886346171752685,
+      "guardada": false
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09402776534977215,
+      "mae_ajuste": 0.24421184854725772,
+      "mae_parada": 0.2487386860500755,
+      "guardada": false
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09388489847307659,
+      "mae_ajuste": 0.24404287191573956,
+      "mae_parada": 0.24869911276747236,
+      "guardada": false
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09376227640131807,
+      "mae_ajuste": 0.24424803762165495,
+      "mae_parada": 0.24869071163373746,
+      "guardada": false
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09363361207469145,
+      "mae_ajuste": 0.24403556232303786,
+      "mae_parada": 0.24861327238350606,
+      "guardada": false
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09349749035151417,
+      "mae_ajuste": 0.2443035189624383,
+      "mae_parada": 0.24896393234055536,
+      "guardada": false
+     }
+    ]
+   },
+   "prefijo_identico": true,
+   "comparten_resultado": true
+  },
+  "20261024": {
+   "60": {
+    "epocas_ejecutadas": 60,
+    "mejor_epoca": 58,
+    "mae_parada_historial": 0.2446663946793506,
+    "mae_parada_modelo": 0.2446663946793506,
+    "mae_ajuste_modelo": 0.23933598688158877,
+    "motivo_parada": "límite de 60 épocas",
+    "segundos": 37.9,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11998856160452673,
+      "mae_ajuste": 0.2728623048559423,
+      "mae_parada": 0.2794683795560486,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10682114589706722,
+      "mae_ajuste": 0.26171253654451815,
+      "mae_parada": 0.2675800362601538,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10378334826634963,
+      "mae_ajuste": 0.2573493471991769,
+      "mae_parada": 0.2630775928413427,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10165547593823053,
+      "mae_ajuste": 0.2549797151333618,
+      "mae_parada": 0.26059342845176237,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.10013084759467737,
+      "mae_ajuste": 0.25327662449748345,
+      "mae_parada": 0.2585826148707445,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.0990243895519728,
+      "mae_ajuste": 0.2524879972769106,
+      "mae_parada": 0.2575737126123704,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09816941908507712,
+      "mae_ajuste": 0.2513694157446226,
+      "mae_parada": 0.2564208202533866,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09755059225611516,
+      "mae_ajuste": 0.2509219098479223,
+      "mae_parada": 0.2558749292936458,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09709584503489593,
+      "mae_ajuste": 0.25089872028332355,
+      "mae_parada": 0.25601401191643075,
+      "guardada": false
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09670895877576238,
+      "mae_ajuste": 0.2506167637737633,
+      "mae_parada": 0.25575432698680955,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09636986265631867,
+      "mae_ajuste": 0.24975880829702077,
+      "mae_parada": 0.2548917076985811,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09609743911456554,
+      "mae_ajuste": 0.2492507511236889,
+      "mae_parada": 0.25444290888569665,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09584951858563856,
+      "mae_ajuste": 0.2486715352918654,
+      "mae_parada": 0.25391366734607856,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09563318510489616,
+      "mae_ajuste": 0.2483691758049712,
+      "mae_parada": 0.2537479886642818,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09543583966652698,
+      "mae_ajuste": 0.2480018041685453,
+      "mae_parada": 0.2532692968979839,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09527239554500537,
+      "mae_ajuste": 0.24749656735262132,
+      "mae_parada": 0.25269766442035396,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.0951179143866684,
+      "mae_ajuste": 0.24723612795985866,
+      "mae_parada": 0.25249929459163034,
+      "guardada": true
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.0949838609149215,
+      "mae_ajuste": 0.24684541633343027,
+      "mae_parada": 0.2522628539427378,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09484365149908572,
+      "mae_ajuste": 0.24633286799799803,
+      "mae_parada": 0.2517935080287305,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09468819204879335,
+      "mae_ajuste": 0.24595952455030978,
+      "mae_parada": 0.2516102559386315,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09455494551596776,
+      "mae_ajuste": 0.24598292568137603,
+      "mae_parada": 0.2516869817675852,
+      "guardada": false
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09442863763187814,
+      "mae_ajuste": 0.24565530008523284,
+      "mae_parada": 0.25127850891434395,
+      "guardada": true
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09431148472712803,
+      "mae_ajuste": 0.245607494871469,
+      "mae_parada": 0.25117900137571736,
+      "guardada": false
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09419146112448418,
+      "mae_ajuste": 0.24524240539843,
+      "mae_parada": 0.2507156820605065,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09407808702310581,
+      "mae_ajuste": 0.2454697175959425,
+      "mae_parada": 0.2509873509678259,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09396373056618454,
+      "mae_ajuste": 0.24533698064121098,
+      "mae_parada": 0.2508123251833681,
+      "guardada": false
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09385689982942987,
+      "mae_ajuste": 0.2453735892106257,
+      "mae_parada": 0.25093212823429095,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.09376379442903866,
+      "mae_ajuste": 0.24536235763497635,
+      "mae_parada": 0.25076220220098,
+      "guardada": false
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.09368206302869796,
+      "mae_ajuste": 0.24518680574986612,
+      "mae_parada": 0.25051524995861735,
+      "guardada": true
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09359482856254381,
+      "mae_ajuste": 0.2448508335683104,
+      "mae_parada": 0.2501050210670884,
+      "guardada": true
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.09349429912176223,
+      "mae_ajuste": 0.24471313115541735,
+      "mae_parada": 0.249909122115074,
+      "guardada": true
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.09341959449110812,
+      "mae_ajuste": 0.2443606640872919,
+      "mae_parada": 0.2494426473727858,
+      "guardada": true
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09331996928879312,
+      "mae_ajuste": 0.24405990958038942,
+      "mae_parada": 0.24920403122909435,
+      "guardada": true
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.0932319959559738,
+      "mae_ajuste": 0.24399430289150434,
+      "mae_parada": 0.24919093260937342,
+      "guardada": false
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.09314894688568293,
+      "mae_ajuste": 0.24366220588923534,
+      "mae_parada": 0.2488061114639914,
+      "guardada": true
+     },
+     {
+      "epoca": 36,
+      "perdida_ajuste": 0.09305947512332878,
+      "mae_ajuste": 0.24292417783809203,
+      "mae_parada": 0.24783935174634214,
+      "guardada": true
+     },
+     {
+      "epoca": 37,
+      "perdida_ajuste": 0.09298638955953345,
+      "mae_ajuste": 0.24272213910683876,
+      "mae_parada": 0.24770891978850182,
+      "guardada": true
+     },
+     {
+      "epoca": 38,
+      "perdida_ajuste": 0.0929012727133885,
+      "mae_ajuste": 0.2421846700326955,
+      "mae_parada": 0.2472526162694066,
+      "guardada": true
+     },
+     {
+      "epoca": 39,
+      "perdida_ajuste": 0.0928001454536267,
+      "mae_ajuste": 0.2417244644574418,
+      "mae_parada": 0.24674423090987954,
+      "guardada": true
+     },
+     {
+      "epoca": 40,
+      "perdida_ajuste": 0.09270476218203075,
+      "mae_ajuste": 0.24158718980982383,
+      "mae_parada": 0.24651205467126053,
+      "guardada": true
+     },
+     {
+      "epoca": 41,
+      "perdida_ajuste": 0.09262152796456262,
+      "mae_ajuste": 0.24180797406987242,
+      "mae_parada": 0.2466951261954633,
+      "guardada": false
+     },
+     {
+      "epoca": 42,
+      "perdida_ajuste": 0.09254889105124252,
+      "mae_ajuste": 0.2413568743505445,
+      "mae_parada": 0.2461362881996299,
+      "guardada": true
+     },
+     {
+      "epoca": 43,
+      "perdida_ajuste": 0.092459660504827,
+      "mae_ajuste": 0.2410310699684105,
+      "mae_parada": 0.24579615956168993,
+      "guardada": true
+     },
+     {
+      "epoca": 44,
+      "perdida_ajuste": 0.0923949262755955,
+      "mae_ajuste": 0.24088020011361175,
+      "mae_parada": 0.24577587125795172,
+      "guardada": false
+     },
+     {
+      "epoca": 45,
+      "perdida_ajuste": 0.09233911528006002,
+      "mae_ajuste": 0.24058509191076283,
+      "mae_parada": 0.24549354129178025,
+      "guardada": true
+     },
+     {
+      "epoca": 46,
+      "perdida_ajuste": 0.09227311996860743,
+      "mae_ajuste": 0.24101662074079977,
+      "mae_parada": 0.2461565254275134,
+      "guardada": false
+     },
+     {
+      "epoca": 47,
+      "perdida_ajuste": 0.09220311960979784,
+      "mae_ajuste": 0.2410034194689308,
+      "mae_parada": 0.24603406850686146,
+      "guardada": false
+     },
+     {
+      "epoca": 48,
+      "perdida_ajuste": 0.09215122341788487,
+      "mae_ajuste": 0.24051614688374665,
+      "mae_parada": 0.2455153878878699,
+      "guardada": false
+     },
+     {
+      "epoca": 49,
+      "perdida_ajuste": 0.09208155257216963,
+      "mae_ajuste": 0.24039805474956877,
+      "mae_parada": 0.24538729802348605,
+      "guardada": true
+     },
+     {
+      "epoca": 50,
+      "perdida_ajuste": 0.09204700404506504,
+      "mae_ajuste": 0.24010254908982503,
+      "mae_parada": 0.24517747776483928,
+      "guardada": true
+     },
+     {
+      "epoca": 51,
+      "perdida_ajuste": 0.09198756324107234,
+      "mae_ajuste": 0.24045673097917805,
+      "mae_parada": 0.24573798508302275,
+      "guardada": false
+     },
+     {
+      "epoca": 52,
+      "perdida_ajuste": 0.09195325386087687,
+      "mae_ajuste": 0.240085929056086,
+      "mae_parada": 0.2451608682125134,
+      "guardada": false
+     },
+     {
+      "epoca": 53,
+      "perdida_ajuste": 0.09189202050442678,
+      "mae_ajuste": 0.23970053086987547,
+      "mae_parada": 0.24504733105024054,
+      "guardada": true
+     },
+     {
+      "epoca": 54,
+      "perdida_ajuste": 0.09184131033855089,
+      "mae_ajuste": 0.23950135346404497,
+      "mae_parada": 0.2448461214395086,
+      "guardada": true
+     },
+     {
+      "epoca": 55,
+      "perdida_ajuste": 0.0917790407755947,
+      "mae_ajuste": 0.23981441604560821,
+      "mae_parada": 0.24522813718146177,
+      "guardada": false
+     },
+     {
+      "epoca": 56,
+      "perdida_ajuste": 0.09174013640039634,
+      "mae_ajuste": 0.23984141215134988,
+      "mae_parada": 0.2452579340171698,
+      "guardada": false
+     },
+     {
+      "epoca": 57,
+      "perdida_ajuste": 0.09169569282115134,
+      "mae_ajuste": 0.23930227712977548,
+      "mae_parada": 0.24474692527725395,
+      "guardada": false
+     },
+     {
+      "epoca": 58,
+      "perdida_ajuste": 0.09163098460447369,
+      "mae_ajuste": 0.23933598688158877,
+      "mae_parada": 0.2446663946793506,
+      "guardada": true
+     },
+     {
+      "epoca": 59,
+      "perdida_ajuste": 0.091594649737642,
+      "mae_ajuste": 0.2392107530455826,
+      "mae_parada": 0.2447628404410087,
+      "guardada": false
+     },
+     {
+      "epoca": 60,
+      "perdida_ajuste": 0.09154076484597438,
+      "mae_ajuste": 0.2393155501653376,
+      "mae_parada": 0.24489024283227165,
+      "guardada": false
+     }
+    ]
+   },
+   "120": {
+    "epocas_ejecutadas": 64,
+    "mejor_epoca": 58,
+    "mae_parada_historial": 0.2446663946793506,
+    "mae_parada_modelo": 0.2446663946793506,
+    "mae_ajuste_modelo": 0.23933598688158877,
+    "motivo_parada": "paciencia (detenida en la época 64)",
+    "segundos": 41.6,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11998856160452673,
+      "mae_ajuste": 0.2728623048559423,
+      "mae_parada": 0.2794683795560486,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10682114589706722,
+      "mae_ajuste": 0.26171253654451815,
+      "mae_parada": 0.2675800362601538,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10378334826634963,
+      "mae_ajuste": 0.2573493471991769,
+      "mae_parada": 0.2630775928413427,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.10165547593823053,
+      "mae_ajuste": 0.2549797151333618,
+      "mae_parada": 0.26059342845176237,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.10013084759467737,
+      "mae_ajuste": 0.25327662449748345,
+      "mae_parada": 0.2585826148707445,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.0990243895519728,
+      "mae_ajuste": 0.2524879972769106,
+      "mae_parada": 0.2575737126123704,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09816941908507712,
+      "mae_ajuste": 0.2513694157446226,
+      "mae_parada": 0.2564208202533866,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09755059225611516,
+      "mae_ajuste": 0.2509219098479223,
+      "mae_parada": 0.2558749292936458,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09709584503489593,
+      "mae_ajuste": 0.25089872028332355,
+      "mae_parada": 0.25601401191643075,
+      "guardada": false
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09670895877576238,
+      "mae_ajuste": 0.2506167637737633,
+      "mae_parada": 0.25575432698680955,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09636986265631867,
+      "mae_ajuste": 0.24975880829702077,
+      "mae_parada": 0.2548917076985811,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09609743911456554,
+      "mae_ajuste": 0.2492507511236889,
+      "mae_parada": 0.25444290888569665,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09584951858563856,
+      "mae_ajuste": 0.2486715352918654,
+      "mae_parada": 0.25391366734607856,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09563318510489616,
+      "mae_ajuste": 0.2483691758049712,
+      "mae_parada": 0.2537479886642818,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09543583966652698,
+      "mae_ajuste": 0.2480018041685453,
+      "mae_parada": 0.2532692968979839,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09527239554500537,
+      "mae_ajuste": 0.24749656735262132,
+      "mae_parada": 0.25269766442035396,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.0951179143866684,
+      "mae_ajuste": 0.24723612795985866,
+      "mae_parada": 0.25249929459163034,
+      "guardada": true
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.0949838609149215,
+      "mae_ajuste": 0.24684541633343027,
+      "mae_parada": 0.2522628539427378,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09484365149908572,
+      "mae_ajuste": 0.24633286799799803,
+      "mae_parada": 0.2517935080287305,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09468819204879335,
+      "mae_ajuste": 0.24595952455030978,
+      "mae_parada": 0.2516102559386315,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09455494551596776,
+      "mae_ajuste": 0.24598292568137603,
+      "mae_parada": 0.2516869817675852,
+      "guardada": false
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09442863763187814,
+      "mae_ajuste": 0.24565530008523284,
+      "mae_parada": 0.25127850891434395,
+      "guardada": true
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09431148472712803,
+      "mae_ajuste": 0.245607494871469,
+      "mae_parada": 0.25117900137571736,
+      "guardada": false
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09419146112448418,
+      "mae_ajuste": 0.24524240539843,
+      "mae_parada": 0.2507156820605065,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09407808702310581,
+      "mae_ajuste": 0.2454697175959425,
+      "mae_parada": 0.2509873509678259,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09396373056618454,
+      "mae_ajuste": 0.24533698064121098,
+      "mae_parada": 0.2508123251833681,
+      "guardada": false
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09385689982942987,
+      "mae_ajuste": 0.2453735892106257,
+      "mae_parada": 0.25093212823429095,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.09376379442903866,
+      "mae_ajuste": 0.24536235763497635,
+      "mae_parada": 0.25076220220098,
+      "guardada": false
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.09368206302869796,
+      "mae_ajuste": 0.24518680574986612,
+      "mae_parada": 0.25051524995861735,
+      "guardada": true
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09359482856254381,
+      "mae_ajuste": 0.2448508335683104,
+      "mae_parada": 0.2501050210670884,
+      "guardada": true
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.09349429912176223,
+      "mae_ajuste": 0.24471313115541735,
+      "mae_parada": 0.249909122115074,
+      "guardada": true
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.09341959449110812,
+      "mae_ajuste": 0.2443606640872919,
+      "mae_parada": 0.2494426473727858,
+      "guardada": true
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09331996928879312,
+      "mae_ajuste": 0.24405990958038942,
+      "mae_parada": 0.24920403122909435,
+      "guardada": true
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.0932319959559738,
+      "mae_ajuste": 0.24399430289150434,
+      "mae_parada": 0.24919093260937342,
+      "guardada": false
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.09314894688568293,
+      "mae_ajuste": 0.24366220588923534,
+      "mae_parada": 0.2488061114639914,
+      "guardada": true
+     },
+     {
+      "epoca": 36,
+      "perdida_ajuste": 0.09305947512332878,
+      "mae_ajuste": 0.24292417783809203,
+      "mae_parada": 0.24783935174634214,
+      "guardada": true
+     },
+     {
+      "epoca": 37,
+      "perdida_ajuste": 0.09298638955953345,
+      "mae_ajuste": 0.24272213910683876,
+      "mae_parada": 0.24770891978850182,
+      "guardada": true
+     },
+     {
+      "epoca": 38,
+      "perdida_ajuste": 0.0929012727133885,
+      "mae_ajuste": 0.2421846700326955,
+      "mae_parada": 0.2472526162694066,
+      "guardada": true
+     },
+     {
+      "epoca": 39,
+      "perdida_ajuste": 0.0928001454536267,
+      "mae_ajuste": 0.2417244644574418,
+      "mae_parada": 0.24674423090987954,
+      "guardada": true
+     },
+     {
+      "epoca": 40,
+      "perdida_ajuste": 0.09270476218203075,
+      "mae_ajuste": 0.24158718980982383,
+      "mae_parada": 0.24651205467126053,
+      "guardada": true
+     },
+     {
+      "epoca": 41,
+      "perdida_ajuste": 0.09262152796456262,
+      "mae_ajuste": 0.24180797406987242,
+      "mae_parada": 0.2466951261954633,
+      "guardada": false
+     },
+     {
+      "epoca": 42,
+      "perdida_ajuste": 0.09254889105124252,
+      "mae_ajuste": 0.2413568743505445,
+      "mae_parada": 0.2461362881996299,
+      "guardada": true
+     },
+     {
+      "epoca": 43,
+      "perdida_ajuste": 0.092459660504827,
+      "mae_ajuste": 0.2410310699684105,
+      "mae_parada": 0.24579615956168993,
+      "guardada": true
+     },
+     {
+      "epoca": 44,
+      "perdida_ajuste": 0.0923949262755955,
+      "mae_ajuste": 0.24088020011361175,
+      "mae_parada": 0.24577587125795172,
+      "guardada": false
+     },
+     {
+      "epoca": 45,
+      "perdida_ajuste": 0.09233911528006002,
+      "mae_ajuste": 0.24058509191076283,
+      "mae_parada": 0.24549354129178025,
+      "guardada": true
+     },
+     {
+      "epoca": 46,
+      "perdida_ajuste": 0.09227311996860743,
+      "mae_ajuste": 0.24101662074079977,
+      "mae_parada": 0.2461565254275134,
+      "guardada": false
+     },
+     {
+      "epoca": 47,
+      "perdida_ajuste": 0.09220311960979784,
+      "mae_ajuste": 0.2410034194689308,
+      "mae_parada": 0.24603406850686146,
+      "guardada": false
+     },
+     {
+      "epoca": 48,
+      "perdida_ajuste": 0.09215122341788487,
+      "mae_ajuste": 0.24051614688374665,
+      "mae_parada": 0.2455153878878699,
+      "guardada": false
+     },
+     {
+      "epoca": 49,
+      "perdida_ajuste": 0.09208155257216963,
+      "mae_ajuste": 0.24039805474956877,
+      "mae_parada": 0.24538729802348605,
+      "guardada": true
+     },
+     {
+      "epoca": 50,
+      "perdida_ajuste": 0.09204700404506504,
+      "mae_ajuste": 0.24010254908982503,
+      "mae_parada": 0.24517747776483928,
+      "guardada": true
+     },
+     {
+      "epoca": 51,
+      "perdida_ajuste": 0.09198756324107234,
+      "mae_ajuste": 0.24045673097917805,
+      "mae_parada": 0.24573798508302275,
+      "guardada": false
+     },
+     {
+      "epoca": 52,
+      "perdida_ajuste": 0.09195325386087687,
+      "mae_ajuste": 0.240085929056086,
+      "mae_parada": 0.2451608682125134,
+      "guardada": false
+     },
+     {
+      "epoca": 53,
+      "perdida_ajuste": 0.09189202050442678,
+      "mae_ajuste": 0.23970053086987547,
+      "mae_parada": 0.24504733105024054,
+      "guardada": true
+     },
+     {
+      "epoca": 54,
+      "perdida_ajuste": 0.09184131033855089,
+      "mae_ajuste": 0.23950135346404497,
+      "mae_parada": 0.2448461214395086,
+      "guardada": true
+     },
+     {
+      "epoca": 55,
+      "perdida_ajuste": 0.0917790407755947,
+      "mae_ajuste": 0.23981441604560821,
+      "mae_parada": 0.24522813718146177,
+      "guardada": false
+     },
+     {
+      "epoca": 56,
+      "perdida_ajuste": 0.09174013640039634,
+      "mae_ajuste": 0.23984141215134988,
+      "mae_parada": 0.2452579340171698,
+      "guardada": false
+     },
+     {
+      "epoca": 57,
+      "perdida_ajuste": 0.09169569282115134,
+      "mae_ajuste": 0.23930227712977548,
+      "mae_parada": 0.24474692527725395,
+      "guardada": false
+     },
+     {
+      "epoca": 58,
+      "perdida_ajuste": 0.09163098460447369,
+      "mae_ajuste": 0.23933598688158877,
+      "mae_parada": 0.2446663946793506,
+      "guardada": true
+     },
+     {
+      "epoca": 59,
+      "perdida_ajuste": 0.091594649737642,
+      "mae_ajuste": 0.2392107530455826,
+      "mae_parada": 0.2447628404410087,
+      "guardada": false
+     },
+     {
+      "epoca": 60,
+      "perdida_ajuste": 0.09154076484597438,
+      "mae_ajuste": 0.2393155501653376,
+      "mae_parada": 0.24489024283227165,
+      "guardada": false
+     },
+     {
+      "epoca": 61,
+      "perdida_ajuste": 0.09149046899246155,
+      "mae_ajuste": 0.23927235723565893,
+      "mae_parada": 0.24470982567998392,
+      "guardada": false
+     },
+     {
+      "epoca": 62,
+      "perdida_ajuste": 0.0914415088075011,
+      "mae_ajuste": 0.2392167426195493,
+      "mae_parada": 0.2447886591110838,
+      "guardada": false
+     },
+     {
+      "epoca": 63,
+      "perdida_ajuste": 0.09140139019593436,
+      "mae_ajuste": 0.23953710928735067,
+      "mae_parada": 0.24515108068259292,
+      "guardada": false
+     },
+     {
+      "epoca": 64,
+      "perdida_ajuste": 0.09134453813084303,
+      "mae_ajuste": 0.23930192372541495,
+      "mae_parada": 0.24485878606254874,
+      "guardada": false
+     }
+    ]
+   },
+   "prefijo_identico": true,
+   "comparten_resultado": false
+  },
+  "20261025": {
+   "60": {
+    "epocas_ejecutadas": 35,
+    "mejor_epoca": 29,
+    "mae_parada_historial": 0.2515738049342366,
+    "mae_parada_modelo": 0.2515738049342366,
+    "mae_ajuste_modelo": 0.24676692913085327,
+    "motivo_parada": "paciencia (detenida en la época 35)",
+    "segundos": 20.4,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.13309565605170054,
+      "mae_ajuste": 0.2759956154903184,
+      "mae_parada": 0.2821331262837727,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10849366559394087,
+      "mae_ajuste": 0.2732007327008074,
+      "mae_parada": 0.27996495712045855,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10492482814711336,
+      "mae_ajuste": 0.2687590674368613,
+      "mae_parada": 0.2739016737374231,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.1023243599037844,
+      "mae_ajuste": 0.26383041013930747,
+      "mae_parada": 0.26807271538350685,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.10048979615113302,
+      "mae_ajuste": 0.2602817920555529,
+      "mae_parada": 0.26428128552459856,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.09932763477183326,
+      "mae_ajuste": 0.25798213778739854,
+      "mae_parada": 0.26202652465625725,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09857659139680505,
+      "mae_ajuste": 0.25701897106572713,
+      "mae_parada": 0.26097780121969966,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09799581540467463,
+      "mae_ajuste": 0.2556691791135808,
+      "mae_parada": 0.2599442731267623,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09753619055666249,
+      "mae_ajuste": 0.2551894728490074,
+      "mae_parada": 0.2594726371120776,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09711068819017273,
+      "mae_ajuste": 0.2540249394054326,
+      "mae_parada": 0.25856212603370743,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09673266671469952,
+      "mae_ajuste": 0.253470625292464,
+      "mae_parada": 0.258230032400755,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09640584737888089,
+      "mae_ajuste": 0.25288580594875054,
+      "mae_parada": 0.25777492935531116,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09611795128512042,
+      "mae_ajuste": 0.25276427747346825,
+      "mae_parada": 0.257501775101029,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.0958229835851329,
+      "mae_ajuste": 0.25190945697922557,
+      "mae_parada": 0.2567503950548185,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09551506700136163,
+      "mae_ajuste": 0.25125591810830494,
+      "mae_parada": 0.2563355601243754,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09523189236466471,
+      "mae_ajuste": 0.2502067402908128,
+      "mae_parada": 0.25506309792285126,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09495705992312399,
+      "mae_ajuste": 0.2500961815780802,
+      "mae_parada": 0.25477419123324063,
+      "guardada": true
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09473793526881445,
+      "mae_ajuste": 0.2495842122484045,
+      "mae_parada": 0.2543460022547748,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09455188674321399,
+      "mae_ajuste": 0.24938224019810507,
+      "mae_parada": 0.25416347614153645,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09439696954258361,
+      "mae_ajuste": 0.24874026253506948,
+      "mae_parada": 0.25356193066889715,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09423202901109387,
+      "mae_ajuste": 0.24809386939507483,
+      "mae_parada": 0.2528404916532988,
+      "guardada": true
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09407519543952225,
+      "mae_ajuste": 0.24797169807517822,
+      "mae_parada": 0.2527334762828792,
+      "guardada": true
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09391259454905365,
+      "mae_ajuste": 0.24747629043722225,
+      "mae_parada": 0.2522025344485783,
+      "guardada": true
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09379416824728791,
+      "mae_ajuste": 0.24721980078002476,
+      "mae_parada": 0.2519201428438676,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09366535080616377,
+      "mae_ajuste": 0.24728024067601273,
+      "mae_parada": 0.2519900289838918,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09355585563154747,
+      "mae_ajuste": 0.24696224188317437,
+      "mae_parada": 0.25167892491293226,
+      "guardada": true
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09345509616895917,
+      "mae_ajuste": 0.2469578377268811,
+      "mae_parada": 0.2517214847965762,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.0933476517222936,
+      "mae_ajuste": 0.2468146440915981,
+      "mae_parada": 0.2516260533687981,
+      "guardada": false
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.09324916553311939,
+      "mae_ajuste": 0.24676692913085327,
+      "mae_parada": 0.2515738049342366,
+      "guardada": true
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09314922830524011,
+      "mae_ajuste": 0.24720799313748026,
+      "mae_parada": 0.25205783342621735,
+      "guardada": false
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.0930673990594536,
+      "mae_ajuste": 0.24747217513656533,
+      "mae_parada": 0.2524654096120257,
+      "guardada": false
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.0929945469569458,
+      "mae_ajuste": 0.24727177662848843,
+      "mae_parada": 0.2521928956200346,
+      "guardada": false
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09289761601800345,
+      "mae_ajuste": 0.24745664486997138,
+      "mae_parada": 0.25246923559537027,
+      "guardada": false
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.09283204466983386,
+      "mae_ajuste": 0.24744599526576788,
+      "mae_parada": 0.25256909917730935,
+      "guardada": false
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.09275684013417398,
+      "mae_ajuste": 0.24708595594375984,
+      "mae_parada": 0.2521546586873727,
+      "guardada": false
+     }
+    ]
+   },
+   "120": {
+    "epocas_ejecutadas": 35,
+    "mejor_epoca": 29,
+    "mae_parada_historial": 0.2515738049342366,
+    "mae_parada_modelo": 0.2515738049342366,
+    "mae_ajuste_modelo": 0.24676692913085327,
+    "motivo_parada": "paciencia (detenida en la época 35)",
+    "segundos": 21.3,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.13309565605170054,
+      "mae_ajuste": 0.2759956154903184,
+      "mae_parada": 0.2821331262837727,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10849366559394087,
+      "mae_ajuste": 0.2732007327008074,
+      "mae_parada": 0.27996495712045855,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10492482814711336,
+      "mae_ajuste": 0.2687590674368613,
+      "mae_parada": 0.2739016737374231,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.1023243599037844,
+      "mae_ajuste": 0.26383041013930747,
+      "mae_parada": 0.26807271538350685,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.10048979615113302,
+      "mae_ajuste": 0.2602817920555529,
+      "mae_parada": 0.26428128552459856,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.09932763477183326,
+      "mae_ajuste": 0.25798213778739854,
+      "mae_parada": 0.26202652465625725,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09857659139680505,
+      "mae_ajuste": 0.25701897106572713,
+      "mae_parada": 0.26097780121969966,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09799581540467463,
+      "mae_ajuste": 0.2556691791135808,
+      "mae_parada": 0.2599442731267623,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09753619055666249,
+      "mae_ajuste": 0.2551894728490074,
+      "mae_parada": 0.2594726371120776,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09711068819017273,
+      "mae_ajuste": 0.2540249394054326,
+      "mae_parada": 0.25856212603370743,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09673266671469952,
+      "mae_ajuste": 0.253470625292464,
+      "mae_parada": 0.258230032400755,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09640584737888089,
+      "mae_ajuste": 0.25288580594875054,
+      "mae_parada": 0.25777492935531116,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09611795128512042,
+      "mae_ajuste": 0.25276427747346825,
+      "mae_parada": 0.257501775101029,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.0958229835851329,
+      "mae_ajuste": 0.25190945697922557,
+      "mae_parada": 0.2567503950548185,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09551506700136163,
+      "mae_ajuste": 0.25125591810830494,
+      "mae_parada": 0.2563355601243754,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.09523189236466471,
+      "mae_ajuste": 0.2502067402908128,
+      "mae_parada": 0.25506309792285126,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09495705992312399,
+      "mae_ajuste": 0.2500961815780802,
+      "mae_parada": 0.25477419123324063,
+      "guardada": true
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09473793526881445,
+      "mae_ajuste": 0.2495842122484045,
+      "mae_parada": 0.2543460022547748,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09455188674321399,
+      "mae_ajuste": 0.24938224019810507,
+      "mae_parada": 0.25416347614153645,
+      "guardada": true
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09439696954258361,
+      "mae_ajuste": 0.24874026253506948,
+      "mae_parada": 0.25356193066889715,
+      "guardada": true
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09423202901109387,
+      "mae_ajuste": 0.24809386939507483,
+      "mae_parada": 0.2528404916532988,
+      "guardada": true
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09407519543952225,
+      "mae_ajuste": 0.24797169807517822,
+      "mae_parada": 0.2527334762828792,
+      "guardada": true
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09391259454905365,
+      "mae_ajuste": 0.24747629043722225,
+      "mae_parada": 0.2522025344485783,
+      "guardada": true
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.09379416824728791,
+      "mae_ajuste": 0.24721980078002476,
+      "mae_parada": 0.2519201428438676,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09366535080616377,
+      "mae_ajuste": 0.24728024067601273,
+      "mae_parada": 0.2519900289838918,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.09355585563154747,
+      "mae_ajuste": 0.24696224188317437,
+      "mae_parada": 0.25167892491293226,
+      "guardada": true
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09345509616895917,
+      "mae_ajuste": 0.2469578377268811,
+      "mae_parada": 0.2517214847965762,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.0933476517222936,
+      "mae_ajuste": 0.2468146440915981,
+      "mae_parada": 0.2516260533687981,
+      "guardada": false
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.09324916553311939,
+      "mae_ajuste": 0.24676692913085327,
+      "mae_parada": 0.2515738049342366,
+      "guardada": true
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09314922830524011,
+      "mae_ajuste": 0.24720799313748026,
+      "mae_parada": 0.25205783342621735,
+      "guardada": false
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.0930673990594536,
+      "mae_ajuste": 0.24747217513656533,
+      "mae_parada": 0.2524654096120257,
+      "guardada": false
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.0929945469569458,
+      "mae_ajuste": 0.24727177662848843,
+      "mae_parada": 0.2521928956200346,
+      "guardada": false
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09289761601800345,
+      "mae_ajuste": 0.24745664486997138,
+      "mae_parada": 0.25246923559537027,
+      "guardada": false
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.09283204466983386,
+      "mae_ajuste": 0.24744599526576788,
+      "mae_parada": 0.25256909917730935,
+      "guardada": false
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.09275684013417398,
+      "mae_ajuste": 0.24708595594375984,
+      "mae_parada": 0.2521546586873727,
+      "guardada": false
+     }
+    ]
+   },
+   "prefijo_identico": true,
+   "comparten_resultado": true
+  },
+  "20261026": {
+   "60": {
+    "epocas_ejecutadas": 60,
+    "mejor_epoca": 55,
+    "mae_parada_historial": 0.24420299389537903,
+    "mae_parada_modelo": 0.24420299389537903,
+    "mae_ajuste_modelo": 0.23926463977676846,
+    "motivo_parada": "límite de 60 épocas",
+    "segundos": 35.6,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11810608321946292,
+      "mae_ajuste": 0.27591783169008494,
+      "mae_parada": 0.2834304013466489,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10727882610085879,
+      "mae_ajuste": 0.2610500709916824,
+      "mae_parada": 0.2670731582132972,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10401164791583971,
+      "mae_ajuste": 0.2566337287256053,
+      "mae_parada": 0.2623855281371392,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.1014997986140063,
+      "mae_ajuste": 0.25267801984772903,
+      "mae_parada": 0.25823892316538605,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09961831448850206,
+      "mae_ajuste": 0.24931599776118932,
+      "mae_parada": 0.25473669275609795,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.0984982514120035,
+      "mae_ajuste": 0.2474262595977114,
+      "mae_parada": 0.2529141592420966,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09777909971950985,
+      "mae_ajuste": 0.24694991044379022,
+      "mae_parada": 0.2520281606794474,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09726623094244878,
+      "mae_ajuste": 0.2459289080336833,
+      "mae_parada": 0.2510991296121652,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09679871004624503,
+      "mae_ajuste": 0.2453079821433579,
+      "mae_parada": 0.2503731028641283,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09638621674116604,
+      "mae_ajuste": 0.24473847223363354,
+      "mae_parada": 0.249507889864395,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09605454698516723,
+      "mae_ajuste": 0.2442432726343321,
+      "mae_parada": 0.24907550922528734,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09575993032256892,
+      "mae_ajuste": 0.24402627240449748,
+      "mae_parada": 0.24869076648821004,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09552498779045854,
+      "mae_ajuste": 0.24367942377135693,
+      "mae_parada": 0.24830920775127407,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09532063021984971,
+      "mae_ajuste": 0.24333661512338792,
+      "mae_parada": 0.24794864761471944,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09512204989839167,
+      "mae_ajuste": 0.24316282939446532,
+      "mae_parada": 0.24771843612177458,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.094975781546408,
+      "mae_ajuste": 0.24300849824167428,
+      "mae_parada": 0.24755770032558913,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09482422643231712,
+      "mae_ajuste": 0.24292347722529203,
+      "mae_parada": 0.24746373457374654,
+      "guardada": false
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09469071220679678,
+      "mae_ajuste": 0.2428069248596951,
+      "mae_parada": 0.24739133645707062,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09454905262881678,
+      "mae_ajuste": 0.24278171246705865,
+      "mae_parada": 0.24738345959813837,
+      "guardada": false
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09442869373556173,
+      "mae_ajuste": 0.24256899623093006,
+      "mae_parada": 0.24731675763571753,
+      "guardada": false
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09431785596211965,
+      "mae_ajuste": 0.24249143164071243,
+      "mae_parada": 0.24723194822074812,
+      "guardada": true
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09420765393576659,
+      "mae_ajuste": 0.24242996180729368,
+      "mae_parada": 0.2472196580866524,
+      "guardada": false
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09411553554483242,
+      "mae_ajuste": 0.2423551840808719,
+      "mae_parada": 0.24713884305810044,
+      "guardada": false
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.0940081158011999,
+      "mae_ajuste": 0.24225730956367783,
+      "mae_parada": 0.24705949912972436,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09390030170763165,
+      "mae_ajuste": 0.24237195173253415,
+      "mae_parada": 0.2471974102342197,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.0938093478191745,
+      "mae_ajuste": 0.24221981537437842,
+      "mae_parada": 0.24704111243145782,
+      "guardada": false
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09372267578101537,
+      "mae_ajuste": 0.24213107511109563,
+      "mae_parada": 0.24700180884328535,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.0936358921834565,
+      "mae_ajuste": 0.24212586328923644,
+      "mae_parada": 0.24710384052972081,
+      "guardada": false
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.09354810768625406,
+      "mae_ajuste": 0.24186565104762933,
+      "mae_parada": 0.24682388688803442,
+      "guardada": true
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09346644290152506,
+      "mae_ajuste": 0.24163402782905977,
+      "mae_parada": 0.24660760232827736,
+      "guardada": true
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.09339889291799289,
+      "mae_ajuste": 0.24164311010182735,
+      "mae_parada": 0.24654990837351132,
+      "guardada": false
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.09333080436281804,
+      "mae_ajuste": 0.241769952491887,
+      "mae_parada": 0.24666682415783084,
+      "guardada": false
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09326788691311033,
+      "mae_ajuste": 0.24162856735788196,
+      "mae_parada": 0.24660501463649404,
+      "guardada": false
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.09318049905825403,
+      "mae_ajuste": 0.24149341668626761,
+      "mae_parada": 0.24635987092814057,
+      "guardada": true
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.0931255167924761,
+      "mae_ajuste": 0.24148994538305757,
+      "mae_parada": 0.24643408457739255,
+      "guardada": false
+     },
+     {
+      "epoca": 36,
+      "perdida_ajuste": 0.09305785885460595,
+      "mae_ajuste": 0.24135291504059334,
+      "mae_parada": 0.24633855056949486,
+      "guardada": false
+     },
+     {
+      "epoca": 37,
+      "perdida_ajuste": 0.09301575259380047,
+      "mae_ajuste": 0.24148977509589542,
+      "mae_parada": 0.2464873735992761,
+      "guardada": false
+     },
+     {
+      "epoca": 38,
+      "perdida_ajuste": 0.09295926015841786,
+      "mae_ajuste": 0.24131429895102752,
+      "mae_parada": 0.24626701207606255,
+      "guardada": false
+     },
+     {
+      "epoca": 39,
+      "perdida_ajuste": 0.09290499255510366,
+      "mae_ajuste": 0.24132379864738954,
+      "mae_parada": 0.24616256672233147,
+      "guardada": true
+     },
+     {
+      "epoca": 40,
+      "perdida_ajuste": 0.09285877463093344,
+      "mae_ajuste": 0.24124287040959158,
+      "mae_parada": 0.2461364083854111,
+      "guardada": false
+     },
+     {
+      "epoca": 41,
+      "perdida_ajuste": 0.09278791559937982,
+      "mae_ajuste": 0.2411320012192742,
+      "mae_parada": 0.2460702820714136,
+      "guardada": false
+     },
+     {
+      "epoca": 42,
+      "perdida_ajuste": 0.09274398832196638,
+      "mae_ajuste": 0.24088566860149188,
+      "mae_parada": 0.2458475755554305,
+      "guardada": true
+     },
+     {
+      "epoca": 43,
+      "perdida_ajuste": 0.09269936028297317,
+      "mae_ajuste": 0.24091460203082224,
+      "mae_parada": 0.245823811647474,
+      "guardada": false
+     },
+     {
+      "epoca": 44,
+      "perdida_ajuste": 0.0926345385029147,
+      "mae_ajuste": 0.240674301036891,
+      "mae_parada": 0.2456477333589745,
+      "guardada": true
+     },
+     {
+      "epoca": 45,
+      "perdida_ajuste": 0.09259094453058433,
+      "mae_ajuste": 0.24074894950647707,
+      "mae_parada": 0.24564317906528294,
+      "guardada": false
+     },
+     {
+      "epoca": 46,
+      "perdida_ajuste": 0.09254329318385374,
+      "mae_ajuste": 0.2402499340154551,
+      "mae_parada": 0.24525451989368854,
+      "guardada": true
+     },
+     {
+      "epoca": 47,
+      "perdida_ajuste": 0.09249934702303737,
+      "mae_ajuste": 0.24016333936358136,
+      "mae_parada": 0.2451851967726356,
+      "guardada": false
+     },
+     {
+      "epoca": 48,
+      "perdida_ajuste": 0.09244019273363696,
+      "mae_ajuste": 0.23991732738608523,
+      "mae_parada": 0.24498588656147996,
+      "guardada": true
+     },
+     {
+      "epoca": 49,
+      "perdida_ajuste": 0.09240160444456498,
+      "mae_ajuste": 0.24010072537721983,
+      "mae_parada": 0.2451218304423139,
+      "guardada": false
+     },
+     {
+      "epoca": 50,
+      "perdida_ajuste": 0.092356621626215,
+      "mae_ajuste": 0.2400033206185311,
+      "mae_parada": 0.24489326966849248,
+      "guardada": false
+     },
+     {
+      "epoca": 51,
+      "perdida_ajuste": 0.09231686476553011,
+      "mae_ajuste": 0.23979590915543328,
+      "mae_parada": 0.24491614614633989,
+      "guardada": false
+     },
+     {
+      "epoca": 52,
+      "perdida_ajuste": 0.09227020378798181,
+      "mae_ajuste": 0.23946493385084153,
+      "mae_parada": 0.2444354208331892,
+      "guardada": true
+     },
+     {
+      "epoca": 53,
+      "perdida_ajuste": 0.09221731792556719,
+      "mae_ajuste": 0.23957306433404896,
+      "mae_parada": 0.24462036950455227,
+      "guardada": false
+     },
+     {
+      "epoca": 54,
+      "perdida_ajuste": 0.09218130707624271,
+      "mae_ajuste": 0.23952214346063075,
+      "mae_parada": 0.2445486837032402,
+      "guardada": false
+     },
+     {
+      "epoca": 55,
+      "perdida_ajuste": 0.09213053651327466,
+      "mae_ajuste": 0.23926463977676846,
+      "mae_parada": 0.24420299389537903,
+      "guardada": true
+     },
+     {
+      "epoca": 56,
+      "perdida_ajuste": 0.09207765112816893,
+      "mae_ajuste": 0.23941796656051886,
+      "mae_parada": 0.2445645310318446,
+      "guardada": false
+     },
+     {
+      "epoca": 57,
+      "perdida_ajuste": 0.09205155713911728,
+      "mae_ajuste": 0.23940468747199725,
+      "mae_parada": 0.24442558523531757,
+      "guardada": false
+     },
+     {
+      "epoca": 58,
+      "perdida_ajuste": 0.09203137315532074,
+      "mae_ajuste": 0.23938464960438693,
+      "mae_parada": 0.2443058872596328,
+      "guardada": false
+     },
+     {
+      "epoca": 59,
+      "perdida_ajuste": 0.09196883028049123,
+      "mae_ajuste": 0.23932066663851703,
+      "mae_parada": 0.24421015008183394,
+      "guardada": false
+     },
+     {
+      "epoca": 60,
+      "perdida_ajuste": 0.09194088959559381,
+      "mae_ajuste": 0.23961319798756964,
+      "mae_parada": 0.24437921986704403,
+      "guardada": false
+     }
+    ]
+   },
+   "120": {
+    "epocas_ejecutadas": 61,
+    "mejor_epoca": 55,
+    "mae_parada_historial": 0.24420299389537903,
+    "mae_parada_modelo": 0.24420299389537903,
+    "mae_ajuste_modelo": 0.23926463977676846,
+    "motivo_parada": "paciencia (detenida en la época 61)",
+    "segundos": 36.8,
+    "historial": [
+     {
+      "epoca": 1,
+      "perdida_ajuste": 0.11810608321946292,
+      "mae_ajuste": 0.27591783169008494,
+      "mae_parada": 0.2834304013466489,
+      "guardada": true
+     },
+     {
+      "epoca": 2,
+      "perdida_ajuste": 0.10727882610085879,
+      "mae_ajuste": 0.2610500709916824,
+      "mae_parada": 0.2670731582132972,
+      "guardada": true
+     },
+     {
+      "epoca": 3,
+      "perdida_ajuste": 0.10401164791583971,
+      "mae_ajuste": 0.2566337287256053,
+      "mae_parada": 0.2623855281371392,
+      "guardada": true
+     },
+     {
+      "epoca": 4,
+      "perdida_ajuste": 0.1014997986140063,
+      "mae_ajuste": 0.25267801984772903,
+      "mae_parada": 0.25823892316538605,
+      "guardada": true
+     },
+     {
+      "epoca": 5,
+      "perdida_ajuste": 0.09961831448850206,
+      "mae_ajuste": 0.24931599776118932,
+      "mae_parada": 0.25473669275609795,
+      "guardada": true
+     },
+     {
+      "epoca": 6,
+      "perdida_ajuste": 0.0984982514120035,
+      "mae_ajuste": 0.2474262595977114,
+      "mae_parada": 0.2529141592420966,
+      "guardada": true
+     },
+     {
+      "epoca": 7,
+      "perdida_ajuste": 0.09777909971950985,
+      "mae_ajuste": 0.24694991044379022,
+      "mae_parada": 0.2520281606794474,
+      "guardada": true
+     },
+     {
+      "epoca": 8,
+      "perdida_ajuste": 0.09726623094244878,
+      "mae_ajuste": 0.2459289080336833,
+      "mae_parada": 0.2510991296121652,
+      "guardada": true
+     },
+     {
+      "epoca": 9,
+      "perdida_ajuste": 0.09679871004624503,
+      "mae_ajuste": 0.2453079821433579,
+      "mae_parada": 0.2503731028641283,
+      "guardada": true
+     },
+     {
+      "epoca": 10,
+      "perdida_ajuste": 0.09638621674116604,
+      "mae_ajuste": 0.24473847223363354,
+      "mae_parada": 0.249507889864395,
+      "guardada": true
+     },
+     {
+      "epoca": 11,
+      "perdida_ajuste": 0.09605454698516723,
+      "mae_ajuste": 0.2442432726343321,
+      "mae_parada": 0.24907550922528734,
+      "guardada": true
+     },
+     {
+      "epoca": 12,
+      "perdida_ajuste": 0.09575993032256892,
+      "mae_ajuste": 0.24402627240449748,
+      "mae_parada": 0.24869076648821004,
+      "guardada": true
+     },
+     {
+      "epoca": 13,
+      "perdida_ajuste": 0.09552498779045854,
+      "mae_ajuste": 0.24367942377135693,
+      "mae_parada": 0.24830920775127407,
+      "guardada": true
+     },
+     {
+      "epoca": 14,
+      "perdida_ajuste": 0.09532063021984971,
+      "mae_ajuste": 0.24333661512338792,
+      "mae_parada": 0.24794864761471944,
+      "guardada": true
+     },
+     {
+      "epoca": 15,
+      "perdida_ajuste": 0.09512204989839167,
+      "mae_ajuste": 0.24316282939446532,
+      "mae_parada": 0.24771843612177458,
+      "guardada": true
+     },
+     {
+      "epoca": 16,
+      "perdida_ajuste": 0.094975781546408,
+      "mae_ajuste": 0.24300849824167428,
+      "mae_parada": 0.24755770032558913,
+      "guardada": true
+     },
+     {
+      "epoca": 17,
+      "perdida_ajuste": 0.09482422643231712,
+      "mae_ajuste": 0.24292347722529203,
+      "mae_parada": 0.24746373457374654,
+      "guardada": false
+     },
+     {
+      "epoca": 18,
+      "perdida_ajuste": 0.09469071220679678,
+      "mae_ajuste": 0.2428069248596951,
+      "mae_parada": 0.24739133645707062,
+      "guardada": true
+     },
+     {
+      "epoca": 19,
+      "perdida_ajuste": 0.09454905262881678,
+      "mae_ajuste": 0.24278171246705865,
+      "mae_parada": 0.24738345959813837,
+      "guardada": false
+     },
+     {
+      "epoca": 20,
+      "perdida_ajuste": 0.09442869373556173,
+      "mae_ajuste": 0.24256899623093006,
+      "mae_parada": 0.24731675763571753,
+      "guardada": false
+     },
+     {
+      "epoca": 21,
+      "perdida_ajuste": 0.09431785596211965,
+      "mae_ajuste": 0.24249143164071243,
+      "mae_parada": 0.24723194822074812,
+      "guardada": true
+     },
+     {
+      "epoca": 22,
+      "perdida_ajuste": 0.09420765393576659,
+      "mae_ajuste": 0.24242996180729368,
+      "mae_parada": 0.2472196580866524,
+      "guardada": false
+     },
+     {
+      "epoca": 23,
+      "perdida_ajuste": 0.09411553554483242,
+      "mae_ajuste": 0.2423551840808719,
+      "mae_parada": 0.24713884305810044,
+      "guardada": false
+     },
+     {
+      "epoca": 24,
+      "perdida_ajuste": 0.0940081158011999,
+      "mae_ajuste": 0.24225730956367783,
+      "mae_parada": 0.24705949912972436,
+      "guardada": true
+     },
+     {
+      "epoca": 25,
+      "perdida_ajuste": 0.09390030170763165,
+      "mae_ajuste": 0.24237195173253415,
+      "mae_parada": 0.2471974102342197,
+      "guardada": false
+     },
+     {
+      "epoca": 26,
+      "perdida_ajuste": 0.0938093478191745,
+      "mae_ajuste": 0.24221981537437842,
+      "mae_parada": 0.24704111243145782,
+      "guardada": false
+     },
+     {
+      "epoca": 27,
+      "perdida_ajuste": 0.09372267578101537,
+      "mae_ajuste": 0.24213107511109563,
+      "mae_parada": 0.24700180884328535,
+      "guardada": false
+     },
+     {
+      "epoca": 28,
+      "perdida_ajuste": 0.0936358921834565,
+      "mae_ajuste": 0.24212586328923644,
+      "mae_parada": 0.24710384052972081,
+      "guardada": false
+     },
+     {
+      "epoca": 29,
+      "perdida_ajuste": 0.09354810768625406,
+      "mae_ajuste": 0.24186565104762933,
+      "mae_parada": 0.24682388688803442,
+      "guardada": true
+     },
+     {
+      "epoca": 30,
+      "perdida_ajuste": 0.09346644290152506,
+      "mae_ajuste": 0.24163402782905977,
+      "mae_parada": 0.24660760232827736,
+      "guardada": true
+     },
+     {
+      "epoca": 31,
+      "perdida_ajuste": 0.09339889291799289,
+      "mae_ajuste": 0.24164311010182735,
+      "mae_parada": 0.24654990837351132,
+      "guardada": false
+     },
+     {
+      "epoca": 32,
+      "perdida_ajuste": 0.09333080436281804,
+      "mae_ajuste": 0.241769952491887,
+      "mae_parada": 0.24666682415783084,
+      "guardada": false
+     },
+     {
+      "epoca": 33,
+      "perdida_ajuste": 0.09326788691311033,
+      "mae_ajuste": 0.24162856735788196,
+      "mae_parada": 0.24660501463649404,
+      "guardada": false
+     },
+     {
+      "epoca": 34,
+      "perdida_ajuste": 0.09318049905825403,
+      "mae_ajuste": 0.24149341668626761,
+      "mae_parada": 0.24635987092814057,
+      "guardada": true
+     },
+     {
+      "epoca": 35,
+      "perdida_ajuste": 0.0931255167924761,
+      "mae_ajuste": 0.24148994538305757,
+      "mae_parada": 0.24643408457739255,
+      "guardada": false
+     },
+     {
+      "epoca": 36,
+      "perdida_ajuste": 0.09305785885460595,
+      "mae_ajuste": 0.24135291504059334,
+      "mae_parada": 0.24633855056949486,
+      "guardada": false
+     },
+     {
+      "epoca": 37,
+      "perdida_ajuste": 0.09301575259380047,
+      "mae_ajuste": 0.24148977509589542,
+      "mae_parada": 0.2464873735992761,
+      "guardada": false
+     },
+     {
+      "epoca": 38,
+      "perdida_ajuste": 0.09295926015841786,
+      "mae_ajuste": 0.24131429895102752,
+      "mae_parada": 0.24626701207606255,
+      "guardada": false
+     },
+     {
+      "epoca": 39,
+      "perdida_ajuste": 0.09290499255510366,
+      "mae_ajuste": 0.24132379864738954,
+      "mae_parada": 0.24616256672233147,
+      "guardada": true
+     },
+     {
+      "epoca": 40,
+      "perdida_ajuste": 0.09285877463093344,
+      "mae_ajuste": 0.24124287040959158,
+      "mae_parada": 0.2461364083854111,
+      "guardada": false
+     },
+     {
+      "epoca": 41,
+      "perdida_ajuste": 0.09278791559937982,
+      "mae_ajuste": 0.2411320012192742,
+      "mae_parada": 0.2460702820714136,
+      "guardada": false
+     },
+     {
+      "epoca": 42,
+      "perdida_ajuste": 0.09274398832196638,
+      "mae_ajuste": 0.24088566860149188,
+      "mae_parada": 0.2458475755554305,
+      "guardada": true
+     },
+     {
+      "epoca": 43,
+      "perdida_ajuste": 0.09269936028297317,
+      "mae_ajuste": 0.24091460203082224,
+      "mae_parada": 0.245823811647474,
+      "guardada": false
+     },
+     {
+      "epoca": 44,
+      "perdida_ajuste": 0.0926345385029147,
+      "mae_ajuste": 0.240674301036891,
+      "mae_parada": 0.2456477333589745,
+      "guardada": true
+     },
+     {
+      "epoca": 45,
+      "perdida_ajuste": 0.09259094453058433,
+      "mae_ajuste": 0.24074894950647707,
+      "mae_parada": 0.24564317906528294,
+      "guardada": false
+     },
+     {
+      "epoca": 46,
+      "perdida_ajuste": 0.09254329318385374,
+      "mae_ajuste": 0.2402499340154551,
+      "mae_parada": 0.24525451989368854,
+      "guardada": true
+     },
+     {
+      "epoca": 47,
+      "perdida_ajuste": 0.09249934702303737,
+      "mae_ajuste": 0.24016333936358136,
+      "mae_parada": 0.2451851967726356,
+      "guardada": false
+     },
+     {
+      "epoca": 48,
+      "perdida_ajuste": 0.09244019273363696,
+      "mae_ajuste": 0.23991732738608523,
+      "mae_parada": 0.24498588656147996,
+      "guardada": true
+     },
+     {
+      "epoca": 49,
+      "perdida_ajuste": 0.09240160444456498,
+      "mae_ajuste": 0.24010072537721983,
+      "mae_parada": 0.2451218304423139,
+      "guardada": false
+     },
+     {
+      "epoca": 50,
+      "perdida_ajuste": 0.092356621626215,
+      "mae_ajuste": 0.2400033206185311,
+      "mae_parada": 0.24489326966849248,
+      "guardada": false
+     },
+     {
+      "epoca": 51,
+      "perdida_ajuste": 0.09231686476553011,
+      "mae_ajuste": 0.23979590915543328,
+      "mae_parada": 0.24491614614633989,
+      "guardada": false
+     },
+     {
+      "epoca": 52,
+      "perdida_ajuste": 0.09227020378798181,
+      "mae_ajuste": 0.23946493385084153,
+      "mae_parada": 0.2444354208331892,
+      "guardada": true
+     },
+     {
+      "epoca": 53,
+      "perdida_ajuste": 0.09221731792556719,
+      "mae_ajuste": 0.23957306433404896,
+      "mae_parada": 0.24462036950455227,
+      "guardada": false
+     },
+     {
+      "epoca": 54,
+      "perdida_ajuste": 0.09218130707624271,
+      "mae_ajuste": 0.23952214346063075,
+      "mae_parada": 0.2445486837032402,
+      "guardada": false
+     },
+     {
+      "epoca": 55,
+      "perdida_ajuste": 0.09213053651327466,
+      "mae_ajuste": 0.23926463977676846,
+      "mae_parada": 0.24420299389537903,
+      "guardada": true
+     },
+     {
+      "epoca": 56,
+      "perdida_ajuste": 0.09207765112816893,
+      "mae_ajuste": 0.23941796656051886,
+      "mae_parada": 0.2445645310318446,
+      "guardada": false
+     },
+     {
+      "epoca": 57,
+      "perdida_ajuste": 0.09205155713911728,
+      "mae_ajuste": 0.23940468747199725,
+      "mae_parada": 0.24442558523531757,
+      "guardada": false
+     },
+     {
+      "epoca": 58,
+      "perdida_ajuste": 0.09203137315532074,
+      "mae_ajuste": 0.23938464960438693,
+      "mae_parada": 0.2443058872596328,
+      "guardada": false
+     },
+     {
+      "epoca": 59,
+      "perdida_ajuste": 0.09196883028049123,
+      "mae_ajuste": 0.23932066663851703,
+      "mae_parada": 0.24421015008183394,
+      "guardada": false
+     },
+     {
+      "epoca": 60,
+      "perdida_ajuste": 0.09194088959559381,
+      "mae_ajuste": 0.23961319798756964,
+      "mae_parada": 0.24437921986704403,
+      "guardada": false
+     },
+     {
+      "epoca": 61,
+      "perdida_ajuste": 0.09187366209510925,
+      "mae_ajuste": 0.23936413463814113,
+      "mae_parada": 0.2441088136855553,
+      "guardada": false
+     }
+    ]
+   },
+   "prefijo_identico": true,
+   "comparten_resultado": false
+  }
+ },
+ "segundos_total": 342.5,
+ "cotejo_historico_60": {
+  "20261021": {
+   "epocas": [
+    26,
+    26
+   ],
+   "mejor_epoca": [
+    20,
+    20
+   ],
+   "mae_parada": [
+    0.2504559197648356,
+    0.2504559197648356
+   ],
+   "dif_mae_parada": 0.0,
+   "historial_identico": true,
+   "ok": true
+  },
+  "20261022": {
+   "epocas": [
+    60,
+    60
+   ],
+   "mejor_epoca": [
+    60,
+    60
+   ],
+   "mae_parada": [
+    0.2488037449581153,
+    0.2488037449581153
+   ],
+   "dif_mae_parada": 0.0,
+   "dif_mae_ajuste": 0.0,
+   "ok": true
+  },
+  "20261023": {
+   "epocas": [
+    21,
+    21
+   ],
+   "mejor_epoca": [
+    15,
+    15
+   ],
+   "mae_parada": [
+    0.24870420173145255,
+    0.24870420173145255
+   ],
+   "dif_mae_parada": 0.0,
+   "dif_mae_ajuste": 0.0,
+   "ok": true
+  },
+  "20261024": {
+   "epocas": [
+    60,
+    60
+   ],
+   "mejor_epoca": [
+    58,
+    58
+   ],
+   "mae_parada": [
+    0.2446663946793506,
+    0.2446663946793506
+   ],
+   "dif_mae_parada": 0.0,
+   "dif_mae_ajuste": 0.0,
+   "ok": true
+  },
+  "20261025": {
+   "epocas": [
+    35,
+    35
+   ],
+   "mejor_epoca": [
+    29,
+    29
+   ],
+   "mae_parada": [
+    0.2515738049342366,
+    0.2515738049342366
+   ],
+   "dif_mae_parada": 0.0,
+   "dif_mae_ajuste": 0.0,
+   "ok": true
+  },
+  "20261026": {
+   "epocas": [
+    60,
+    60
+   ],
+   "mejor_epoca": [
+    55,
+    55
+   ],
+   "mae_parada": [
+    0.24420299389537903,
+    0.24420299389537903
+   ],
+   "dif_mae_parada": 0.0,
+   "dif_mae_ajuste": 0.0,
+   "ok": true
+  }
+ }
+}

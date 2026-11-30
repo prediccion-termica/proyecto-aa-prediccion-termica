@@ -18,13 +18,15 @@ import pandas as pd  # noqa: E402
 from experimentos import configuracion as C  # noqa: E402
 
 
+# Etiquetas de presentación. Las claves (p. ej. «mlp_directo_P») son las históricas de los CSV y las macros y no se
+# cambian; en el texto, «MLP incremental» = corrector de persistencia (aprende T(t+60) − T(t)).
 NOMBRE = {
     "persistencia": "Persistencia", "fisica_previa_P": "Física por defecto (P)", "fisica_F": "Física calibrada (F)",
-    "fisica_P": "Física calibrada (P)", "ridge": "Ridge", "mlp": "MLP", "mlp_directo_F": "MLP directo (F)",
-    "ridge_hibrido_F": "Ridge híbrido (F)", "mlp_hibrido_F": "MLP híbrido (F)", "mlp_directo_P": "MLP directo (P)",
+    "fisica_P": "Física calibrada (P)", "ridge": "Ridge", "mlp": "MLP", "mlp_directo_F": "MLP incremental (F)",
+    "ridge_hibrido_F": "Ridge híbrido (F)", "mlp_hibrido_F": "MLP híbrido (F)", "mlp_directo_P": "MLP incremental (P)",
     "ridge_hibrido_P": "Ridge híbrido (P)", "mlp_hibrido_P": "MLP híbrido (P)",
 }
-CORTO = {"persistencia": "Persist.", "fisica_P": "Física P", "mlp_directo_P": "Directo P", "mlp_hibrido_P": "Híbrido P",
+CORTO = {"persistencia": "Persist.", "fisica_P": "Física P", "mlp_directo_P": "Increm. P", "mlp_hibrido_P": "Híbrido P",
          "fisica_F": "Física F", "mlp_hibrido_F": "Híbrido F"}
 # Color por familia de modelo (la identidad la dan además la etiqueta y el marcador, nunca solo el color).
 COLOR = {"referencia": "#8a8984", "fisica": "#00a888", "directo": "#257de0", "hibrido": "#f47230"}

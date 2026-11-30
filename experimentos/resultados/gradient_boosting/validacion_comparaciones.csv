@@ -1,0 +1,4 @@
+conjunto,subconjunto,grupo,a,b,viviendas,dif_mae,dif_relativa,ic_bajo,ic_alto,gana_a,veredicto
+validacion,todo,comun,gradient_boosting,persistencia,50,-0.015106304833722528,-0.05003694066275093,-0.02541638995999063,-0.005349124660463484,37,a mejor
+validacion,todo,comun,gradient_boosting,ridge,50,0.029717022717767563,0.11559458216301619,0.02466614783298262,0.03506504744874094,1,b mejor
+validacion,todo,comun,gradient_boosting,mlp,50,0.042518508222200505,0.1740577029218061,0.034542974748563736,0.05100986559655209,1,b mejor

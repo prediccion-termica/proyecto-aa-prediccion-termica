@@ -8,11 +8,11 @@ viviendas de prueba. Con los parámetros por defecto, la física se equivoca \cf
 de media; calibrada, apenas mejora a la persistencia. El híbrido reduce el error de la física calibrada un
 \cf{prueba-todo-fisica-mlp_hibrido_F-vs-fisica_F-relabs}\,\% sin información futura y un
 \cf{prueba-todo-fisica-mlp_hibrido_P-vs-fisica_P-relabs}\,\% cuando se conoce la calefacción planificada, de modo que la
-hipótesis no se rechaza. Sin embargo, un MLP con las mismas entradas que no parte de la física es aún mejor
+hipótesis no se rechaza. Sin embargo, un MLP con las mismas entradas que corrige la persistencia (MLP incremental) es aún mejor
 (\cf{prueba-todo-fisica-mlp_directo_P-mae}\gc frente a \cf{prueba-todo-fisica-mlp_hibrido_P-mae}\gc): tal como está
 calibrada, la física no aporta a la red. En Madrid, la corrección lineal se transfiere
 (\cf{madrid-todo-comun-ridge-vs-persistencia-rel}\,\% frente a la persistencia), pero el MLP empeora fuera de la temporada
-de calefacción, en condiciones que no aparecen en los datos de entrenamiento.
+de calefacción, con temperaturas interiores poco frecuentes en los datos de entrenamiento.
 
 \medskip\noindent\textbf{Palabras clave:} modelo híbrido, perceptrón multicapa, predicción térmica, transferencia,
 bootstrap por grupos.

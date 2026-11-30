@@ -46,6 +46,7 @@
 \setlength{\emergencystretch}{3em}
 
 \input{generado/cifras.tex}
+\input{generado/cifras_complementarias.tex}  % Gradient Boosting y comparaciones complementarias
 \providecommand{\cifra}[1]{\textbf{??}}
 \newcommand{\cf}[1]{\cifra{#1}}                       % abreviatura
 \newcommand{\gc}{\,°C\xspace}
@@ -149,10 +150,9 @@ seguimos aquí, es el de los modelos híbridos o de caja gris~\cite{bacher2011,k
 hace el cálculo principal y una red neuronal aprende solo la parte que la física no explica, su error. Si la red
 no aprende nada útil, el modelo se reduce a la física, de modo que la comparación entre ambos es directa.
 
-La pregunta de investigación, fijada en la propuesta, tiene dos partes: \emph{¿en qué medida un perceptrón
-multicapa que corrige los errores del modelo físico mejora la predicción de la temperatura en viviendas que no
-ha visto durante el entrenamiento, y cuánto de esa mejora se conserva al pasar de viviendas escocesas a
-españolas?} La hipótesis se contrasta con la diferencia de error absoluto medio entre el modelo híbrido y la
+La pregunta de investigación, fijada en la propuesta, tiene dos partes: \emph{¿en qué medida un perceptrón multicapa que corrige los
+errores del modelo físico mejora la predicción de la temperatura en viviendas que no ha visto durante el
+entrenamiento, y cuánto de esa mejora se conserva al pasar de viviendas escocesas a españolas?} La hipótesis se contrasta con la diferencia de error absoluto medio entre el modelo híbrido y la
 física calibrada en las viviendas de prueba, con un intervalo de confianza del 95\,\% obtenido remuestreando
 viviendas; se rechaza si el intervalo contiene el cero o favorece a la física.
 
@@ -183,12 +183,12 @@ conocidas en $t$ y una etiqueta continua. Distinguimos dos escenarios según la 
 
 IDEAL~\cite{pullinger2021ideal,goddard2021idealdata} recoge mediciones de 255 viviendas escocesas entre 2016 y
 2018: temperatura y humedad de cada estancia cada 12\,s, sondas en la caldera, meteorología de la zona y
-metadatos de las estancias, con licencia CC~BY~4.0. Es, que sepamos, el mayor conjunto abierto con temperatura
-por estancia en viviendas habitadas, lo que permite evaluar en viviendas no vistas. Su tamaño (32,3\,GB
+metadatos de las estancias, con licencia CC~BY~4.0. Al medir la temperatura de cada estancia en muchas viviendas
+habitadas, permite evaluar en viviendas no vistas. Su tamaño (32,3\,GB
 comprimidos y unos 13\,200 millones de lecturas) obligó a procesarlo en flujo, vivienda a vivienda.
 
 La preparación, descrita en la Entrega~2, se resume así. Las lecturas se agregan a intervalos de 15\,min en UTC.
-Las físicamente imposibles (más de 40\gc dentro de una vivienda o humedad fuera de 0--100\,\%) se eliminan; los
+Las físicamente imposibles (temperatura interior fuera de 0--40\gc o exterior fuera de $-25$ a 40\gc) se eliminan; los
 cambios bruscos se conservan, porque pueden ser reales, y no se imputa ningún valor. Se toma una referencia por
 hora. Cada fila usa solo información de intervalos ya terminados y su objetivo está exactamente una hora
 después; las columnas con información futura llevan un prefijo propio y solo se usan en el escenario~P.
@@ -230,7 +230,7 @@ Los primeros 14 días de cada vivienda se reservan para calibrar la física y no
 tiene \cf{ent-comun-filas} filas en el grupo común y \cf{ent-fisica-filas} en el físico, con el mismo número de
 filas por vivienda; la evaluación usa todas las filas admitidas de cada vivienda.
 
-\subsection{Viviendas de Madrid}
+\subsection{Viviendas de Madrid}\label{sec:madrid-datos}
 
 El conjunto de Pérez González et al.~\cite{perez2026madrid} (CC~BY~4.0) contiene la temperatura y la humedad del
 salón de 20 viviendas plurifamiliares de Madrid cada 15\,min, diez en la isla de calor urbana y diez en la
@@ -269,13 +269,14 @@ Todos los modelos aprendidos tienen la misma forma:
 \end{equation}
 donde $b$ es una predicción de base y $g_\theta$ aprende la corrección $r$ a partir de las entradas
 estandarizadas $x_t$. Si la base es la persistencia, $r$ es el cambio de temperatura en la hora y hablamos de un
-modelo \emph{directo}; si es la física calibrada, $r$ es el error de la física y el modelo es \emph{híbrido}. En los
-dos casos, $g_\theta\equiv 0$ devuelve la base. Comparar el MLP directo con el híbrido, con las mismas entradas,
+modelo \emph{incremental} o corrector de persistencia; si es la física calibrada, $r$ es el error de la física y el
+modelo es \emph{híbrido} o corrector de la física. En los
+dos casos, $g_\theta\equiv 0$ devuelve la base. Comparar el MLP incremental con el híbrido, con las mismas entradas,
 mide lo que aporta la física; comparar el MLP con un ridge con la misma base mide lo que aporta la no linealidad.
 
 Las entradas se agrupan en tres bloques (Tabla~\ref{tab:entradas}). El bloque común describe el estado y la
 tendencia de la estancia y el término de pérdidas $H(T - T_{\mathrm{ext}})$; el de calefacción, el pasado de la
-caldera; y el del plan, lo que el planificador conoce de la próxima hora.
+caldera; y el del plan, lo que el planificador conoce de la próxima hora. 
 
 \begin{table}[htbp]
 \centering
@@ -295,7 +296,7 @@ Plan (2) & fracción encendida y $T_{\mathrm{ext}}$ media en la próxima hora & 
 \end{tabular}
 \end{table}
 
-\subsection{Modelos}
+\subsection{Modelos}\label{sec:modelos}
 
 \paragraph{Ridge.} Es la referencia lineal y minimiza $\lVert r - X\beta\rVert^2 + \alpha\lVert\beta\rVert^2$, cuya
 solución es $\hat\beta = (X^\top X + \alpha I)^{-1}X^\top r$~\cite{james2023isl}. La penalización estabiliza la
@@ -313,8 +314,8 @@ los pesos ($\alpha_{L2} = 10^{-4}$):
 \begin{equation}\label{eq:perdida}
 L(\theta) = \frac{1}{2n}\sum_{i=1}^{n}\bigl(r_i - g_\theta(x_i)\bigr)^2 + \frac{\alpha_{L2}}{2n}\sum_{l=1}^{3}\lVert W_l\rVert_F^2 .
 \end{equation}
-Elegimos una red pequeña a propósito. Con unas 200 filas por parámetro el riesgo de sobreajuste es bajo y, como
-entre las entradas no hay ningún identificador, la red no puede memorizar viviendas. Usamos scikit-learn~\cite{pedregosa2011sklearn}
+Elegimos una red pequeña a propósito: con unas 200 filas por parámetro el riesgo de sobreajuste es bajo y, como
+entre las entradas no hay ningún identificador, la red no puede reconocer viviendas. Usamos scikit-learn~\cite{pedregosa2011sklearn}
 en lugar de PyTorch, previsto en la propuesta, porque a este tamaño no aporta nada y así el escalado y las
 métricas son los mismos que los del ridge.
 
@@ -350,12 +351,15 @@ remuestreando viviendas completas con 2000 réplicas~\cite{efron1993bootstrap,sa
 modelos se calcula la diferencia de MAE en cada vivienda y el intervalo de su media. Consideramos
 que una diferencia es clara cuando su intervalo no contiene el cero.
 
-\paragraph{Protocolo.} Todas las decisiones (variables, arquitectura, criterio de parada y comparaciones) se
-fijaron antes de ver resultados de validación o de prueba, y las dos únicas elecciones con datos ($\alpha$ del
-ridge y época de parada) usan las viviendas de parada. Cada red se entrena con cinco semillas; la oficial es la
+\paragraph{Protocolo.} Las decisiones del protocolo final (variables, arquitectura, criterio de parada y
+comparaciones) se fijaron antes de ver sus resultados de validación o de prueba, y las dos únicas elecciones con
+datos ($\alpha$ del ridge y época de parada) usan las viviendas de parada. Cada red se entrena con cinco semillas; la oficial es la
 del proyecto y las otras cuatro miden la variabilidad debida a la inicialización. La validación sirve para
 analizar los modelos, pero no para elegirlos. La prueba se evalúa una sola vez; el código comprueba con una
-huella SHA-256 que los modelos son los mismos que se validaron y se niega a repetir la evaluación. Madrid es un
+huella SHA-256 que los modelos son los mismos que se validaron y se niega a repetir la evaluación. Hay que señalar que, antes de
+esta evaluación, uno de nosotros evaluó en las mismas viviendas de prueba una variante exploratoria con otras entradas
+(diferencias de temperatura) y otra preparación de los datos. Ese resultado no intervino en ninguna decisión de este
+protocolo y no se incluye en el artículo; se conserva en \texttt{experimentos/complementarios/}. Madrid es un
 conjunto de prueba externo en el que no se ajusta nada.
 
 % =====================================================================
@@ -372,15 +376,22 @@ conjunto de prueba externo en el que no se ajusta nada.
 \section*{Uso de herramientas de inteligencia artificial}
 \addcontentsline{toc}{section}{Uso de herramientas de inteligencia artificial}
 
-Hemos utilizado Claude Opus 5.5 (Anthropic), a través de Claude Code y del asistente de Claude, y en módulos
-concretos Codex (OpenAI). Con más de 13\,200 millones de lecturas, limpiar y agregar IDEAL a mano no era viable:
-nosotros fijamos las reglas (rangos físicos, no imputar, agregación a 15\,min, partición por viviendas y umbral de
-calefacción) y las herramientas escribieron el código que las pone en práctica, así como el de generación de las figuras para 
-implementar en el documento directamente. Su principal limitación es que proponen con seguridad cosas incorrectas, 
-por eso, siempre hemos comprobado, contrastado y supervisado sus operaciones.
+Hemos utilizado Claude Opus 5.5 (Anthropic), mediante Claude Code. Con más de 13 200 
+millones de lecturas, limpiar y agregar IDEAL a mano no era viable: nosotros fijamos 
+las reglas (rangos físicos, no imputar, agregación a 15 minutos, partición por viviendas
+ y umbral de calefacción). La elegimos porque trabaja directamente sobre el repositorio y
+  ejecuta las pruebas, lo que permite comprobar cada cambio en directo en la PowerShell. 
+  Además, hemos usado Claude para realizar pruebas de código que ya teníamos implementado,
+   en ningún caso con afán de ampliar el alcance de lo que habíamos creado. Scripts como 
+   los de la carpeta de test están hechos por Claude para comprobar que los datos que 
+   habíamos obtenido efectivamente eran válidos. Consideramos oportuno incluirlo en la 
+   entrega porque creemos que dota el trabajo de mayor robustez y coherencia.
+Además, hemos implementado Claude en algunas funciones relacionadas con la parte de los 
+datos en diversos scripts porque eran funciones muy tediosas y sensibles a fallos.
 
 % =====================================================================
 \clearpage
+\nocite{chollet2021deep,silva2026apuntes,anthropic2026claude}
 \bibliographystyle{plain-es}
 \bibliography{referencias}
 
@@ -403,7 +414,14 @@ El entrenamiento completo tardó \cf{ent-minutos}\,min con Python \cf{ent-python
 \cf{ent-sklearn}. Hiperparámetros de todas las redes: capas $(32, 16)$, ReLU, Adam con tasa inicial $10^{-3}$,
 lotes de 256, L2 de $10^{-4}$, máximo de 200 épocas, reducción de la tasa a la mitad tras 5 épocas sin mejora
 (mínimo $10^{-5}$), parada tras 15 y mejora mínima de $10^{-4}$\,K. Semillas: 20261021 (oficial) y las cuatro
-siguientes. Muestras de 200\,000 filas de ajuste y 50\,000 de parada con el mismo número de filas por vivienda.
+siguientes. Muestras de unas 200\,000 filas de ajuste y 50\,000 de parada, con el mismo cupo por vivienda
+(\cf{ent-comun-filas} y \cf{ent-comun-filaspar} en el grupo común).
+
+La comparación del Anexo~\ref{anx:gb} se ejecuta y sus cifras se escriben con:
+\begin{verbatim}
+python -I experimentos/gradient_boosting.py --datos <carpeta termico_v1>
+python -I experimentos/complementarios/informe_complementario.py
+\end{verbatim}
 
 \input{texto/anexo.tex}
 

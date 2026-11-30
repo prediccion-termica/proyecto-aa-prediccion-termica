@@ -31,3 +31,10 @@ desktop.ini
 
 # Experimentos: lo que se regenera o es demasiado grande
 experimentos/resultados/madrid_filas_resumen.csv
+
+# Copias en Word y PDF que se crea al compilar
+*.docx
+entregas/entrega3_final/articulo.pdf
+*.fls
+*.fdb_latexmk
+*.xdv

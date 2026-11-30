@@ -2,7 +2,7 @@
 Ajuste de los modelos aprendidos: ridge (referencia lineal) y perceptrón multicapa.
 
 Los dos aprenden una CORRECCIÓN r = y − base sobre entradas estandarizadas, y predicen ŷ = base + r̂:
-- con base = persistencia, r es el cambio de temperatura en la próxima hora (modelo directo);
+- con base = persistencia, r es el cambio de temperatura en la próxima hora (modelo incremental o corrector de persistencia);
 - con base = física, r es el error del modelo físico (modelo híbrido).
 
 Novedad respecto a la Entrega 2 (convergencia). La red se entrenaba con Adam a tasa fija y se paraba tras
